@@ -74,6 +74,7 @@ const sounds = {
   lit: () => { tone(98, 0, 0.5, 0.14, 'triangle'); tone(784, 0.04, 0.3, 0.07); },
   match: (i) => { tone(STEPS[i % 8], 0, 0.22, 0.16, 'triangle'); tone(STEPS[i % 8] * 2, 0, 0.12, 0.05); },
   miss: () => { tone(196, 0, 0.16, 0.12, 'triangle', 165); click(0, 0.05, 0.2, 700); },
+  tick: (i) => tone(i % 2 ? 523 : 392, 0, 0.07, 0.1, 'triangle'),
   rise: () => tone(110, 0, 1.2, 0.13, 'triangle', 440),
   done: () => [392, 494, 587, 784].forEach((f, i) => tone(f, i * 0.07, 0.5, 0.12, 'triangle')),
   copy: () => { click(0, 0.03, 0.3, 2400); tone(988, 0.02, 0.14, 0.1); },

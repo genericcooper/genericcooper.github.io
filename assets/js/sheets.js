@@ -10,7 +10,7 @@ function fill(id, title, ...body) {
   const sheet = $(`#${id}`);
   sheet.replaceChildren(h('div', { class: 'sheet__in' },
     h('div', { class: 'sheet__top' },
-      h('h2', { id: `${id}Title` }, title),
+      h('h2', { id: `${id}Title`, tabindex: '-1', autofocus: true }, title),
       h('button', { class: 'pill', type: 'button', onclick: () => sheet.close() }, 'Close')),
     ...body));
   return sheet;

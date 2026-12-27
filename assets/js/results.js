@@ -4,7 +4,7 @@ import { TIERS } from './score.js';
 import { h, toast } from './dom.js';
 import { count } from './motion.js';
 import { play } from './sound.js';
-import { shareLines, copyText, pictureFile, saveFile } from './share.js';
+import { shareLines, takeText, copyText, pictureFile, saveFile } from './share.js';
 
 const VERDICTS = {
   100: [
@@ -161,7 +161,7 @@ export function renderShare(el, view) {
     type: 'button',
     onclick: async () => {
       try {
-        saveFile(await pictureFile(view));
+        saveFile(await pictureFile({ ...view, line: verdict(view.result, view.seed)[0] }));
         toast('Picture saved');
       } catch {
         toast('This browser couldn’t make the picture');
@@ -204,7 +204,26 @@ function spread(item, card) {
   ];
 }
 
-export function renderSplit(el, { deck, result }) {
+// For starting the argument. The one share that does give a card away, so the
+// button says so.
+function copyTake(label, tier, day) {
+  const say = 'Copy this take (spoils one card)';
+  const button = h('button', {
+    class: 'pill pill--line',
+    id: 'copyTake',
+    type: 'button',
+    onclick: async () => {
+      const ok = await copyText(takeText(label, tier, day));
+      play('copy');
+      button.textContent = ok ? 'Copied. Good luck' : 'Couldn’t copy';
+      setTimeout(() => { button.textContent = say; }, 2600);
+    },
+  }, say);
+  return button;
+}
+
+export function renderSplit(el, view) {
+  const { deck, result, day, practice } = view;
   const byId = Object.fromEntries(deck.items.map((i) => [i.id, i]));
   const cards = result.cards.slice().sort((a, b) => a.top - b.top || byId[b.id].crowd[b.top] - byId[a.id].crowd[a.top]);
   const hottest = result.cards.filter((c) => !c.match).sort((a, b) => a.share - b.share || b.distance - a.distance)[0];
@@ -212,7 +231,7 @@ export function renderSplit(el, { deck, result }) {
   el.replaceChildren(
     h('h2', { id: 'splitTitle' }, 'Card by card'),
     hottest
-      ? h('div', { class: 'split__hot', 'data-t': hottest.pick }, h('b', {}, `${byId[hottest.id].label} in ${TIERS[hottest.pick]}`), h('span', {}, `Your hottest take. ${hottest.share}% of the crowd is with you.`))
+      ? h('div', { class: 'split__hot', 'data-t': hottest.pick }, h('b', {}, `${byId[hottest.id].label} in ${TIERS[hottest.pick]}`), h('span', {}, `Your hottest take. ${hottest.share}% of the crowd is with you.`), !practice && copyTake(byId[hottest.id].label, hottest.pick, day))
       : h('div', { class: 'split__hot', 'data-t': 2 }, h('b', {}, 'No hot takes'), h('span', {}, 'You sided with the crowd on every card.')),
     h('div', { class: 'cards' }, cards.map((card) => {
       const item = byId[card.id];

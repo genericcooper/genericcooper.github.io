@@ -2,7 +2,7 @@
 // to your result.
 
 import site from '../../site.config.js';
-import { dayNumber, dateOfDay, msToMidnight, countdown, longDate } from './clock.js';
+import { dayNumber, dateOfDay, msToMidnight, countdown, longDate, shortDate } from './clock.js';
 import { loadBook, deckForDay, practiceDecks, isEstimate } from './data.js';
 import { TIERS, scoreDeck, tokensFor } from './score.js';
 import * as store from './store.js';
@@ -38,6 +38,15 @@ const board = createBoard({ desk: $('.desk'), root: ui.board, hand: ui.hand }, {
 function setPhase(name) {
   phase = name;
   document.body.dataset.state = name;
+  // While cards are out, the title in the frame is the page's main heading.
+  const heading = name === 'play' || name === 'reveal';
+  if (heading) {
+    ui.barTitle.setAttribute('role', 'heading');
+    ui.barTitle.setAttribute('aria-level', '1');
+  } else {
+    ui.barTitle.removeAttribute('role');
+    ui.barTitle.removeAttribute('aria-level');
+  }
 }
 
 const dayCode = (date) => {
@@ -64,9 +73,14 @@ function setLamp({ cap, sub, mode = '', warm = 0, act = null }) {
   ui.lamp.classList.toggle('is-lit', mode === 'lit');
   ui.lamp.classList.toggle('is-running', mode === 'running');
   ui.lamp.style.setProperty('--warm', mode === 'lit' ? 1 : warm);
+  if (mode) ui.lamp.style.removeProperty('--glow');
+  else ui.lamp.style.setProperty('--glow', `rgb(${169 + 250 * warm}, ${130 + 270 * warm}, ${82 + 250 * warm})`);
   ui.lamp.setAttribute('aria-disabled', String(!act));
   lampAct = act;
 }
+
+// Anywhere on the board also skips the reveal.
+ui.board.addEventListener('click', () => { if (phase === 'reveal') reading?.skip(); });
 
 ui.lamp.addEventListener('click', (e) => {
   if (lampAct) {
@@ -164,7 +178,10 @@ function start() {
   poster();
 }
 
+addEventListener('resize', () => { ui.crate.style.minHeight = ''; });
+
 function clearResults() {
+  ui.crate.style.minHeight = '';
   for (const el of [ui.hero, ui.share, ui.boardHead, ui.split, ui.next]) {
     el.hidden = true;
     el.replaceChildren(...(el === ui.boardHead ? el.children : []));
@@ -190,9 +207,10 @@ function poster() {
   ui.poster.replaceChildren(h('p', { class: 'poster__sub' }, practice ? 'Practice deck' : 'Today’s list'), title, h('p', { class: 'poster__sub' }, deck.sub));
   setPoster(title, deck.label);
   setBar({ title: practice ? 'Practice' : `Drop ${String(day).padStart(3, '0')}`, read: dayCode(practice ? new Date() : round.date), fill: 1 });
-  setFoot({ label: practice ? 'Unscored' : longDate(round.date), read: practice ? '' : `Streak ${store.streakAt(today)}` });
+  const roomy = matchMedia('(min-width: 640px)').matches;
+  setFoot({ label: practice ? 'Unscored' : (roomy ? longDate : shortDate)(round.date), read: practice ? '' : `Streak ${store.streakAt(today)}` });
 
-  ui.prompt.textContent = 'Eight cards, five tiers, one crowd';
+  ui.prompt.replaceChildren(h('i', {}, 'Eight cards.'), ' ', h('i', {}, 'Five tiers.'), ' ', h('i', {}, 'One crowd.'));
   ui.count.textContent = '';
   ui.hand.replaceChildren();
   ui.hand.hidden = true;
@@ -224,7 +242,11 @@ function begin(picks, { dealt = false } = {}) {
   setPhase('play');
   clearResults();
   $('.brief')?.remove();
-  board.load(round.deck.items, picks);
+  // Hold the rack at its full height while cards leave it, so the board beside
+  // it never shifts under the pointer.
+  board.load(round.deck.items);
+  if (matchMedia('(min-width: 640px)').matches) ui.crate.style.minHeight = `${Math.ceil(ui.crate.getBoundingClientRect().height)}px`;
+  if (Object.keys(picks).length) board.load(round.deck.items, picks);
   if (!dealt) {
     ui.poster.hidden = true;
     board.unlock();
@@ -304,7 +326,8 @@ async function lockIn() {
   for (const [i, card] of order.entries()) {
     if (card.wild) {
       ui.prompt.textContent = 'And the wildcard';
-      await pace.wait(720);
+      await pace.wait(380);
+      await board.waver(card, pace);
     }
     board.settle(card, { quick: pace.hurried });
     points += card.points;

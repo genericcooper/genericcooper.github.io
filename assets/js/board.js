@@ -30,7 +30,7 @@ export function createBoard({ desk, root, hand }, hooks) {
   function makeTape(item) {
     return h('button', { class: `tape${item.wild ? ' tape--wild' : ''}`, type: 'button', 'data-id': item.id },
       h('span', { class: 'tape__name' }, item.label),
-      item.wild && h('span', { class: 'tape__x2', 'aria-hidden': 'true' }, '×2'));
+      item.wild && [' ', h('span', { class: 'tape__x2' }, '×2')]);
   }
 
   function put(id) {
@@ -51,13 +51,14 @@ export function createBoard({ desk, root, hand }, hooks) {
       const el = tapes.get(item.id);
       const tier = picks[item.id];
       const where = tier === undefined ? 'not placed' : `in ${TIERS[tier]}`;
-      el.setAttribute('aria-label', `${item.label}${item.wild ? ', wildcard, counts double' : ''}, ${where}`);
+      // Once the crowd's answer is on a card, its label says so instead.
+      if (!el.dataset.settled) el.setAttribute('aria-label', `${item.label}${item.wild ? ' ×2, wildcard' : ''}, ${where}`);
       if (!locked) el.setAttribute('aria-pressed', String(item.id === picked));
       else el.removeAttribute('aria-pressed');
       el.classList.toggle('is-picked', !locked && item.id === picked);
     }
     slots.forEach((slot, t) => {
-      const n = items.filter((i) => picks[i.id] === t).length;
+      const n = $$('.tape', slot).length;
       slot.classList.toggle('has-tape', !!slot.querySelector('.tape, .ghost'));
       const holds = `${TIERS[t]} tier, ${n} ${n === 1 ? 'card' : 'cards'}`;
       keys[t].setAttribute('aria-label', picked && !locked ? `Put ${label(picked)} in ${TIERS[t]}. ${holds}` : holds);
@@ -337,22 +338,39 @@ export function createBoard({ desk, root, hand }, hooks) {
       return Promise.all(moves).catch(() => {});
     },
 
+    // The wildcard: the light flicks between the two halves of the crowd and
+    // stops on the bigger one.
+    async waver(card, pace) {
+      if (reduced()) return;
+      const { crowd } = items.find((i) => i.id === card.id);
+      const second = crowd.indexOf(Math.max(...crowd.filter((_, i) => i !== card.top)));
+      const steps = [second, card.top, second, card.top, second, card.top];
+      for (const [n, tier] of steps.entries()) {
+        if (pace.hurried) break;
+        mark(tier);
+        play('tick', n);
+        await pace.wait(105 + n * 32);
+      }
+      mark(-1);
+    },
+
     // Show one card's result: the crowd's share on it, and if the crowd put it
     // somewhere else, move it there and leave an outline behind.
     settle(card, { quick = false } = {}) {
       const el = tapes.get(card.id);
       const item = items.find((i) => i.id === card.id);
       const moveIt = () => {
+        el.dataset.settled = 'true';
         el.querySelector('.tape__x2')?.remove();
-        if (!el.querySelector('.tape__pct')) el.append(h('span', { class: 'tape__pct' }, `${item.crowd[card.top]}%`));
+        const share = `${item.crowd[card.top]}%`;
+        if (!el.querySelector('.tape__pct')) el.append(' ', h('span', { class: 'tape__pct' }, share));
         if (!card.match) {
           el.before(h('span', { class: 'ghost' }, item.label));
           slots[card.top].append(el);
-          const note = `${item.label}. The crowd says ${TIERS[card.top]}, you said ${TIERS[card.pick]}.`;
-          el.setAttribute('aria-label', note);
-        } else {
-          el.setAttribute('aria-label', `${item.label}. You and the crowd both say ${TIERS[card.top]}.`);
         }
+        el.setAttribute('aria-label', card.match
+          ? `${item.label} ${share}. You and the crowd both say ${TIERS[card.top]}.`
+          : `${item.label} ${share}. The crowd says ${TIERS[card.top]}, you said ${TIERS[card.pick]}.`);
         slots.forEach((slot) => slot.classList.toggle('has-tape', !!slot.querySelector('.tape, .ghost')));
       };
       if (quick) {

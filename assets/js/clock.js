@@ -27,7 +27,7 @@ export function countdown(ms) {
 }
 
 export function shortDate(date) {
-  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  return date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
 }
 
 export function longDate(date) {
