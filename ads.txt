@@ -1,0 +1,3 @@
+# tools/release.py writes the real line here once ads.config.js has your
+# publisher id. By hand, it looks like this, without the # and with your id:
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

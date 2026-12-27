@@ -1,0 +1,570 @@
+{
+  "version": 1,
+  "launch": "2026-12-27",
+  "tiers": ["S", "A", "B", "C", "D"],
+  "crowdSource": "estimate",
+  "days": [
+    {"day": 1, "date": "2026-12-27", "id": "christmas-cookies", "title": "Christmas cookies", "emoji": "🍪", "sub": "One tin, eight opinions.", "evergreen": false, "items": [
+        {"id": "snickerdoodles", "name": "Snickerdoodles", "crowd": [41, 33, 17, 6, 3], "modal": "S", "line": "Cinnamon does all the work here."},
+        {"id": "chocolate-crinkles", "name": "Chocolate crinkles", "crowd": [33, 36, 20, 8, 3], "modal": "A", "line": "Snowfall on a brownie."},
+        {"id": "sugar-cookies", "name": "Sugar cookies", "crowd": [26, 38, 24, 8, 4], "modal": "A", "line": "Ninety percent frosting, which is the good part."},
+        {"id": "gingerbread", "name": "Gingerbread", "crowd": [18, 29, 33, 13, 7], "modal": "B", "line": "Half snack, half building material."},
+        {"id": "the-butter-cookie-tin", "name": "The butter cookie tin", "crowd": [13, 27, 35, 17, 8], "modal": "B", "line": "Fifty percent chance it's sewing supplies."},
+        {"id": "jam-thumbprints", "name": "Jam thumbprints", "crowd": [7, 17, 29, 34, 13], "modal": "C", "line": "A nice cookie with a wet spot."},
+        {"id": "fruitcake-cookies", "name": "Fruitcake cookies", "crowd": [4, 8, 16, 29, 43], "modal": "D", "line": "Fruitcake found a smaller disguise."},
+        {"id": "oatmeal-raisin", "name": "Oatmeal raisin", "crowd": [42, 5, 4, 5, 44], "modal": "D", "wild": true, "line": "Pretended to be chocolate chip once. Never forgiven."}
+    ]},
+    {"day": 2, "date": "2026-12-28", "id": "gas-station-snacks", "title": "Gas-station snacks", "emoji": "⛽", "sub": "Whatever the road provides.", "evergreen": true, "items": [
+        {"id": "beef-jerky", "name": "Beef jerky", "crowd": [40, 31, 17, 8, 4], "modal": "S", "line": "Costs more than the gas. Worth it."},
+        {"id": "frozen-slush", "name": "Frozen slush", "crowd": [32, 37, 18, 9, 4], "modal": "A", "line": "Brain freeze by the first mile marker."},
+        {"id": "powdered-donuts", "name": "Powdered donuts", "crowd": [15, 35, 30, 13, 7], "modal": "A", "line": "Wear dark clothes at your own risk."},
+        {"id": "trail-mix", "name": "Trail mix", "crowd": [8, 20, 36, 25, 11], "modal": "B", "line": "A candy hunt dressed up as hiking."},
+        {"id": "sunflower-seeds", "name": "Sunflower seeds", "crowd": [8, 19, 33, 27, 13], "modal": "B", "line": "A snack and a chore in one bag."},
+        {"id": "pork-rinds", "name": "Pork rinds", "crowd": [9, 14, 21, 31, 25], "modal": "C", "line": "The loudest thing in any car."},
+        {"id": "gas-station-sushi", "name": "Gas-station sushi", "crowd": [3, 4, 8, 19, 66], "modal": "D", "line": "A dare, sold by the half dozen."},
+        {"id": "roller-hot-dog", "name": "Roller hot dog", "crowd": [46, 4, 3, 5, 42], "modal": "S", "wild": true, "line": "It has been spinning since Tuesday."}
+    ]},
+    {"day": 3, "date": "2026-12-29", "id": "dead-week-activities", "title": "Dead-week activities", "emoji": "🛋️", "sub": "The blur between Christmas and New Year's.", "evergreen": false, "items": [
+        {"id": "pajamas-past-noon", "name": "Pajamas past noon", "crowd": [46, 30, 14, 7, 3], "modal": "S", "line": "The official uniform."},
+        {"id": "leftovers-for-breakfast", "name": "Leftovers for breakfast", "crowd": [34, 38, 17, 7, 4], "modal": "A", "line": "Stuffing is bread. Bread is breakfast."},
+        {"id": "forgetting-what-day-it-is", "name": "Forgetting what day it is", "crowd": [23, 34, 23, 12, 8], "modal": "A", "line": "Nobody has been sure since Friday."},
+        {"id": "jigsaw-puzzle", "name": "Jigsaw puzzle", "crowd": [16, 28, 32, 15, 9], "modal": "B", "line": "One edge piece is under the couch."},
+        {"id": "returning-gifts", "name": "Returning gifts", "crowd": [3, 9, 21, 36, 31], "modal": "C", "line": "Long line, wrong size, no receipt."},
+        {"id": "going-to-the-gym", "name": "Going to the gym", "crowd": [5, 10, 18, 31, 36], "modal": "D", "line": "It will still be there on the 1st."},
+        {"id": "answering-work-email", "name": "Answering work email", "crowd": [1, 3, 7, 21, 68], "modal": "D", "line": "Everyone you're writing to is asleep."},
+        {"id": "taking-the-tree-down", "name": "Taking the tree down", "crowd": [41, 5, 4, 5, 45], "modal": "D", "wild": true, "line": "Half the house is ready. The other half is crying."}
+    ]},
+    {"day": 4, "date": "2026-12-30", "id": "fries", "title": "Fries", "emoji": "🍟", "sub": "By cut. No brands, no mercy.", "evergreen": true, "items": [
+        {"id": "curly-fries", "name": "Curly fries", "crowd": [44, 30, 15, 8, 3], "modal": "S", "line": "Proof that a shape can have a flavor."},
+        {"id": "waffle-fries", "name": "Waffle fries", "crowd": [37, 35, 18, 7, 3], "modal": "S", "line": "Engineered to carry sauce."},
+        {"id": "shoestring", "name": "Shoestring", "crowd": [31, 37, 20, 8, 4], "modal": "A", "line": "Cold in four minutes. Worth the sprint."},
+        {"id": "tater-tots", "name": "Tater tots", "crowd": [28, 36, 21, 10, 5], "modal": "A", "line": "Not a fry. Invited anyway."},
+        {"id": "crinkle-cut", "name": "Crinkle cut", "crowd": [11, 26, 38, 17, 8], "modal": "B", "line": "Tastes like a school cafeteria, fondly."},
+        {"id": "steak-fries", "name": "Steak fries", "crowd": [7, 15, 24, 32, 22], "modal": "C", "line": "A baked potato in denial."},
+        {"id": "cold-fries", "name": "Cold fries", "crowd": [2, 4, 8, 23, 63], "modal": "D", "line": "Reheating them has never worked either."},
+        {"id": "sweet-potato-fries", "name": "Sweet potato fries", "crowd": [45, 5, 4, 4, 42], "modal": "S", "wild": true, "line": "Dinner or dessert? Pick a side."}
+    ]},
+    {"day": 5, "date": "2026-12-31", "id": "new-year-s-eve-plans", "title": "New Year's Eve plans", "emoji": "🎆", "sub": "S is legendary. D is a long walk home.", "evergreen": false, "items": [
+        {"id": "house-party", "name": "House party", "crowd": [38, 33, 17, 8, 4], "modal": "S", "line": "Good snacks, low stakes, coats on the bed."},
+        {"id": "couch-and-countdown", "name": "Couch and countdown", "crowd": [30, 36, 20, 10, 4], "modal": "A", "line": "Same midnight, better seats."},
+        {"id": "fireworks-in-the-cold", "name": "Fireworks in the cold", "crowd": [17, 34, 28, 14, 7], "modal": "A", "line": "Two minutes of wow, an hour of parking."},
+        {"id": "board-games-at-home", "name": "Board games at home", "crowd": [18, 28, 33, 14, 7], "modal": "B", "line": "Someone flips the table at 11:40."},
+        {"id": "fancy-dinner-out", "name": "Fancy dinner out", "crowd": [12, 28, 32, 18, 10], "modal": "B", "line": "The set menu costs what rent costs."},
+        {"id": "hosting-everyone", "name": "Hosting everyone", "crowd": [8, 15, 25, 32, 20], "modal": "C", "line": "You'll see midnight from the sink."},
+        {"id": "crowded-club", "name": "Crowded club", "crowd": [5, 9, 16, 28, 42], "modal": "D", "line": "Forty dollars to stand near a speaker."},
+        {"id": "asleep-by-ten", "name": "Asleep by ten", "crowd": [47, 4, 3, 4, 42], "modal": "S", "wild": true, "line": "Midnight happens whether you watch or not."}
+    ]},
+    {"day": 6, "date": "2027-01-01", "id": "new-year-s-resolutions", "title": "New Year's resolutions", "emoji": "📝", "sub": "S sticks. D is gone by the 9th.", "evergreen": false, "items": [
+        {"id": "drink-more-water", "name": "Drink more water", "crowd": [37, 31, 19, 9, 4], "modal": "S", "line": "Free, easy, and you'll see more bathrooms."},
+        {"id": "read-more", "name": "Read more", "crowd": [30, 37, 21, 8, 4], "modal": "A", "line": "Buying the books counts for January."},
+        {"id": "exercise-more", "name": "Exercise more", "crowd": [18, 33, 27, 14, 8], "modal": "A", "line": "Everyone's first pick and first casualty."},
+        {"id": "learn-a-language", "name": "Learn a language", "crowd": [13, 27, 35, 17, 8], "modal": "B", "line": "Hello. Goodbye. Where is the library?"},
+        {"id": "less-phone-time", "name": "Less phone time", "crowd": [16, 24, 32, 17, 11], "modal": "B", "line": "You are reading this on a phone."},
+        {"id": "wake-up-earlier", "name": "Wake up earlier", "crowd": [7, 13, 21, 33, 26], "modal": "C", "line": "The snooze button has other plans."},
+        {"id": "give-up-sugar", "name": "Give up sugar", "crowd": [3, 6, 12, 27, 52], "modal": "D", "line": "There's still chocolate in the house."},
+        {"id": "no-resolution-at-all", "name": "No resolution at all", "crowd": [44, 5, 4, 5, 42], "modal": "S", "wild": true, "line": "A perfect record, or a cop-out."}
+    ]},
+    {"day": 7, "date": "2027-01-02", "id": "breakfast-foods", "title": "Breakfast foods", "emoji": "🥞", "sub": "Weekend rules. No rushing.", "evergreen": true, "items": [
+        {"id": "pancakes", "name": "Pancakes", "crowd": [42, 34, 16, 6, 2], "modal": "S", "line": "Cake that got away with it."},
+        {"id": "bacon-and-eggs", "name": "Bacon and eggs", "crowd": [34, 38, 18, 7, 3], "modal": "A", "line": "The default setting, for good reason."},
+        {"id": "french-toast", "name": "French toast", "crowd": [31, 37, 21, 8, 3], "modal": "A", "line": "Stale bread gets a second act."},
+        {"id": "avocado-toast", "name": "Avocado toast", "crowd": [13, 23, 30, 20, 14], "modal": "B", "line": "Blamed for an entire housing market."},
+        {"id": "cold-cereal", "name": "Cold cereal", "crowd": [9, 21, 36, 23, 11], "modal": "B", "line": "Also dinner. We don't talk about it."},
+        {"id": "oatmeal", "name": "Oatmeal", "crowd": [7, 16, 25, 32, 20], "modal": "C", "line": "Good for you, and it knows it."},
+        {"id": "skipping-it", "name": "Skipping it", "crowd": [5, 7, 13, 26, 49], "modal": "D", "line": "Regretted daily at 10:40."},
+        {"id": "cold-pizza", "name": "Cold pizza", "crowd": [47, 5, 3, 4, 41], "modal": "S", "wild": true, "line": "Already made, already paid for."}
+    ]},
+    {"day": 8, "date": "2027-01-03", "id": "days-of-the-week", "title": "Days of the week", "emoji": "📅", "sub": "Seven days, plus the bonus one.", "evergreen": true, "items": [
+        {"id": "friday", "name": "Friday", "crowd": [41, 40, 13, 4, 2], "modal": "S", "line": "Nothing sent after 3 p.m. gets read."},
+        {"id": "saturday", "name": "Saturday", "crowd": [65, 23, 8, 3, 1], "modal": "S", "line": "No alarm before it, no alarm after it."},
+        {"id": "thursday", "name": "Thursday", "crowd": [12, 37, 32, 14, 5], "modal": "A", "line": "Close enough to Friday to smell it."},
+        {"id": "a-monday-off", "name": "A Monday off", "crowd": [38, 39, 16, 5, 2], "modal": "A", "line": "A Sunday with no consequences."},
+        {"id": "wednesday", "name": "Wednesday", "crowd": [4, 14, 40, 30, 12], "modal": "B", "line": "Downhill from lunchtime."},
+        {"id": "tuesday", "name": "Tuesday", "crowd": [2, 6, 21, 42, 29], "modal": "C", "line": "Monday's sequel. No one asked."},
+        {"id": "monday", "name": "Monday", "crowd": [2, 4, 10, 26, 58], "modal": "D", "line": "How is it every single week?"},
+        {"id": "sunday", "name": "Sunday", "crowd": [42, 5, 4, 45, 4], "modal": "C", "wild": true, "line": "Lovely until about 4 p.m."}
+    ]},
+    {"day": 9, "date": "2027-01-04", "id": "email-sign-offs", "title": "Email sign-offs", "emoji": "✉️", "sub": "Back to work. Choose your last words.", "evergreen": true, "items": [
+        {"id": "thanks", "name": "Thanks!", "crowd": [38, 34, 18, 7, 3], "modal": "S", "line": "Cheerful, short, slightly panicked."},
+        {"id": "best", "name": "Best,", "crowd": [17, 34, 31, 13, 5], "modal": "A", "line": "The plain bagel of goodbyes."},
+        {"id": "kind-regards", "name": "Kind regards,", "crowd": [14, 30, 35, 15, 6], "modal": "B", "line": "Polite. Possibly furious."},
+        {"id": "sent-from-my-phone", "name": "Sent from my phone", "crowd": [10, 18, 32, 25, 15], "modal": "B", "line": "Typos, pre-forgiven."},
+        {"id": "warmly", "name": "Warmly,", "crowd": [5, 13, 25, 34, 23], "modal": "C", "line": "It has yet to raise the temperature."},
+        {"id": "no-sign-off-at-all", "name": "No sign-off at all", "crowd": [8, 15, 22, 32, 23], "modal": "C", "line": "The written version of hanging up."},
+        {"id": "thanks-in-advance", "name": "Thanks in advance,", "crowd": [4, 8, 16, 31, 41], "modal": "D", "line": "This was never a request."},
+        {"id": "cheers", "name": "Cheers,", "crowd": [4, 46, 4, 4, 42], "modal": "A", "wild": true, "line": "Charming or unbearable. Depends on the accent."}
+    ]},
+    {"day": 10, "date": "2027-01-05", "id": "ways-to-say-hello", "title": "Ways to say hello", "emoji": "👋", "sub": "S opens doors. D gets a slow blink.", "evergreen": true, "items": [
+        {"id": "the-nod", "name": "The nod", "crowd": [42, 31, 16, 7, 4], "modal": "S", "line": "A whole conversation in one chin."},
+        {"id": "hey", "name": "Hey", "crowd": [33, 38, 19, 7, 3], "modal": "A", "line": "Works on friends, strangers and dogs."},
+        {"id": "good-morning", "name": "Good morning", "crowd": [21, 37, 26, 11, 5], "modal": "A", "line": "Expires at noon, no exceptions."},
+        {"id": "what-s-up", "name": "What's up?", "crowd": [14, 29, 36, 15, 6], "modal": "B", "line": "A question no one has answered."},
+        {"id": "long-time-no-see", "name": "Long time no see", "crowd": [9, 20, 34, 26, 11], "modal": "B", "line": "Usually said by the one who didn't call."},
+        {"id": "finger-guns", "name": "Finger guns", "crowd": [13, 17, 19, 31, 20], "modal": "C", "line": "Pew pew. Meeting over."},
+        {"id": "to-whom-it-may-concern", "name": "To whom it may concern", "crowd": [2, 4, 9, 24, 61], "modal": "D", "line": "It concerns no one."},
+        {"id": "howdy", "name": "Howdy", "crowd": [43, 3, 4, 5, 45], "modal": "D", "wild": true, "line": "Needs a hat or total confidence."}
+    ]},
+    {"day": 11, "date": "2027-01-06", "id": "superpowers", "title": "Superpowers", "emoji": "🦸", "sub": "For everyday use. Capes optional.", "evergreen": true, "items": [
+        {"id": "teleportation", "name": "Teleportation", "crowd": [53, 28, 12, 5, 2], "modal": "S", "line": "The end of buses."},
+        {"id": "time-travel", "name": "Time travel", "crowd": [38, 33, 17, 7, 5], "modal": "S", "line": "Mostly used to unsend one text."},
+        {"id": "flight", "name": "Flight", "crowd": [32, 38, 20, 7, 3], "modal": "A", "line": "Cold, windy, bugs in your teeth. Still yes."},
+        {"id": "talking-to-animals", "name": "Talking to animals", "crowd": [23, 35, 24, 12, 6], "modal": "A", "line": "The cat has notes for you."},
+        {"id": "invisibility", "name": "Invisibility", "crowd": [15, 30, 33, 15, 7], "modal": "B", "line": "Fun until someone sits on you."},
+        {"id": "breathing-underwater", "name": "Breathing underwater", "crowd": [4, 11, 26, 37, 22], "modal": "C", "line": "Great, if your problems are at sea."},
+        {"id": "x-ray-vision", "name": "X-ray vision", "crowd": [3, 8, 16, 31, 42], "modal": "D", "line": "So many skeletons."},
+        {"id": "mind-reading", "name": "Mind reading", "crowd": [41, 5, 4, 5, 45], "modal": "D", "wild": true, "line": "You'd find out about your haircut."}
+    ]},
+    {"day": 12, "date": "2027-01-07", "id": "pizza-toppings", "title": "Pizza toppings", "emoji": "🍕", "sub": "One each. Cheese is assumed.", "evergreen": true, "items": [
+        {"id": "pepperoni", "name": "Pepperoni", "crowd": [58, 27, 10, 3, 2], "modal": "S", "line": "Has never lost, slightly smug about it."},
+        {"id": "extra-cheese", "name": "Extra cheese", "crowd": [33, 38, 19, 7, 3], "modal": "A", "line": "Cheese on cheese. Motion carried."},
+        {"id": "sausage", "name": "Sausage", "crowd": [27, 37, 23, 9, 4], "modal": "A", "line": "Pepperoni's bigger, quieter cousin."},
+        {"id": "mushrooms", "name": "Mushrooms", "crowd": [17, 28, 31, 14, 10], "modal": "B", "line": "Quiet professionals."},
+        {"id": "onions", "name": "Onions", "crowd": [8, 23, 37, 22, 10], "modal": "B", "line": "Doing the work, getting no thanks."},
+        {"id": "olives", "name": "Olives", "crowd": [8, 17, 26, 31, 18], "modal": "C", "line": "Tiny tires with a salt problem."},
+        {"id": "anchovies", "name": "Anchovies", "crowd": [5, 6, 10, 21, 58], "modal": "D", "line": "Six people love them, very loudly."},
+        {"id": "pineapple", "name": "Pineapple", "crowd": [44, 3, 3, 4, 46], "modal": "D", "wild": true, "line": "You already know how this goes."}
+    ]},
+    {"day": 13, "date": "2027-01-08", "id": "movie-theater-snacks", "title": "Movie-theater snacks", "emoji": "🍿", "sub": "Overpriced on purpose.", "evergreen": true, "items": [
+        {"id": "buttered-popcorn", "name": "Buttered popcorn", "crowd": [61, 25, 9, 3, 2], "modal": "S", "line": "The reason the building exists."},
+        {"id": "smuggled-in-candy", "name": "Smuggled-in candy", "crowd": [43, 32, 15, 6, 4], "modal": "S", "line": "Tastes better from a coat pocket."},
+        {"id": "giant-soda", "name": "Giant soda", "crowd": [21, 38, 25, 10, 6], "modal": "A", "line": "Includes one guaranteed bathroom trip."},
+        {"id": "soft-pretzel", "name": "Soft pretzel", "crowd": [19, 35, 28, 12, 6], "modal": "A", "line": "Salt in the seat until spring."},
+        {"id": "ice-cream-bites", "name": "Ice cream bites", "crowd": [14, 29, 34, 15, 8], "modal": "B", "line": "Gone before the trailers end."},
+        {"id": "chocolate-raisins", "name": "Chocolate raisins", "crowd": [6, 13, 24, 32, 25], "modal": "C", "line": "Fruit, working undercover."},
+        {"id": "hot-dog", "name": "Hot dog", "crowd": [5, 11, 21, 30, 33], "modal": "D", "line": "A full meal with nowhere to put it."},
+        {"id": "nachos", "name": "Nachos", "crowd": [46, 4, 4, 4, 42], "modal": "S", "wild": true, "line": "Warm, loud, eaten in the dark."}
+    ]},
+    {"day": 14, "date": "2027-01-09", "id": "game-night-games", "title": "Game-night games", "emoji": "🎲", "sub": "S brings people back. D ends friendships.", "evergreen": true, "items": [
+        {"id": "hide-and-seek", "name": "Hide and seek", "crowd": [38, 30, 17, 10, 5], "modal": "S", "line": "Strictly better as an adult."},
+        {"id": "trivia", "name": "Trivia", "crowd": [32, 38, 19, 7, 4], "modal": "A", "line": "At last, a use for that one fact."},
+        {"id": "poker", "name": "Poker", "crowd": [22, 35, 25, 12, 6], "modal": "A", "line": "Playing for pretzels, taking it personally."},
+        {"id": "charades", "name": "Charades", "crowd": [15, 27, 32, 17, 9], "modal": "B", "line": "Two words. Sounds like. No. Stop."},
+        {"id": "jigsaw-puzzle", "name": "Jigsaw puzzle", "crowd": [10, 20, 32, 25, 13], "modal": "B", "line": "Not a game, but don't tell it."},
+        {"id": "chess", "name": "Chess", "crowd": [13, 19, 24, 30, 14], "modal": "C", "line": "Two people play. Six people leave."},
+        {"id": "truth-or-dare", "name": "Truth or dare", "crowd": [5, 11, 20, 30, 34], "modal": "D", "line": "Best left in ninth grade."},
+        {"id": "karaoke", "name": "Karaoke", "crowd": [45, 4, 3, 5, 43], "modal": "S", "wild": true, "line": "Half the room is warming up. Half is leaving."}
+    ]},
+    {"day": 15, "date": "2027-01-10", "id": "pets", "title": "Pets", "emoji": "🐾", "sub": "S runs the house. D escapes the tank.", "evergreen": true, "items": [
+        {"id": "dog", "name": "Dog", "crowd": [59, 27, 9, 3, 2], "modal": "S", "line": "Thinks you hung the moon."},
+        {"id": "rabbit", "name": "Rabbit", "crowd": [16, 36, 29, 13, 6], "modal": "A", "line": "Soft, silent, eating your charger."},
+        {"id": "tortoise", "name": "Tortoise", "crowd": [17, 37, 28, 12, 6], "modal": "A", "line": "Will outlive you and the next owner."},
+        {"id": "parrot", "name": "Parrot", "crowd": [11, 23, 32, 22, 12], "modal": "B", "line": "Remembers everything. Repeats the worst."},
+        {"id": "goldfish", "name": "Goldfish", "crowd": [6, 18, 35, 28, 13], "modal": "B", "line": "Low effort on both sides."},
+        {"id": "hamster", "name": "Hamster", "crowd": [6, 17, 29, 32, 16], "modal": "C", "line": "Sleeps all day, renovates all night."},
+        {"id": "snake", "name": "Snake", "crowd": [6, 9, 14, 24, 47], "modal": "D", "line": "A great pet for someone else."},
+        {"id": "cat", "name": "Cat", "crowd": [47, 4, 3, 5, 41], "modal": "S", "wild": true, "line": "Loves you. Would deny it under oath."}
+    ]},
+    {"day": 16, "date": "2027-01-11", "id": "excuses-for-being-late", "title": "Excuses for being late", "emoji": "⏰", "sub": "S is airtight. D needs a lawyer.", "evergreen": true, "items": [
+        {"id": "the-dog-got-out", "name": "The dog got out", "crowd": [42, 31, 15, 8, 4], "modal": "S", "line": "No one asks a follow-up question."},
+        {"id": "train-delays", "name": "Train delays", "crowd": [32, 38, 19, 7, 4], "modal": "A", "line": "Comes with its own evidence."},
+        {"id": "doctor-s-appointment", "name": "Doctor's appointment", "crowd": [29, 37, 21, 8, 5], "modal": "A", "line": "Works once a quarter. Spend it wisely."},
+        {"id": "traffic", "name": "Traffic", "crowd": [14, 31, 36, 13, 6], "modal": "B", "line": "You were also the traffic."},
+        {"id": "no-parking", "name": "No parking", "crowd": [12, 29, 35, 17, 7], "modal": "B", "line": "True anywhere, forever."},
+        {"id": "overslept", "name": "Overslept", "crowd": [9, 19, 27, 32, 13], "modal": "C", "line": "Honest, but at what cost?"},
+        {"id": "my-alarm-didn-t-go-off", "name": "My alarm didn't go off", "crowd": [4, 9, 19, 32, 36], "modal": "D", "line": "It did. You were there."},
+        {"id": "on-my-way", "name": "On my way!", "crowd": [42, 4, 4, 5, 45], "modal": "D", "wild": true, "line": "Sent from the shower."}
+    ]},
+    {"day": 17, "date": "2027-01-12", "id": "ice-cream-flavors", "title": "Ice cream flavors", "emoji": "🍦", "sub": "One scoop. Cone or cup is your business.", "evergreen": true, "items": [
+        {"id": "cookie-dough", "name": "Cookie dough", "crowd": [48, 30, 14, 5, 3], "modal": "S", "line": "Invented by someone with no patience."},
+        {"id": "chocolate", "name": "Chocolate", "crowd": [34, 39, 18, 6, 3], "modal": "A", "line": "A sure thing, and it knows it."},
+        {"id": "vanilla", "name": "Vanilla", "crowd": [17, 34, 31, 12, 6], "modal": "A", "line": "Wrongly convicted of being boring."},
+        {"id": "strawberry", "name": "Strawberry", "crowd": [11, 26, 36, 19, 8], "modal": "B", "line": "Last one left in the three-flavor tub."},
+        {"id": "pistachio", "name": "Pistachio", "crowd": [16, 24, 29, 19, 12], "modal": "B", "line": "The fanciest green thing in the freezer."},
+        {"id": "cotton-candy", "name": "Cotton candy", "crowd": [7, 11, 19, 33, 30], "modal": "C", "line": "Blue is not a flavor, and yet."},
+        {"id": "rum-raisin", "name": "Rum raisin", "crowd": [5, 9, 16, 29, 41], "modal": "D", "line": "Dessert for people with a study."},
+        {"id": "mint-choc-chip", "name": "Mint choc chip", "crowd": [46, 3, 3, 5, 43], "modal": "S", "wild": true, "line": "Refreshing, or toothpaste with chips."}
+    ]},
+    {"day": 18, "date": "2027-01-13", "id": "smells", "title": "Smells", "emoji": "👃", "sub": "Close your eyes and rate the air.", "evergreen": true, "items": [
+        {"id": "fresh-coffee", "name": "Fresh coffee", "crowd": [51, 29, 12, 5, 3], "modal": "S", "line": "Better than it tastes. Don't tell the coffee."},
+        {"id": "rain-on-hot-pavement", "name": "Rain on hot pavement", "crowd": [43, 33, 15, 6, 3], "modal": "S", "line": "The word is petrichor. Go on, show off."},
+        {"id": "cut-grass", "name": "Cut grass", "crowd": [24, 38, 22, 10, 6], "modal": "A", "line": "The scent of someone else doing the work."},
+        {"id": "campfire", "name": "Campfire", "crowd": [21, 37, 26, 11, 5], "modal": "A", "line": "Lovely for one night. Then it's your jacket."},
+        {"id": "new-car", "name": "New car", "crowd": [13, 27, 35, 17, 8], "modal": "B", "line": "It's plastic. You love plastic."},
+        {"id": "swimming-pool", "name": "Swimming pool", "crowd": [8, 17, 28, 31, 16], "modal": "C", "line": "Childhood, with added chlorine."},
+        {"id": "wet-dog", "name": "Wet dog", "crowd": [2, 4, 9, 25, 60], "modal": "D", "line": "You love him. You don't love this."},
+        {"id": "gasoline", "name": "Gasoline", "crowd": [42, 5, 4, 5, 44], "modal": "D", "wild": true, "line": "A guilty pleasure at pump number four."}
+    ]},
+    {"day": 19, "date": "2027-01-14", "id": "sandwiches", "title": "Sandwiches", "emoji": "🥪", "sub": "Two slices. No open-faced loopholes.", "evergreen": true, "items": [
+        {"id": "grilled-cheese", "name": "Grilled cheese", "crowd": [48, 32, 14, 4, 2], "modal": "S", "line": "Two ingredients and a whole personality."},
+        {"id": "blt", "name": "BLT", "crowd": [30, 39, 20, 8, 3], "modal": "A", "line": "The L is there for legal reasons."},
+        {"id": "pb-j", "name": "PB&J", "crowd": [21, 35, 27, 12, 5], "modal": "A", "line": "Best thing you can make half asleep."},
+        {"id": "club", "name": "Club", "crowd": [14, 30, 35, 15, 6], "modal": "B", "line": "Held together by a toothpick and hope."},
+        {"id": "ham-and-cheese", "name": "Ham and cheese", "crowd": [12, 31, 37, 14, 6], "modal": "B", "line": "Shows up on time. Does the job."},
+        {"id": "egg-salad", "name": "Egg salad", "crowd": [7, 14, 23, 32, 24], "modal": "C", "line": "Best eaten near an open window."},
+        {"id": "cucumber", "name": "Cucumber", "crowd": [4, 9, 17, 29, 41], "modal": "D", "line": "A salad that got lost."},
+        {"id": "tuna-melt", "name": "Tuna melt", "crowd": [45, 4, 4, 5, 42], "modal": "S", "wild": true, "line": "Delicious, and now the whole floor knows."}
+    ]},
+    {"day": 20, "date": "2027-01-15", "id": "party-guests", "title": "Party guests", "emoji": "🎉", "sub": "S gets invited back. D gets a vague \"soon!\"", "evergreen": true, "items": [
+        {"id": "snack-bringer", "name": "Snack bringer", "crowd": [54, 30, 10, 4, 2], "modal": "S", "line": "Marry this person."},
+        {"id": "dish-doer", "name": "Dish doer", "crowd": [46, 34, 13, 5, 2], "modal": "S", "line": "The only hero this kitchen has known."},
+        {"id": "dog-petter", "name": "Dog petter", "crowd": [32, 38, 19, 8, 3], "modal": "A", "line": "Came for the dog. Stayed for the dog."},
+        {"id": "silent-leaver", "name": "Silent leaver", "crowd": [22, 35, 24, 12, 7], "modal": "A", "line": "Gone like smoke. Honestly impressive."},
+        {"id": "kitchen-lurker", "name": "Kitchen lurker", "crowd": [18, 30, 34, 13, 5], "modal": "B", "line": "That's where the party is anyway."},
+        {"id": "early-arriver", "name": "Early arriver", "crowd": [7, 14, 21, 31, 27], "modal": "C", "line": "You're still in a towel."},
+        {"id": "long-story-teller", "name": "Long-story teller", "crowd": [3, 7, 14, 29, 47], "modal": "D", "line": "\"Anyway, back up. So it's 2009.\""},
+        {"id": "dj-hijacker", "name": "DJ hijacker", "crowd": [41, 5, 5, 4, 45], "modal": "D", "wild": true, "line": "Either saved the night or ended it."}
+    ]},
+    {"day": 21, "date": "2027-01-16", "id": "things-on-toast", "title": "Things on toast", "emoji": "🍞", "sub": "It's only bread until you commit.", "evergreen": true, "items": [
+        {"id": "peanut-butter", "name": "Peanut butter", "crowd": [40, 35, 15, 6, 4], "modal": "S", "line": "Breakfast, lunch and glue."},
+        {"id": "cinnamon-sugar", "name": "Cinnamon sugar", "crowd": [37, 34, 18, 7, 4], "modal": "S", "line": "Dessert with a morning alibi."},
+        {"id": "butter", "name": "Butter", "crowd": [32, 40, 19, 6, 3], "modal": "A", "line": "The control group, and it's winning."},
+        {"id": "jam", "name": "Jam", "crowd": [15, 36, 32, 12, 5], "modal": "A", "line": "Sticky by design."},
+        {"id": "honey", "name": "Honey", "crowd": [12, 30, 37, 15, 6], "modal": "B", "line": "On the toast, the plate, your sleeve."},
+        {"id": "marmalade", "name": "Marmalade", "crowd": [7, 14, 24, 32, 23], "modal": "C", "line": "Jam that went to boarding school."},
+        {"id": "nothing-at-all", "name": "Nothing at all", "crowd": [2, 4, 9, 22, 63], "modal": "D", "line": "A warm, sad little square."},
+        {"id": "beans", "name": "Beans", "crowd": [43, 3, 4, 5, 45], "modal": "D", "wild": true, "line": "Dinner in one country, a dare in the rest."}
+    ]},
+    {"day": 22, "date": "2027-01-17", "id": "soups", "title": "Soups", "emoji": "🍲", "sub": "Judged in January, as intended.", "evergreen": true, "items": [
+        {"id": "chicken-noodle", "name": "Chicken noodle", "crowd": [43, 33, 15, 6, 3], "modal": "S", "line": "Prescribed by every grandmother."},
+        {"id": "ramen", "name": "Ramen", "crowd": [47, 30, 14, 6, 3], "modal": "S", "line": "The egg alone is worth the trip."},
+        {"id": "french-onion", "name": "French onion", "crowd": [32, 37, 19, 8, 4], "modal": "A", "line": "Soup wearing a cheese hat."},
+        {"id": "tomato", "name": "Tomato", "crowd": [28, 37, 22, 9, 4], "modal": "A", "line": "One half of a grilled cheese."},
+        {"id": "minestrone", "name": "Minestrone", "crowd": [9, 24, 38, 20, 9], "modal": "B", "line": "Everything in the fridge, but Italian."},
+        {"id": "gazpacho", "name": "Gazpacho", "crowd": [7, 12, 19, 33, 29], "modal": "C", "line": "Cold soup. In January."},
+        {"id": "split-pea", "name": "Split pea", "crowd": [5, 11, 20, 31, 33], "modal": "D", "line": "Looks like a swamp. Tastes like a nice swamp."},
+        {"id": "clam-chowder", "name": "Clam chowder", "crowd": [45, 4, 4, 5, 42], "modal": "S", "wild": true, "line": "White or red? Never mind. Sit down."}
+    ]},
+    {"day": 23, "date": "2027-01-18", "id": "chores", "title": "Chores", "emoji": "🧹", "sub": "Someone has to. Which are almost fun?", "evergreen": true, "items": [
+        {"id": "watering-plants", "name": "Watering plants", "crowd": [40, 34, 17, 6, 3], "modal": "S", "line": "Barely a chore. Mostly a chat."},
+        {"id": "vacuuming", "name": "Vacuuming", "crowd": [24, 38, 22, 11, 5], "modal": "A", "line": "Loud, visible progress. Excellent lines."},
+        {"id": "grocery-shopping", "name": "Grocery shopping", "crowd": [21, 34, 27, 12, 6], "modal": "A", "line": "Went for milk. Spent ninety dollars."},
+        {"id": "taking-out-trash", "name": "Taking out trash", "crowd": [10, 27, 36, 18, 9], "modal": "B", "line": "Forty seconds that count as a favor."},
+        {"id": "doing-dishes", "name": "Doing dishes", "crowd": [7, 19, 34, 27, 13], "modal": "B", "line": "There is always one more spoon."},
+        {"id": "folding-laundry", "name": "Folding laundry", "crowd": [5, 11, 22, 36, 26], "modal": "C", "line": "It lives on the chair now."},
+        {"id": "cleaning-the-bathroom", "name": "Cleaning the bathroom", "crowd": [2, 4, 9, 23, 62], "modal": "D", "line": "No podcast is long enough."},
+        {"id": "mowing-the-lawn", "name": "Mowing the lawn", "crowd": [46, 4, 3, 5, 42], "modal": "S", "wild": true, "line": "Peace and quiet, for exactly one person."}
+    ]},
+    {"day": 24, "date": "2027-01-19", "id": "plane-seats", "title": "Plane seats", "emoji": "✈️", "sub": "Same flight, very different days.", "evergreen": true, "items": [
+        {"id": "window", "name": "Window", "crowd": [47, 33, 13, 5, 2], "modal": "S", "line": "A wall to sleep on and a free movie."},
+        {"id": "next-to-an-empty-seat", "name": "Next to an empty seat", "crowd": [58, 27, 10, 3, 2], "modal": "S", "line": "The only upgrade most of us will see."},
+        {"id": "aisle", "name": "Aisle", "crowd": [31, 39, 20, 7, 3], "modal": "A", "line": "Freedom for your knees and your bladder."},
+        {"id": "exit-row", "name": "Exit row", "crowd": [33, 38, 19, 7, 3], "modal": "A", "line": "Legroom in exchange for a small promise."},
+        {"id": "over-the-wing", "name": "Over the wing", "crowd": [6, 19, 38, 27, 10], "modal": "B", "line": "Smooth ride. Scenic view of metal."},
+        {"id": "last-row", "name": "Last row", "crowd": [4, 8, 17, 38, 33], "modal": "C", "line": "Doesn't recline. Neighbors the bathroom."},
+        {"id": "middle", "name": "Middle", "crowd": [1, 3, 8, 23, 65], "modal": "D", "line": "Two armrests, neither of them yours."},
+        {"id": "front-row", "name": "Front row", "crowd": [4, 43, 4, 4, 45], "modal": "D", "wild": true, "line": "Off the plane first, bag nowhere to be found."}
+    ]},
+    {"day": 25, "date": "2027-01-20", "id": "snow-day-plans", "title": "Snow-day plans", "emoji": "⛄", "sub": "School's out. So is the car.", "evergreen": false, "items": [
+        {"id": "hot-chocolate", "name": "Hot chocolate", "crowd": [53, 30, 11, 4, 2], "modal": "S", "line": "The best part of outside is coming back in."},
+        {"id": "sledding", "name": "Sledding", "crowd": [45, 34, 13, 5, 3], "modal": "S", "line": "Ten seconds down, ten minutes up."},
+        {"id": "snowball-fight", "name": "Snowball fight", "crowd": [26, 36, 22, 10, 6], "modal": "A", "line": "Ends when someone hits the neighbor."},
+        {"id": "building-a-snowman", "name": "Building a snowman", "crowd": [20, 37, 27, 11, 5], "modal": "A", "line": "Uses every carrot in the house."},
+        {"id": "ice-skating", "name": "Ice skating", "crowd": [11, 26, 34, 19, 10], "modal": "B", "line": "Graceful for others. Loud for you."},
+        {"id": "snow-angels", "name": "Snow angels", "crowd": [8, 17, 29, 31, 15], "modal": "C", "line": "Fun until the snow finds your neck."},
+        {"id": "shoveling", "name": "Shoveling", "crowd": [2, 4, 10, 26, 58], "modal": "D", "line": "It's snowing on the bit you just did."},
+        {"id": "staying-in-bed", "name": "Staying in bed", "crowd": [43, 3, 5, 4, 45], "modal": "D", "wild": true, "line": "A day off, or a day wasted."}
+    ]},
+    {"day": 26, "date": "2027-01-21", "id": "pasta-shapes", "title": "Pasta shapes", "emoji": "🍝", "sub": "Same dough. Somehow it matters.", "evergreen": true, "items": [
+        {"id": "rigatoni", "name": "Rigatoni", "crowd": [43, 34, 15, 5, 3], "modal": "S", "line": "Penne, but it goes to the gym."},
+        {"id": "lasagna", "name": "Lasagna", "crowd": [46, 31, 14, 6, 3], "modal": "S", "line": "Pasta as architecture."},
+        {"id": "spaghetti", "name": "Spaghetti", "crowd": [28, 37, 22, 9, 4], "modal": "A", "line": "Refuses to be eaten neatly."},
+        {"id": "fusilli", "name": "Fusilli", "crowd": [19, 37, 28, 11, 5], "modal": "A", "line": "Holds sauce like a grudge."},
+        {"id": "penne", "name": "Penne", "crowd": [12, 31, 38, 14, 5], "modal": "B", "line": "The office chair of pasta."},
+        {"id": "farfalle", "name": "Farfalle", "crowd": [8, 19, 30, 32, 11], "modal": "C", "line": "Dressed up, cooked unevenly."},
+        {"id": "orzo", "name": "Orzo", "crowd": [7, 13, 22, 27, 31], "modal": "D", "line": "Rice with a secret."},
+        {"id": "angel-hair", "name": "Angel hair", "crowd": [43, 4, 3, 5, 45], "modal": "D", "wild": true, "line": "Perfect for nine seconds, then it's paste."}
+    ]},
+    {"day": 27, "date": "2027-01-22", "id": "karaoke-picks", "title": "Karaoke picks", "emoji": "🎤", "sub": "S brings the house down. D clears it.", "evergreen": true, "items": [
+        {"id": "the-power-ballad", "name": "The power ballad", "crowd": [48, 31, 13, 5, 3], "modal": "S", "line": "Eyes closed, fist up, notes optional."},
+        {"id": "the-one-everyone-knows", "name": "The one everyone knows", "crowd": [35, 39, 17, 6, 3], "modal": "A", "line": "The room does the work for you."},
+        {"id": "the-duet", "name": "The duet", "crowd": [23, 37, 25, 10, 5], "modal": "A", "line": "Two singers, one set of lyrics between them."},
+        {"id": "the-cartoon-theme", "name": "The cartoon theme", "crowd": [18, 30, 33, 13, 6], "modal": "B", "line": "Word perfect since age six."},
+        {"id": "the-slow-sad-one", "name": "The slow sad one", "crowd": [6, 13, 23, 34, 24], "modal": "C", "line": "We should check on them."},
+        {"id": "the-seven-minute-epic", "name": "The seven-minute epic", "crowd": [5, 9, 15, 30, 41], "modal": "D", "line": "There's a guitar solo. You'll just stand there."},
+        {"id": "the-one-nobody-knows", "name": "The one nobody knows", "crowd": [3, 6, 13, 29, 49], "modal": "D", "line": "\"Trust me, the chorus is great.\""},
+        {"id": "the-fast-rap", "name": "The fast rap", "crowd": [46, 3, 4, 5, 42], "modal": "S", "wild": true, "line": "Verse one: flawless. Verse two: mumbling."}
+    ]},
+    {"day": 28, "date": "2027-01-23", "id": "dips", "title": "Dips", "emoji": "🥣", "sub": "The chip is just a spoon.", "evergreen": true, "items": [
+        {"id": "guacamole", "name": "Guacamole", "crowd": [53, 28, 12, 4, 3], "modal": "S", "line": "Yes, you know it's extra."},
+        {"id": "queso", "name": "Queso", "crowd": [45, 33, 14, 5, 3], "modal": "S", "line": "Cheese with no responsibilities."},
+        {"id": "salsa", "name": "Salsa", "crowd": [31, 40, 19, 7, 3], "modal": "A", "line": "\"It's not that hot,\" said a liar."},
+        {"id": "hummus", "name": "Hummus", "crowd": [19, 36, 28, 11, 6], "modal": "A", "line": "The dip that passes for lunch."},
+        {"id": "french-onion-dip", "name": "French onion dip", "crowd": [11, 28, 38, 16, 7], "modal": "B", "line": "Soup mix living its best life."},
+        {"id": "bean-dip", "name": "Bean dip", "crowd": [5, 11, 21, 35, 28], "modal": "C", "line": "Tastes better than it photographs."},
+        {"id": "cottage-cheese", "name": "Cottage cheese", "crowd": [6, 9, 14, 24, 47], "modal": "D", "line": "Went viral. Still cottage cheese."},
+        {"id": "ranch", "name": "Ranch", "crowd": [45, 4, 3, 5, 43], "modal": "S", "wild": true, "line": "Half the room dips pizza in it. Half just gasped."}
+    ]},
+    {"day": 29, "date": "2027-01-24", "id": "ways-to-cook-an-egg", "title": "Ways to cook an egg", "emoji": "🍳", "sub": "One ingredient, endless arguments.", "evergreen": true, "items": [
+        {"id": "fried", "name": "Fried", "crowd": [39, 34, 18, 6, 3], "modal": "S", "line": "Crispy edges or don't bother."},
+        {"id": "scrambled", "name": "Scrambled", "crowd": [32, 38, 19, 8, 3], "modal": "A", "line": "What every omelet turns into."},
+        {"id": "soft-boiled", "name": "Soft-boiled", "crowd": [18, 36, 27, 13, 6], "modal": "A", "line": "Comes with its own little cup."},
+        {"id": "omelet", "name": "Omelet", "crowd": [16, 31, 36, 12, 5], "modal": "B", "line": "Folded confidence."},
+        {"id": "deviled", "name": "Deviled", "crowd": [13, 28, 34, 16, 9], "modal": "B", "line": "First empty plate at every party."},
+        {"id": "hard-boiled", "name": "Hard-boiled", "crowd": [7, 17, 26, 33, 17], "modal": "C", "line": "A snack that announces itself."},
+        {"id": "microwaved", "name": "Microwaved", "crowd": [2, 3, 8, 21, 66], "modal": "D", "line": "It exploded, didn't it?"},
+        {"id": "poached", "name": "Poached", "crowd": [42, 4, 4, 45, 5], "modal": "C", "wild": true, "line": "Silky and perfect, or a ghost in a pot."}
+    ]},
+    {"day": 30, "date": "2027-01-25", "id": "ways-to-wake-up", "title": "Ways to wake up", "emoji": "🌅", "sub": "S is bliss. D is a leaf blower.", "evergreen": true, "items": [
+        {"id": "no-alarm-at-all", "name": "No alarm at all", "crowd": [63, 24, 8, 3, 2], "modal": "S", "line": "The real luxury item."},
+        {"id": "someone-else-cooking", "name": "Someone else cooking", "crowd": [47, 34, 12, 5, 2], "modal": "S", "line": "Love is a frying pan you didn't touch."},
+        {"id": "sunlight", "name": "Sunlight", "crowd": [29, 40, 20, 8, 3], "modal": "A", "line": "Free, gentle, and rude in June."},
+        {"id": "cat-on-your-face", "name": "Cat on your face", "crowd": [19, 33, 25, 14, 9], "modal": "A", "line": "Breakfast was due four minutes ago."},
+        {"id": "phone-alarm", "name": "Phone alarm", "crowd": [4, 14, 37, 30, 15], "modal": "B", "line": "You heard that ringtone just now."},
+        {"id": "kids-on-the-bed", "name": "Kids on the bed", "crowd": [9, 16, 23, 32, 20], "modal": "C", "line": "Adorable until you check the clock."},
+        {"id": "leaf-blower", "name": "Leaf blower", "crowd": [1, 2, 6, 17, 74], "modal": "D", "line": "Seven a.m. On a Saturday. In winter."},
+        {"id": "nine-snoozes", "name": "Nine snoozes", "crowd": [4, 42, 4, 5, 45], "modal": "D", "wild": true, "line": "An hour of sleep, served in slices."}
+    ]},
+    {"day": 31, "date": "2027-01-26", "id": "fruit", "title": "Fruit", "emoji": "🍉", "sub": "Raw and ripe. No smoothies.", "evergreen": true, "items": [
+        {"id": "mango", "name": "Mango", "crowd": [45, 31, 15, 6, 3], "modal": "S", "line": "Worth the mess and the flossing."},
+        {"id": "strawberries", "name": "Strawberries", "crowd": [42, 37, 14, 5, 2], "modal": "S", "line": "Flawless in June, a gamble in January."},
+        {"id": "watermelon", "name": "Watermelon", "crowd": [33, 39, 18, 7, 3], "modal": "A", "line": "Mostly water, entirely summer."},
+        {"id": "apple", "name": "Apple", "crowd": [14, 37, 31, 13, 5], "modal": "A", "line": "Reliable. Loud in meetings."},
+        {"id": "banana", "name": "Banana", "crowd": [13, 30, 36, 14, 7], "modal": "B", "line": "Green, green, green, brown."},
+        {"id": "honeydew", "name": "Honeydew", "crowd": [4, 9, 20, 37, 30], "modal": "C", "line": "The filler in every fruit salad."},
+        {"id": "grapefruit", "name": "Grapefruit", "crowd": [6, 11, 19, 30, 34], "modal": "D", "line": "Needs its own spoon and a pep talk."},
+        {"id": "coconut", "name": "Coconut", "crowd": [46, 4, 3, 5, 42], "modal": "S", "wild": true, "line": "Paradise, or sunscreen."}
+    ]},
+    {"day": 32, "date": "2027-01-27", "id": "texting-habits", "title": "Texting habits", "emoji": "💬", "sub": "How people reply says plenty.", "evergreen": true, "items": [
+        {"id": "replying-right-away", "name": "Replying right away", "crowd": [40, 34, 16, 6, 4], "modal": "S", "line": "Either very kind or very bored."},
+        {"id": "memes-no-words", "name": "Memes, no words", "crowd": [33, 37, 18, 8, 4], "modal": "A", "line": "A complete sentence, really."},
+        {"id": "perfect-punctuation", "name": "Perfect punctuation", "crowd": [17, 34, 28, 14, 7], "modal": "A", "line": "A professor, or furious."},
+        {"id": "thumbs-up-reaction", "name": "Thumbs-up reaction", "crowd": [12, 26, 34, 18, 10], "modal": "B", "line": "Message received. Feelings withheld."},
+        {"id": "six-texts-in-a-row", "name": "Six texts in a row", "crowd": [8, 15, 24, 32, 21], "modal": "C", "line": "Buzz. Buzz. Buzz. Buzz. Buzz. Buzz."},
+        {"id": "replying-in-three-days", "name": "Replying in three days", "crowd": [5, 12, 22, 35, 26], "modal": "C", "line": "\"Just saw this!\" No you didn't."},
+        {"id": "k", "name": "\"k\"", "crowd": [1, 3, 7, 19, 70], "modal": "D", "line": "One letter, whole argument."},
+        {"id": "voice-notes", "name": "Voice notes", "crowd": [43, 4, 3, 5, 45], "modal": "D", "wild": true, "line": "A podcast with one subscriber."}
+    ]},
+    {"day": 33, "date": "2027-01-28", "id": "donuts", "title": "Donuts", "emoji": "🍩", "sub": "The box is open. Choose fast.", "evergreen": true, "items": [
+        {"id": "glazed", "name": "Glazed", "crowd": [46, 33, 14, 5, 2], "modal": "S", "line": "Light as air, gone in two bites."},
+        {"id": "chocolate-frosted", "name": "Chocolate frosted", "crowd": [34, 39, 18, 6, 3], "modal": "A", "line": "First to leave the box, every time."},
+        {"id": "boston-cream", "name": "Boston cream", "crowd": [32, 36, 18, 9, 5], "modal": "A", "line": "The rare good surprise."},
+        {"id": "old-fashioned", "name": "Old-fashioned", "crowd": [19, 31, 34, 11, 5], "modal": "B", "line": "Craggy, plain, correct."},
+        {"id": "sprinkles", "name": "Sprinkles", "crowd": [12, 26, 36, 17, 9], "modal": "B", "line": "Tastes like plain, feels like a birthday."},
+        {"id": "powdered", "name": "Powdered", "crowd": [6, 14, 24, 34, 22], "modal": "C", "line": "A cough waiting to happen."},
+        {"id": "plain", "name": "Plain", "crowd": [2, 6, 14, 30, 48], "modal": "D", "line": "A bagel with low self-esteem."},
+        {"id": "jelly-filled", "name": "Jelly-filled", "crowd": [45, 4, 3, 5, 43], "modal": "S", "wild": true, "line": "One bite in, one shirt down."}
+    ]},
+    {"day": 34, "date": "2027-01-29", "id": "theme-park-rides", "title": "Theme-park rides", "emoji": "🎢", "sub": "The wait counts against them.", "evergreen": true, "items": [
+        {"id": "roller-coaster", "name": "Roller coaster", "crowd": [57, 26, 10, 4, 3], "modal": "S", "line": "Ninety minutes of line, ninety seconds of joy."},
+        {"id": "log-flume", "name": "Log flume", "crowd": [30, 38, 20, 8, 4], "modal": "A", "line": "You will be damp until bedtime."},
+        {"id": "bumper-cars", "name": "Bumper cars", "crowd": [25, 39, 23, 9, 4], "modal": "A", "line": "Settle it here instead of on the drive home."},
+        {"id": "ferris-wheel", "name": "Ferris wheel", "crowd": [12, 30, 36, 15, 7], "modal": "B", "line": "A nice sit-down, but high."},
+        {"id": "haunted-house", "name": "Haunted house", "crowd": [14, 26, 32, 18, 10], "modal": "B", "line": "A dark hallway and one bored teenager."},
+        {"id": "carousel", "name": "Carousel", "crowd": [6, 16, 26, 34, 18], "modal": "C", "line": "Slow horses, excellent music."},
+        {"id": "spinning-teacups", "name": "Spinning teacups", "crowd": [5, 11, 20, 30, 34], "modal": "D", "line": "Lunch has second thoughts."},
+        {"id": "drop-tower", "name": "Drop tower", "crowd": [43, 4, 3, 4, 46], "modal": "D", "wild": true, "line": "\"Again!\" or \"never again.\""}
+    ]},
+    {"day": 35, "date": "2027-01-30", "id": "cheese", "title": "Cheese", "emoji": "🧀", "sub": "On its own. No crackers to hide behind.", "evergreen": true, "items": [
+        {"id": "cheddar", "name": "Cheddar", "crowd": [42, 36, 15, 5, 2], "modal": "S", "line": "Already in your fridge, doing fine."},
+        {"id": "parmesan", "name": "Parmesan", "crowd": [40, 34, 17, 6, 3], "modal": "S", "line": "Say when. No, really, say when."},
+        {"id": "mozzarella", "name": "Mozzarella", "crowd": [34, 38, 18, 7, 3], "modal": "A", "line": "Famous for stretching."},
+        {"id": "brie", "name": "Brie", "crowd": [23, 36, 24, 11, 6], "modal": "A", "line": "You're only pretending to eat it slowly."},
+        {"id": "feta", "name": "Feta", "crowd": [13, 29, 37, 14, 7], "modal": "B", "line": "The entire salad budget."},
+        {"id": "swiss", "name": "Swiss", "crowd": [6, 16, 29, 35, 14], "modal": "C", "line": "Paying full price for holes."},
+        {"id": "wrapped-slices", "name": "Wrapped slices", "crowd": [8, 12, 19, 27, 34], "modal": "D", "line": "Melts like a dream, unwraps like a chore."},
+        {"id": "blue-cheese", "name": "Blue cheese", "crowd": [42, 3, 4, 5, 46], "modal": "D", "wild": true, "line": "A delicacy, or a warning."}
+    ]},
+    {"day": 36, "date": "2027-01-31", "id": "dog-breeds", "title": "Dog breeds", "emoji": "🐕", "sub": "They're all good. Rank them anyway.", "evergreen": true, "items": [
+        {"id": "golden-retriever", "name": "Golden retriever", "crowd": [55, 29, 11, 3, 2], "modal": "S", "line": "Has yet to have a bad day."},
+        {"id": "corgi", "name": "Corgi", "crowd": [41, 35, 16, 5, 3], "modal": "S", "line": "All ears, no legs, full confidence."},
+        {"id": "border-collie", "name": "Border collie", "crowd": [28, 39, 21, 8, 4], "modal": "A", "line": "Needs a job. Will take yours."},
+        {"id": "dachshund", "name": "Dachshund", "crowd": [22, 37, 25, 10, 6], "modal": "A", "line": "Long dog, longer list of grievances."},
+        {"id": "husky", "name": "Husky", "crowd": [18, 28, 33, 14, 7], "modal": "B", "line": "Will now perform the song of dinner."},
+        {"id": "poodle", "name": "Poodle", "crowd": [8, 19, 28, 33, 12], "modal": "C", "line": "Far smarter than the haircut suggests."},
+        {"id": "chihuahua", "name": "Chihuahua", "crowd": [7, 11, 19, 28, 35], "modal": "D", "line": "Four pounds of unfinished business."},
+        {"id": "pug", "name": "Pug", "crowd": [45, 4, 4, 5, 42], "modal": "S", "wild": true, "line": "Snores like a truck, stares like a baby."}
+    ]},
+    {"day": 37, "date": "2027-02-01", "id": "hotel-perks", "title": "Hotel perks", "emoji": "🛎️", "sub": "S makes you book another night.", "evergreen": true, "items": [
+        {"id": "free-breakfast", "name": "Free breakfast", "crowd": [51, 30, 12, 5, 2], "modal": "S", "line": "Four mini muffins in a napkin, for later."},
+        {"id": "blackout-curtains", "name": "Blackout curtains", "crowd": [43, 33, 15, 6, 3], "modal": "S", "line": "Good morning, or possibly good evening."},
+        {"id": "late-checkout", "name": "Late checkout", "crowd": [36, 39, 16, 6, 3], "modal": "A", "line": "Two extra hours of doing nothing."},
+        {"id": "a-pool", "name": "A pool", "crowd": [20, 38, 26, 11, 5], "modal": "A", "line": "Packed the swimsuit. Never got in."},
+        {"id": "tiny-shampoo", "name": "Tiny shampoo", "crowd": [9, 23, 36, 21, 11], "modal": "B", "line": "You have a drawer of these at home."},
+        {"id": "a-hotel-gym", "name": "A hotel gym", "crowd": [6, 13, 24, 36, 21], "modal": "C", "line": "You looked at it. That counts."},
+        {"id": "an-iron", "name": "An iron", "crowd": [2, 6, 16, 34, 42], "modal": "D", "line": "It has seen things and it leaks."},
+        {"id": "the-minibar", "name": "The minibar", "crowd": [4, 41, 5, 4, 46], "modal": "D", "wild": true, "line": "Joy, at nine dollars a peanut."}
+    ]},
+    {"day": 38, "date": "2027-02-02", "id": "weather", "title": "Weather", "emoji": "⛅", "sub": "Ask the groundhog. Then overrule it.", "evergreen": true, "items": [
+        {"id": "crisp-fall-day", "name": "Crisp fall day", "crowd": [52, 30, 12, 4, 2], "modal": "S", "line": "The correct answer, wearing a sweater."},
+        {"id": "warm-and-breezy", "name": "Warm and breezy", "crowd": [36, 40, 17, 5, 2], "modal": "A", "line": "Zero complaints on record."},
+        {"id": "first-snow", "name": "First snow", "crowd": [38, 34, 16, 7, 5], "modal": "S", "line": "Magic until it reaches the road."},
+        {"id": "thunderstorm", "name": "Thunderstorm", "crowd": [28, 35, 22, 10, 5], "modal": "A", "line": "Best enjoyed from a porch."},
+        {"id": "fog", "name": "Fog", "crowd": [11, 22, 33, 21, 13], "modal": "B", "line": "Free mystery, terrible driving."},
+        {"id": "drizzle", "name": "Drizzle", "crowd": [2, 8, 20, 38, 32], "modal": "C", "line": "Too little for an umbrella, plenty for your hair."},
+        {"id": "heat-wave", "name": "Heat wave", "crowd": [5, 9, 16, 28, 42], "modal": "D", "line": "The steering wheel is lava."},
+        {"id": "blizzard", "name": "Blizzard", "crowd": [46, 4, 3, 5, 42], "modal": "S", "wild": true, "line": "Cozy adventure, or eleven hours of shoveling."}
+    ]},
+    {"day": 39, "date": "2027-02-03", "id": "taco-fillings", "title": "Taco fillings", "emoji": "🌮", "sub": "Two bites, then it falls apart.", "evergreen": true, "items": [
+        {"id": "al-pastor", "name": "Al pastor", "crowd": [44, 32, 15, 5, 4], "modal": "S", "line": "Pineapple, finally used correctly."},
+        {"id": "carne-asada", "name": "Carne asada", "crowd": [42, 35, 15, 5, 3], "modal": "S", "line": "Char, lime, silence."},
+        {"id": "carnitas", "name": "Carnitas", "crowd": [33, 39, 18, 7, 3], "modal": "A", "line": "Took all day. Gone in a minute."},
+        {"id": "grilled-shrimp", "name": "Grilled shrimp", "crowd": [19, 35, 28, 12, 6], "modal": "A", "line": "Four per taco. You'll count."},
+        {"id": "ground-beef", "name": "Ground beef", "crowd": [13, 27, 35, 17, 8], "modal": "B", "line": "Crunchy shell, packet seasoning, childhood."},
+        {"id": "bean-and-cheese", "name": "Bean and cheese", "crowd": [9, 20, 28, 33, 10], "modal": "C", "line": "The backup plan that keeps showing up."},
+        {"id": "tofu", "name": "Tofu", "crowd": [4, 8, 14, 27, 47], "modal": "D", "line": "Trying its best out there."},
+        {"id": "fried-fish", "name": "Fried fish", "crowd": [45, 4, 5, 4, 42], "modal": "S", "wild": true, "line": "Beach food, or a trust exercise."}
+    ]},
+    {"day": 40, "date": "2027-02-04", "id": "mythical-creatures", "title": "Mythical creatures", "emoji": "🐉", "sub": "Would you want one around?", "evergreen": true, "items": [
+        {"id": "dragon", "name": "Dragon", "crowd": [52, 28, 12, 5, 3], "modal": "S", "line": "Heating bill: zero."},
+        {"id": "phoenix", "name": "Phoenix", "crowd": [35, 38, 18, 6, 3], "modal": "A", "line": "Burns out, comes back better."},
+        {"id": "unicorn", "name": "Unicorn", "crowd": [20, 33, 28, 12, 7], "modal": "A", "line": "A horse with a bit extra."},
+        {"id": "mermaid", "name": "Mermaid", "crowd": [13, 28, 37, 14, 8], "modal": "B", "line": "Great voice, terrible commute."},
+        {"id": "werewolf", "name": "Werewolf", "crowd": [9, 21, 34, 24, 12], "modal": "B", "line": "Unavailable one night a month."},
+        {"id": "ghost", "name": "Ghost", "crowd": [7, 14, 24, 34, 21], "modal": "C", "line": "A free roommate who won't do dishes."},
+        {"id": "zombie", "name": "Zombie", "crowd": [3, 6, 12, 25, 54], "modal": "D", "line": "All appetite, no conversation."},
+        {"id": "bigfoot", "name": "Bigfoot", "crowd": [43, 4, 4, 4, 45], "modal": "D", "wild": true, "line": "Nine feet tall and still camera shy."}
+    ]},
+    {"day": 41, "date": "2027-02-05", "id": "chocolate", "title": "Chocolate", "emoji": "🍫", "sub": "One square each. Allegedly.", "evergreen": true, "items": [
+        {"id": "sea-salt-caramel", "name": "Sea salt caramel", "crowd": [48, 31, 13, 5, 3], "modal": "S", "line": "Dessert discovered salt and never looked back."},
+        {"id": "milk", "name": "Milk", "crowd": [38, 35, 18, 6, 3], "modal": "S", "line": "What chocolate means until you're thirty."},
+        {"id": "dark", "name": "Dark", "crowd": [33, 34, 19, 9, 5], "modal": "A", "line": "For people who read the percentage."},
+        {"id": "hazelnut", "name": "Hazelnut", "crowd": [27, 40, 21, 8, 4], "modal": "A", "line": "The good one at the bottom of the box."},
+        {"id": "mint", "name": "Mint", "crowd": [15, 27, 32, 16, 10], "modal": "B", "line": "After dinner, or instead of it."},
+        {"id": "orange", "name": "Orange", "crowd": [10, 18, 25, 29, 18], "modal": "C", "line": "Tap, unwrap, argue."},
+        {"id": "with-raisins", "name": "With raisins", "crowd": [4, 8, 16, 30, 42], "modal": "D", "line": "Two snacks ruined at once."},
+        {"id": "white", "name": "White", "crowd": [44, 3, 3, 4, 46], "modal": "D", "wild": true, "line": "Is it even chocolate? That's the whole fight."}
+    ]},
+    {"day": 42, "date": "2027-02-06", "id": "sports-to-watch", "title": "Sports to watch", "emoji": "🏟️", "sub": "From the couch, snacks within reach.", "evergreen": true, "items": [
+        {"id": "soccer", "name": "Soccer", "crowd": [43, 32, 15, 6, 4], "modal": "S", "line": "One goal. Grown adults in tears."},
+        {"id": "basketball", "name": "Basketball", "crowd": [41, 36, 15, 5, 3], "modal": "S", "line": "Two minutes left. See you in half an hour."},
+        {"id": "gymnastics", "name": "Gymnastics", "crowd": [28, 37, 22, 9, 4], "modal": "A", "line": "You, eating chips: \"Bit of a wobble.\""},
+        {"id": "tennis", "name": "Tennis", "crowd": [16, 36, 29, 13, 6], "modal": "A", "line": "Comes with assigned silence."},
+        {"id": "curling", "name": "Curling", "crowd": [18, 27, 32, 14, 9], "modal": "B", "line": "Aggressive sweeping. Strangely gripping."},
+        {"id": "darts", "name": "Darts", "crowd": [7, 16, 26, 34, 17], "modal": "C", "line": "Math homework with a crowd."},
+        {"id": "fishing", "name": "Fishing", "crowd": [3, 6, 12, 26, 53], "modal": "D", "line": "Waiting, televised."},
+        {"id": "golf", "name": "Golf", "crowd": [5, 44, 4, 5, 42], "modal": "A", "wild": true, "line": "Gripping drama, or the best nap of the week."}
+    ]},
+    {"day": 43, "date": "2027-02-07", "id": "coffee-orders", "title": "Coffee orders", "emoji": "☕", "sub": "The cup says a lot about you.", "evergreen": true, "items": [
+        {"id": "iced-coffee", "name": "Iced coffee", "crowd": [42, 31, 16, 7, 4], "modal": "S", "line": "Same order in August and in a blizzard."},
+        {"id": "cappuccino", "name": "Cappuccino", "crowd": [38, 36, 17, 6, 3], "modal": "S", "line": "Mostly foam, fully committed."},
+        {"id": "latte", "name": "Latte", "crowd": [32, 39, 19, 7, 3], "modal": "A", "line": "Warm milk for grown-ups."},
+        {"id": "black-coffee", "name": "Black coffee", "crowd": [27, 34, 22, 11, 6], "modal": "A", "line": "No milk, no sugar, no small talk."},
+        {"id": "espresso", "name": "Espresso", "crowd": [20, 30, 32, 12, 6], "modal": "B", "line": "Two sips and a personality."},
+        {"id": "instant", "name": "Instant", "crowd": [6, 13, 23, 35, 23], "modal": "C", "line": "Hot, brown, technically a win."},
+        {"id": "decaf", "name": "Decaf", "crowd": [3, 7, 15, 30, 45], "modal": "D", "line": "Coffee's cover band."},
+        {"id": "pumpkin-spice", "name": "Pumpkin spice", "crowd": [46, 3, 4, 4, 43], "modal": "S", "wild": true, "line": "A season, a candle, a debate."}
+    ]},
+    {"day": 44, "date": "2027-02-08", "id": "work-perks", "title": "Work perks", "emoji": "💼", "sub": "S keeps you. D needs a group photo.", "evergreen": true, "items": [
+        {"id": "four-day-week", "name": "Four-day week", "crowd": [67, 21, 7, 3, 2], "modal": "S", "line": "The only perk that's also a weekend."},
+        {"id": "dog-friendly-office", "name": "Dog-friendly office", "crowd": [38, 34, 17, 7, 4], "modal": "S", "line": "Productivity down. Morale unbelievable."},
+        {"id": "free-snacks", "name": "Free snacks", "crowd": [22, 39, 25, 10, 4], "modal": "A", "line": "The raise was almonds."},
+        {"id": "window-desk", "name": "Window desk", "crowd": [15, 30, 35, 13, 7], "modal": "B", "line": "A view of people who are outside."},
+        {"id": "unlimited-vacation", "name": "Unlimited vacation", "crowd": [21, 22, 28, 15, 14], "modal": "B", "line": "Unlimited, as in no one knows how to ask."},
+        {"id": "ping-pong-table", "name": "Ping-pong table", "crowd": [5, 13, 27, 35, 20], "modal": "C", "line": "Used twice, by the same two guys."},
+        {"id": "team-building-day", "name": "Team-building day", "crowd": [2, 6, 14, 31, 47], "modal": "D", "line": "Someone will be blindfolded."},
+        {"id": "working-from-home", "name": "Working from home", "crowd": [48, 4, 3, 3, 42], "modal": "S", "wild": true, "line": "No commute, no pants, no witnesses."}
+    ]},
+    {"day": 45, "date": "2027-02-09", "id": "pancake-toppings", "title": "Pancake toppings", "emoji": "🥞", "sub": "It's Pancake Day. Stack responsibly.", "evergreen": true, "items": [
+        {"id": "maple-syrup", "name": "Maple syrup", "crowd": [59, 26, 10, 3, 2], "modal": "S", "line": "Lives in a jug shaped like a leaf."},
+        {"id": "butter", "name": "Butter", "crowd": [31, 41, 19, 6, 3], "modal": "A", "line": "Already melting, already winning."},
+        {"id": "chocolate-chips", "name": "Chocolate chips", "crowd": [27, 36, 23, 9, 5], "modal": "A", "line": "Dessert, but before nine."},
+        {"id": "blueberries", "name": "Blueberries", "crowd": [19, 31, 33, 12, 5], "modal": "B", "line": "Hot, purple, and out for your shirt."},
+        {"id": "whipped-cream", "name": "Whipped cream", "crowd": [13, 28, 35, 16, 8], "modal": "B", "line": "Breakfast stops pretending."},
+        {"id": "banana-slices", "name": "Banana slices", "crowd": [8, 19, 28, 32, 13], "modal": "C", "line": "Mostly there for the photo."},
+        {"id": "ketchup", "name": "Ketchup", "crowd": [2, 2, 4, 12, 80], "modal": "D", "line": "Somewhere, someone did this."},
+        {"id": "lemon-and-sugar", "name": "Lemon and sugar", "crowd": [44, 3, 4, 45, 4], "modal": "C", "wild": true, "line": "Perfection, or what you do when the syrup runs out."}
+    ]},
+    {"day": 46, "date": "2027-02-10", "id": "condiments", "title": "Condiments", "emoji": "🍯", "sub": "The fridge door, ranked.", "evergreen": true, "items": [
+        {"id": "hot-sauce", "name": "Hot sauce", "crowd": [46, 31, 14, 6, 3], "modal": "S", "line": "Carried in a bag by people you trust."},
+        {"id": "soy-sauce", "name": "Soy sauce", "crowd": [38, 36, 17, 6, 3], "modal": "S", "line": "There are eleven packets in your drawer."},
+        {"id": "barbecue-sauce", "name": "Barbecue sauce", "crowd": [31, 38, 20, 8, 3], "modal": "A", "line": "Smoke, sugar, napkins."},
+        {"id": "ketchup", "name": "Ketchup", "crowd": [28, 37, 21, 9, 5], "modal": "A", "line": "The first sauce you ever loved."},
+        {"id": "mustard", "name": "Mustard", "crowd": [17, 29, 34, 13, 7], "modal": "B", "line": "Yellow for hot dogs, grainy for company."},
+        {"id": "relish", "name": "Relish", "crowd": [4, 10, 22, 37, 27], "modal": "C", "line": "Pickles that gave up."},
+        {"id": "tartar-sauce", "name": "Tartar sauce", "crowd": [5, 11, 21, 29, 34], "modal": "D", "line": "One job. Fish. Then home."},
+        {"id": "mayo", "name": "Mayo", "crowd": [43, 4, 4, 4, 45], "modal": "D", "wild": true, "line": "The quiet half of a good sandwich, or a crime."}
+    ]},
+    {"day": 47, "date": "2027-02-11", "id": "punctuation-marks", "title": "Punctuation marks", "emoji": "❗", "sub": "For the group chat's resident editor.", "evergreen": true, "items": [
+        {"id": "question-mark", "name": "Question mark", "crowd": [38, 34, 18, 7, 3], "modal": "S", "line": "Does exactly what you think?"},
+        {"id": "oxford-comma", "name": "Oxford comma", "crowd": [43, 27, 16, 8, 6], "modal": "S", "line": "Saves lists, tempers, and marriages."},
+        {"id": "exclamation-point", "name": "Exclamation point", "crowd": [24, 34, 25, 12, 5], "modal": "A", "line": "Sounding friendly since email was invented!"},
+        {"id": "em-dash", "name": "Em dash", "crowd": [21, 32, 24, 13, 10], "modal": "A", "line": "Loved by writers — and now a suspect."},
+        {"id": "ellipsis", "name": "Ellipsis", "crowd": [11, 22, 31, 23, 13], "modal": "B", "line": "\"Can we talk later...\" Can we what?"},
+        {"id": "apostrophe", "name": "Apostrophe", "crowd": [6, 16, 30, 34, 14], "modal": "C", "line": "Its hard. It's easy. It's misplaced."},
+        {"id": "texting-periods", "name": "Texting periods", "crowd": [5, 9, 17, 30, 39], "modal": "D", "line": "Fine."},
+        {"id": "semicolon", "name": "Semicolon", "crowd": [4, 45, 4, 5, 42], "modal": "A", "wild": true, "line": "Elegant; or showing off."}
+    ]},
+    {"day": 48, "date": "2027-02-12", "id": "candy", "title": "Candy", "emoji": "🍬", "sub": "No chocolate. Pure sugar, pure judgment.", "evergreen": true, "items": [
+        {"id": "sour-worms", "name": "Sour worms", "crowd": [42, 32, 16, 6, 4], "modal": "S", "line": "Your tongue would like a word."},
+        {"id": "gummy-bears", "name": "Gummy bears", "crowd": [39, 36, 17, 5, 3], "modal": "S", "line": "Everyone has a color, and everyone is wrong."},
+        {"id": "caramels", "name": "Caramels", "crowd": [18, 36, 28, 12, 6], "modal": "A", "line": "A standoff with your fillings."},
+        {"id": "jelly-beans", "name": "Jelly beans", "crowd": [16, 34, 30, 13, 7], "modal": "A", "line": "One in ten is a trap."},
+        {"id": "lollipops", "name": "Lollipops", "crowd": [9, 26, 38, 18, 9], "modal": "B", "line": "Licked for a minute, then crunched."},
+        {"id": "candy-canes", "name": "Candy canes", "crowd": [5, 14, 26, 37, 18], "modal": "C", "line": "A decoration you're allowed to eat."},
+        {"id": "candy-corn", "name": "Candy corn", "crowd": [7, 10, 16, 27, 40], "modal": "D", "line": "Wax with ambition."},
+        {"id": "black-licorice", "name": "Black licorice", "crowd": [42, 3, 3, 5, 47], "modal": "D", "wild": true, "line": "A lifelong love, or a lifelong grudge."}
+    ]},
+    {"day": 49, "date": "2027-02-13", "id": "game-day-snacks", "title": "Game-day snacks", "emoji": "🏈", "sub": "For the big couch tomorrow.", "evergreen": true, "items": [
+        {"id": "wings", "name": "Wings", "crowd": [54, 29, 11, 4, 2], "modal": "S", "line": "Order double. You'll still run out."},
+        {"id": "pigs-in-blankets", "name": "Pigs in blankets", "crowd": [31, 37, 20, 8, 4], "modal": "A", "line": "Gone before kickoff."},
+        {"id": "nachos", "name": "Nachos", "crowd": [35, 39, 17, 6, 3], "modal": "A", "line": "First layer: treasure. The rest: archaeology."},
+        {"id": "seven-layer-dip", "name": "Seven-layer dip", "crowd": [21, 31, 32, 11, 5], "modal": "B", "line": "Most chips only make it to layer three."},
+        {"id": "potato-skins", "name": "Potato skins", "crowd": [14, 31, 34, 14, 7], "modal": "B", "line": "Little boats with a cargo of cheese."},
+        {"id": "pretzels", "name": "Pretzels", "crowd": [7, 18, 29, 34, 12], "modal": "C", "line": "There if you need them. You don't."},
+        {"id": "veggie-tray", "name": "Veggie tray", "crowd": [2, 6, 15, 32, 45], "modal": "D", "line": "Brought by someone who means well."},
+        {"id": "chili", "name": "Chili", "crowd": [45, 5, 4, 4, 42], "modal": "S", "wild": true, "line": "Beans or no beans? Take it outside."}
+    ]},
+    {"day": 50, "date": "2027-02-14", "id": "valentine-s-gifts", "title": "Valentine's gifts", "emoji": "💝", "sub": "S gets framed. D gets returned.", "evergreen": false, "items": [
+        {"id": "handwritten-letter", "name": "Handwritten letter", "crowd": [55, 27, 11, 4, 3], "modal": "S", "line": "Costs a stamp. Kept for forty years."},
+        {"id": "flowers", "name": "Flowers", "crowd": [31, 39, 19, 7, 4], "modal": "A", "line": "Predictable, and it works every time."},
+        {"id": "box-of-chocolates", "name": "Box of chocolates", "crowd": [20, 38, 25, 11, 6], "modal": "A", "line": "Six good ones and a mystery."},
+        {"id": "breakfast-in-bed", "name": "Breakfast in bed", "crowd": [20, 29, 33, 12, 6], "modal": "B", "line": "Crumbs until Tuesday."},
+        {"id": "jewelry", "name": "Jewelry", "crowd": [18, 29, 33, 13, 7], "modal": "B", "line": "Small box, enormous silence."},
+        {"id": "gift-card", "name": "Gift card", "crowd": [3, 10, 22, 38, 27], "modal": "C", "line": "\"I know you, roughly.\""},
+        {"id": "giant-teddy-bear", "name": "Giant teddy bear", "crowd": [4, 9, 17, 30, 40], "modal": "D", "line": "Where does it live now? Where?"},
+        {"id": "nothing-as-agreed", "name": "Nothing, as agreed", "crowd": [43, 3, 4, 5, 45], "modal": "D", "wild": true, "line": "It was a test. Was it a test?"}
+    ]}
+  ],
+  "practice": [
+    {"id": "thanksgiving-sides", "title": "Thanksgiving sides", "emoji": "🦃", "sub": "The bird was only ever an excuse.", "items": [
+        {"id": "mashed-potatoes", "name": "Mashed potatoes", "crowd": [53, 29, 11, 4, 3], "modal": "S", "line": "Build the gravy lake."},
+        {"id": "stuffing", "name": "Stuffing", "crowd": [48, 32, 12, 5, 3], "modal": "S", "line": "The one day bread gets a holiday."},
+        {"id": "mac-and-cheese", "name": "Mac and cheese", "crowd": [36, 38, 16, 6, 4], "modal": "A", "line": "Not traditional. Zero complaints."},
+        {"id": "dinner-rolls", "name": "Dinner rolls", "crowd": [21, 39, 26, 10, 4], "modal": "A", "line": "A sponge for everything else."},
+        {"id": "green-bean-casserole", "name": "Green bean casserole", "crowd": [13, 27, 34, 16, 10], "modal": "B", "line": "The crunchy onions are doing the work."},
+        {"id": "candied-yams", "name": "Candied yams", "crowd": [10, 19, 27, 30, 14], "modal": "C", "line": "Marshmallows on a vegetable. Brave."},
+        {"id": "side-salad", "name": "Side salad", "crowd": [2, 5, 13, 30, 50], "modal": "D", "line": "Present, untouched, still dressed."},
+        {"id": "cranberry-sauce", "name": "Cranberry sauce", "crowd": [45, 4, 3, 5, 43], "modal": "S", "wild": true, "line": "Still shaped like the can, as it should be."}
+    ]},
+    {"id": "ways-to-eat-a-potato", "title": "Ways to eat a potato", "emoji": "🥔", "sub": "One vegetable, doing everything.", "items": [
+        {"id": "fries", "name": "Fries", "crowd": [46, 34, 13, 5, 2], "modal": "S", "line": "The reason potatoes got famous."},
+        {"id": "roast", "name": "Roast", "crowd": [44, 33, 15, 5, 3], "modal": "S", "line": "Crisp outside, cloud inside."},
+        {"id": "hash-browns", "name": "Hash browns", "crowd": [32, 39, 19, 7, 3], "modal": "A", "line": "Mornings, solved."},
+        {"id": "mashed", "name": "Mashed", "crowd": [24, 37, 25, 9, 5], "modal": "A", "line": "Dinner's softest landing."},
+        {"id": "baked", "name": "Baked", "crowd": [11, 28, 38, 16, 7], "modal": "B", "line": "Takes an hour to become a bowl."},
+        {"id": "instant-mash", "name": "Instant mash", "crowd": [5, 10, 20, 37, 28], "modal": "C", "line": "Just add water and lower your voice."},
+        {"id": "boiled", "name": "Boiled", "crowd": [2, 5, 13, 33, 47], "modal": "D", "line": "Well, it's cooked."},
+        {"id": "potato-salad", "name": "Potato salad", "crowd": [43, 4, 3, 4, 46], "modal": "D", "wild": true, "line": "Depends entirely on whose aunt made it."}
+    ]},
+    {"id": "kitchen-gear", "title": "Kitchen gear", "emoji": "🔌", "sub": "S earns the counter space.", "items": [
+        {"id": "air-fryer", "name": "Air fryer", "crowd": [47, 32, 13, 5, 3], "modal": "S", "line": "Ask an owner. Then clear your afternoon."},
+        {"id": "dishwasher", "name": "Dishwasher", "crowd": [56, 27, 11, 4, 2], "modal": "S", "line": "The best roommate you've had."},
+        {"id": "microwave", "name": "Microwave", "crowd": [25, 39, 23, 9, 4], "modal": "A", "line": "Three buttons used, thirty-one ignored."},
+        {"id": "slow-cooker", "name": "Slow cooker", "crowd": [22, 38, 26, 10, 4], "modal": "A", "line": "It cooked while you did nothing."},
+        {"id": "toaster", "name": "Toaster", "crowd": [12, 33, 38, 12, 5], "modal": "B", "line": "Two settings: warm bread, charcoal."},
+        {"id": "bread-maker", "name": "Bread maker", "crowd": [6, 14, 24, 35, 21], "modal": "C", "line": "Used heavily for eleven days."},
+        {"id": "electric-can-opener", "name": "Electric can opener", "crowd": [2, 6, 14, 31, 47], "modal": "D", "line": "Louder than the problem it solves."},
+        {"id": "garlic-press", "name": "Garlic press", "crowd": [45, 4, 4, 4, 43], "modal": "S", "wild": true, "line": "Two seconds to use, a week to clean."}
+    ]},
+    {"id": "dinosaurs", "title": "Dinosaurs", "emoji": "🦕", "sub": "Judged on vibes, not fossils.", "items": [
+        {"id": "t-rex", "name": "T. rex", "crowd": [54, 27, 12, 4, 3], "modal": "S", "line": "Tiny arms, enormous confidence."},
+        {"id": "triceratops", "name": "Triceratops", "crowd": [43, 35, 15, 5, 2], "modal": "S", "line": "A tank that eats salad."},
+        {"id": "stegosaurus", "name": "Stegosaurus", "crowd": [31, 40, 20, 6, 3], "modal": "A", "line": "Solar panels before they were cool."},
+        {"id": "velociraptor", "name": "Velociraptor", "crowd": [28, 36, 22, 9, 5], "modal": "A", "line": "Opens doors. Allegedly."},
+        {"id": "brachiosaurus", "name": "Brachiosaurus", "crowd": [17, 32, 35, 11, 5], "modal": "B", "line": "Tall enough to miss the drama."},
+        {"id": "iguanodon", "name": "Iguanodon", "crowd": [5, 14, 28, 36, 17], "modal": "C", "line": "Thumbs up. That's the whole act."},
+        {"id": "chicken", "name": "Chicken", "crowd": [9, 8, 13, 24, 46], "modal": "D", "line": "The sole survivor. Show some respect."},
+        {"id": "pterodactyl", "name": "Pterodactyl", "crowd": [43, 4, 4, 4, 45], "modal": "D", "wild": true, "line": "Not a dinosaur. Came anyway."}
+    ]},
+    {"id": "planets", "title": "Planets", "emoji": "🪐", "sub": "One star system, very mixed quality.", "items": [
+        {"id": "saturn", "name": "Saturn", "crowd": [51, 31, 12, 4, 2], "modal": "S", "line": "Understood accessories first."},
+        {"id": "earth", "name": "Earth", "crowd": [48, 26, 14, 7, 5], "modal": "S", "line": "Has snacks."},
+        {"id": "jupiter", "name": "Jupiter", "crowd": [32, 39, 19, 7, 3], "modal": "A", "line": "Mostly weather, all presence."},
+        {"id": "mars", "name": "Mars", "crowd": [20, 36, 28, 11, 5], "modal": "A", "line": "Great to look at, no reason to stay."},
+        {"id": "neptune", "name": "Neptune", "crowd": [14, 29, 36, 14, 7], "modal": "B", "line": "Quiet, blue, a long way from here."},
+        {"id": "uranus", "name": "Uranus", "crowd": [8, 15, 25, 32, 20], "modal": "C", "line": "Go on. Get it out of your system."},
+        {"id": "venus", "name": "Venus", "crowd": [4, 9, 17, 29, 41], "modal": "D", "line": "Nine hundred degrees and it rains acid."},
+        {"id": "pluto", "name": "Pluto", "crowd": [46, 3, 3, 4, 44], "modal": "S", "wild": true, "line": "Demoted in 2006. Some of us are still angry."}
+    ]},
+    {"id": "shoes", "title": "Shoes", "emoji": "👟", "sub": "Judged by the people walking in them.", "items": [
+        {"id": "sneakers", "name": "Sneakers", "crowd": [52, 31, 12, 3, 2], "modal": "S", "line": "Yes, even with that."},
+        {"id": "slippers", "name": "Slippers", "crowd": [41, 34, 16, 6, 3], "modal": "S", "line": "The best part of getting home."},
+        {"id": "ankle-boots", "name": "Ankle boots", "crowd": [24, 39, 25, 8, 4], "modal": "A", "line": "Two inches of competence."},
+        {"id": "loafers", "name": "Loafers", "crowd": [12, 28, 36, 16, 8], "modal": "B", "line": "Shoes for having opinions indoors."},
+        {"id": "flip-flops", "name": "Flip-flops", "crowd": [7, 16, 27, 32, 18], "modal": "C", "line": "You can hear them from here."},
+        {"id": "high-heels", "name": "High heels", "crowd": [9, 17, 23, 29, 22], "modal": "C", "line": "Carried home by midnight."},
+        {"id": "socks-with-sandals", "name": "Socks with sandals", "crowd": [6, 8, 13, 24, 49], "modal": "D", "line": "Comfort has won and dignity has left."},
+        {"id": "clogs", "name": "Clogs", "crowd": [43, 4, 3, 5, 45], "modal": "D", "wild": true, "line": "Ugly on purpose, and that's the point."}
+    ]}
+  ]
+}

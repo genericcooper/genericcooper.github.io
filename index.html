@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TierDrop: the daily tier list everyone argues about</title>
+<meta name="description" content="Eight familiar things, five tiers, one crowd. Rank today's list in about 90 seconds and see how closely you match. Free, no sign-up, new list every midnight.">
+<link rel="canonical" href="https://genericcooper.github.io/">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TierDrop">
+<meta property="og:title" content="TierDrop: the daily tier list everyone argues about">
+<meta property="og:description" content="Eight familiar things. Five tiers. How well do you know the crowd?">
+<meta property="og:url" content="https://genericcooper.github.io/">
+<meta property="og:image" content="https://genericcooper.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The TierDrop board: rows S, A, B, C and D, each holding a few cards.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TierDrop: the daily tier list everyone argues about">
+<meta name="twitter:description" content="Eight familiar things. Five tiers. How well do you know the crowd?">
+<meta name="twitter:image" content="https://genericcooper.github.io/assets/img/og.png">
+
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+
+<!-- AD NETWORK TAG: tools/release.py puts the AdSense verification tag here
+     once ads.config.js has your publisher id. To add another network's tag by
+     hand, paste it on the next line. -->
+
+<link rel="preload" href="assets/fonts/antonio-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="data/days.json" as="fetch" type="application/json" crossorigin>
+<link rel="stylesheet" href="assets/css/tierdrop.css">
+<script type="module" src="assets/js/main.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "TierDrop",
+  "url": "https://genericcooper.github.io/",
+  "description": "A daily browser game. Put eight familiar things into five tiers and see how closely you match the crowd.",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+</head>
+
+<body data-state="loading">
+<a class="skip" href="#game">Skip to the game</a>
+
+<header class="band">
+  <a class="band__name" href="./">
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 60V26A22 22 0 0 1 26 4h34v13H29a11 11 0 0 0-11 11v32z" fill="#ffae59"/><path d="M24 23h36v9H24z" fill="#ff9c97"/><path d="M24 37h26v9H24z" fill="#cc99cc"/><path d="M24 51h16v9H24z" fill="#9999ff"/></svg>
+    <span>TierDrop</span>
+  </a>
+  <i class="band__run" aria-hidden="true"></i>
+  <nav class="band__nav" aria-label="Game">
+    <button type="button" data-open="how"><span>How to<span class="wide"> play</span></span></button>
+    <button type="button" data-open="decks">Decks</button>
+    <button type="button" data-open="record">Record</button>
+    <button type="button" id="sound" aria-pressed="false">Sound<i class="dot" aria-hidden="true"></i></button>
+  </nav>
+</header>
+
+<div class="ad" data-ad="leaderboard" hidden></div>
+
+<main id="game" tabindex="-1">
+  <p class="notice" id="notice" hidden></p>
+
+  <!-- Score -->
+  <section class="hero" id="hero" aria-labelledby="heroScore" hidden></section>
+
+  <div class="ad" data-ad="result" hidden></div>
+
+  <!-- Share -->
+  <section class="share plate" id="share" aria-label="Share your result" hidden></section>
+
+  <div class="heading" id="boardHead" hidden>
+    <h2>The crowd's list</h2>
+    <p id="boardNote"></p>
+  </div>
+
+  <div class="desk">
+    <section class="console" id="board" aria-label="Tier list">
+      <div class="bar bar--top">
+        <p class="bar__label" id="barTitle">TierDrop</p>
+        <i class="bar__fill" id="barFill" aria-hidden="true"><b></b></i>
+        <p class="bar__read" id="barRead"></p>
+        <i class="bar__cap" aria-hidden="true"></i>
+      </div>
+
+      <ol class="tiers">
+        <li class="tier" data-t="0"><button class="key" type="button"><span>S</span></button><div class="slot"><p class="slot__hint">The best there is</p></div></li>
+        <li class="tier" data-t="1"><button class="key" type="button"><span>A</span></button><div class="slot"><p class="slot__hint">Great</p></div></li>
+        <li class="tier" data-t="2"><button class="key" type="button"><span>B</span></button><div class="slot"><p class="slot__hint">Solid</p></div></li>
+        <li class="tier" data-t="3"><button class="key" type="button"><span>C</span></button><div class="slot"><p class="slot__hint">Fine, I guess</p></div></li>
+        <li class="tier" data-t="4"><button class="key" type="button"><span>D</span></button><div class="slot"><p class="slot__hint">No thank you</p></div></li>
+      </ol>
+
+      <div class="poster" id="poster" hidden></div>
+
+      <div class="bar bar--foot">
+        <p class="bar__label" id="footLabel"></p>
+        <i class="bar__fill" id="footFill" aria-hidden="true"><b></b></i>
+        <p class="bar__read" id="footRead"></p>
+        <i class="bar__cap" aria-hidden="true"></i>
+      </div>
+    </section>
+
+    <section class="crate" id="crate" aria-label="Your cards">
+      <div class="crate__head"><h2 id="prompt">Warming up</h2><p id="count"></p></div>
+      <div class="hand" id="hand"></div>
+      <ol class="log" id="log" hidden></ol>
+      <div class="press">
+        <button class="lamp" id="lamp" type="button" aria-disabled="true"><span class="lamp__cap">One moment</span><span class="lamp__sub">Fetching today's list</span></button>
+      </div>
+    </section>
+  </div>
+
+  <section class="split" id="split" aria-labelledby="splitTitle" hidden></section>
+  <section class="next" id="next" aria-label="What's next" hidden></section>
+</main>
+
+<section class="notes" aria-labelledby="notesTitle">
+  <h2 id="notesTitle">How TierDrop works</h2>
+  <div class="notes__grid">
+    <div><h3>One list a day</h3><p>At midnight your time a new category drops: Christmas cookies, gas-station snacks, ways to say hello. Everyone gets the same eight cards. You get one go at them.</p></div>
+    <div><h3>Five tiers</h3><p>S is the best there is and D is the bottom. Put as many cards in a tier as you like. Order inside a tier doesn't matter.</p></div>
+    <div><h3>You're reading the room</h3><p>Your score is your Crowd Match. Put a card where most of the crowd put it and you get full marks. Put it somewhere less popular and you get a share. Match the crowd on all eight and you hit 100%.</p></div>
+    <div><h3>The wildcard</h3><p>One card a day splits the crowd almost down the middle. It has the striped edge. Call the bigger half and it counts double.</p></div>
+    <div><h3>Where the crowd comes from</h3><p>For now the crowd's numbers are our own estimates, set before each list goes out. They aren't live votes. <a href="about.html#crowd">More on that</a>.</p></div>
+    <div><h3>No account</h3><p>Your streak and results stay in this browser. Clear your browser data and they go with it.</p></div>
+  </div>
+</section>
+
+<footer class="band band--foot">
+  <nav class="band__nav" aria-label="Site">
+    <a href="about.html">About</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+  </nav>
+  <i class="band__run" aria-hidden="true"></i>
+  <a class="band__idea" data-idea href="mailto:marcuscooper10@gmail.com?subject=TierDrop%20idea">What should we tier next?</a>
+</footer>
+
+<div id="live" class="sr" role="status" aria-live="polite"></div>
+
+<dialog class="sheet" id="how" aria-labelledby="howTitle"></dialog>
+<dialog class="sheet" id="decks" aria-labelledby="decksTitle"></dialog>
+<dialog class="sheet" id="record" aria-labelledby="recordTitle"></dialog>
+
+<noscript><p class="notice">TierDrop needs JavaScript to deal the cards. Turn it on for this site and reload.</p></noscript>
+</body>
+</html>
