@@ -1,10 +1,11 @@
 // Everything on screen after the cards are locked in.
 
-import { TIERS } from './score.js';
-import { h, toast } from './dom.js';
-import { count } from './motion.js';
-import { play } from './sound.js';
-import { shareLines, takeText, copyText, pictureFile, saveFile } from './share.js';
+import site from '../../site.config.js?v=d8a0d498';
+import { TIERS, gradeFor } from './score.js?v=d8a0d498';
+import { h, toast } from './dom.js?v=d8a0d498';
+import { count, reduced } from './motion.js?v=d8a0d498';
+import { play } from './sound.js?v=d8a0d498';
+import { shareLines, takeText, copyText, pictureFile, saveFile } from './share.js?v=d8a0d498';
 
 const VERDICTS = {
   100: [
@@ -56,7 +57,6 @@ const clockText = (s) => `${Math.floor(s / 60)}:${String(Math.round(s) % 60).pad
 export function renderHero(el, view) {
   const { result, streak, code, practice, seconds, tokens, seed } = view;
   const [line, why] = verdict(result, seed);
-  const grade = TIERS.indexOf(result.grade);
 
   const numbers = [];
   const face = (main) => {
@@ -70,9 +70,10 @@ export function renderHero(el, view) {
   };
 
   const gauge = h('div', { class: 'gauge' }, face(true), h('div', { class: 'gauge__wet', 'aria-hidden': 'true' }, face(false)));
-  const frame = h('div', { class: 'frame', 'data-t': grade, style: { '--flood': 'var(--k)', '--floodd': 'var(--kd)' } },
+  const rail = TIERS.map((t, i) => h('li', { 'data-t': i }, t));
+  const frame = h('div', { class: 'frame', style: { '--flood': 'var(--k)', '--floodd': 'var(--kd)' } },
     h('i', { class: 'frame__elbow frame__elbow--top', 'aria-hidden': 'true' }),
-    h('ol', { class: 'grades', 'aria-hidden': 'true' }, TIERS.map((t, i) => h('li', { 'data-t': i, class: i === grade ? 'is-you' : null }, t))),
+    h('ol', { class: 'grades', 'aria-hidden': 'true' }, rail),
     h('i', { class: 'frame__elbow frame__elbow--foot', 'aria-hidden': 'true' }),
     h('div', { class: 'bar bar--top' },
       h('p', { class: 'bar__label' }, practice ? 'Practice match' : 'Crowd match'),
@@ -95,18 +96,22 @@ export function renderHero(el, view) {
     ? h('span', { class: 'token', style: { '--k': 'var(--tang)' } }, 'Wildcard called ×2')
     : h('span', { class: 'token token--off' }, 'Wildcard missed'));
 
-  const timing = seconds <= 90 ? `Locked in ${clockText(seconds)}, with ${clockText(90 - seconds)} on the clock.` : `Locked in ${clockText(seconds)}. No rush.`;
+  chips.forEach((chip, i) => chip.style.setProperty('--n', i));
+
+  const spare = site.timerSeconds - seconds;
+  const timing = spare >= 0 ? `Locked in ${clockText(seconds)}, with ${clockText(spare)} on the clock.` : `Locked in ${clockText(seconds)}. No rush.`;
   el.replaceChildren(frame, h('div', { class: 'tokenrow' }, h('div', { class: 'tokens' }, chips), h('p', {}, timing)));
 
   // Size the number to the panel, whatever it says.
   const fit = () => {
     const wide = matchMedia('(min-width: 900px)').matches;
+    const most = !wide ? 190 : matchMedia('(min-width: 2000px) and (min-height: 1100px)').matches ? 400 : 300;
     const inner = gauge.clientWidth - (wide ? 78 : 34);
-    const room = wide ? Math.min(inner * 0.58, 640) : inner;
+    const room = wide ? inner * 0.58 : inner;
     const probe = `${result.score}%`;
     fit.pen ||= document.createElement('canvas').getContext('2d');
     fit.pen.font = '600 100px Antonio, "Arial Narrow", Impact, sans-serif';
-    const size = Math.min(wide ? 300 : 190, (room / (fit.pen.measureText(probe).width * 0.985)) * 100);
+    const size = Math.min(most, (room / (fit.pen.measureText(probe).width * 0.985)) * 100);
     for (const n of numbers) n.parentElement.style.fontSize = `${size.toFixed(1)}px`;
   };
   fit();
@@ -114,21 +119,50 @@ export function renderHero(el, view) {
   el._fit = new ResizeObserver(fit);
   el._fit.observe(gauge);
 
+  // The whole frame takes the colour of whichever tier the number is in.
+  let lit = -1;
+  const light = (tier) => {
+    if (tier === lit) return;
+    lit = tier;
+    frame.dataset.t = tier;
+    rail.forEach((li, i) => li.classList.toggle('is-you', i === tier));
+  };
   const set = (v) => {
     gauge.style.setProperty('--level', `${v}%`);
     for (const n of numbers) n.textContent = `${Math.round(v)}%`;
+    light(TIERS.indexOf(gradeFor(Math.round(v))));
   };
+
   return {
     show: () => set(result.score),
-    // The panel fills like a tank, up to the score.
+    // The panel fills like a tank and climbs through the tiers, so the grade
+    // isn't known until it stops. What would give it away waits until then.
     async rise() {
+      document.body.classList.add('is-rising');
       set(0);
       play('rise');
-      await count(0, result.score, 500 + result.score * 11, set);
+      await count(0, result.score, 650 + result.score * 12, (v) => {
+        const before = lit;
+        set(v);
+        if (lit !== before) play('tick', lit);
+      });
       set(result.score);
+      document.body.classList.remove('is-rising');
       play('done');
+      if (result.grade === 'S' && !reduced()) chase(rail, result.score === 100 ? 3 : 1);
     },
   };
+}
+
+// A run of light up the rail, for the few who end at the top of it.
+function chase(rail, times) {
+  const order = Array.from({ length: times }, () => rail.slice().reverse()).flat();
+  order.forEach((li, i) => {
+    setTimeout(() => {
+      li.classList.add('is-lit');
+      setTimeout(() => li.classList.remove('is-lit'), 150);
+    }, 260 + i * 75);
+  });
 }
 
 /* ---------- share ---------- */

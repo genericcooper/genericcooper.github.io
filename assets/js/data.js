@@ -3,9 +3,9 @@
 // as it returns the same shape as data/days.json. When the numbers are real
 // votes, set "crowdSource" to "votes" and the on-screen estimate notes go away.
 
-import { TIERS } from './score.js';
+import { TIERS } from './score.js?v=d8a0d498';
 
-const SOURCE = new URL('../../data/days.json', import.meta.url);
+const SOURCE = new URL('../../data/days.json?v=d8a0d498', import.meta.url);
 
 export async function loadBook() {
   const res = await fetch(SOURCE);
@@ -38,11 +38,15 @@ function shuffled(list, seed) {
 
 const plain = (text) => text.replace(/\u00ad/g, '');
 
+// Lists can be typed with ordinary straight quotes; they're set as proper ones.
+const curl = (text) => text.replace(/(^|[\s(])"/g, '$1“').replace(/"/g, '”').replace(/'/g, '’');
+
 function deckFrom(category) {
   return {
     ...category,
-    label: plain(category.title),
-    items: shuffled(category.items, category.id).map((item) => ({ ...item, label: plain(item.name) })),
+    label: curl(plain(category.title)),
+    sub: curl(category.sub),
+    items: shuffled(category.items, category.id).map((item) => ({ ...item, label: curl(plain(item.name)), line: curl(item.line) })),
   };
 }
 

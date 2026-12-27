@@ -1,14 +1,20 @@
 // The result as text to paste and as a picture to save. Neither one shows
 // where any card went.
 
-import { strip, TIERS } from './score.js';
-import { fitLines } from './type.js';
+import { strip, TIERS } from './score.js?v=d8a0d498';
+import { fitLines } from './type.js?v=d8a0d498';
 
 const SQUARES = ['🟩', '🟨', '⬛']; // same tier as the crowd, one away, further off
 const TOKENS = { hot: '🌶️ Hot Take', basic: '☕ Basic', oracle: '🔮 Oracle' };
 
 export function siteUrl() {
   return (location.origin + location.pathname).replace(/index\.html$/, '');
+}
+
+// The address as it goes on the picture. Nothing while testing on this machine.
+export function siteName() {
+  if (!location.hostname || /^(localhost|127\.|10\.|192\.168\.|\[)/.test(location.hostname)) return '';
+  return siteUrl().replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 }
 
 export function shareLines({ day, deck, result, tokens, streak }) {
@@ -52,7 +58,7 @@ const DEEP = ['#221312', '#22160a', '#1f1811', '#1b121b', '#131322'];
 const CREAM = '#fff1d9';
 const CAP = 0.859; // height of an Antonio capital, in ems
 
-export async function drawPicture(canvas, { day, deck, result, tokens, code, line }) {
+export async function drawPicture(canvas, { day, deck, result, tokens, code, line, site = siteName() }) {
   await document.fonts.load('600 100px Antonio').catch(() => {});
   const W = 1080;
   const H = 1350;
@@ -112,16 +118,23 @@ export async function drawPicture(canvas, { day, deck, result, tokens, code, lin
   });
 
   // Labels cut into the bars.
-  const cut = (str, x, y, colour, align = 'left') => {
-    const w = widthAt(str, 46) + 36;
-    const x0 = align === 'left' ? x : x - w;
+  const start = left + 170;
+  const end = right - 62;
+  const cut = (str, y, colour, room = 0) => {
+    // The right-hand one gives way: it shrinks to what the left one leaves.
+    const px = room ? Math.min(46, (46 * (room - 36)) / widthAt(str, 46)) : 46;
+    const w = widthAt(str, px) + 36;
+    const x0 = room ? end - w : start;
     g.fillStyle = '#000';
     g.fillRect(x0, y - 1, w, BAR + 2);
-    text(str, x0 + 18, y + 46.5, 46, colour);
+    text(str, x0 + 18, y + BAR / 2 + (px * CAP) / 2, px, colour);
+    return end - (x0 + w) - 40;
   };
-  cut(`TIERDROP #${day}`, left + 170, top, flood);
-  cut(code, right - 62, top, CREAM, 'right');
-  cut(`${result.matches} OF 8 WITH THE CROWD`, left + 170, foot - BAR, flood);
+  // A picture gets passed around without its caption, so the address goes on it.
+  const topRoom = cut(`TIERDROP #${day}`, top, flood);
+  cut(site ? site.toUpperCase() : code, top, CREAM, topRoom);
+  const footRoom = cut(`${result.matches} OF 8 WITH THE CROWD`, foot - BAR, flood);
+  if (site) cut(code, foot - BAR, CREAM, footRoom);
 
   // The gauge: the panel fills to your score.
   const sx = left + RAIL + LIP;

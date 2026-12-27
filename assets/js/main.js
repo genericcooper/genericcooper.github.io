@@ -1,19 +1,19 @@
 // The game itself: one screen that moves from poster, to cards, to the reveal,
 // to your result.
 
-import site from '../../site.config.js';
-import { dayNumber, dateOfDay, msToMidnight, countdown, longDate, shortDate } from './clock.js';
-import { loadBook, deckForDay, practiceDecks, isEstimate } from './data.js';
-import { TIERS, scoreDeck, tokensFor } from './score.js';
-import * as store from './store.js';
-import { $, $$, h, say } from './dom.js';
-import { pacer, reduced } from './motion.js';
-import { setPoster } from './type.js';
-import { createBoard } from './board.js';
-import { play, setSound, soundOn } from './sound.js';
-import { renderHero, renderShare, renderSplit, verdict } from './results.js';
-import { buildHow, buildDecks, buildRecord, openSheet, sheetOpen } from './sheets.js';
-import { showAd, hideAd, breakBetweenRounds } from './ads.js';
+import site from '../../site.config.js?v=d8a0d498';
+import { dayNumber, dateOfDay, msToMidnight, countdown, longDate, shortDate } from './clock.js?v=d8a0d498';
+import { loadBook, deckForDay, practiceDecks, isEstimate } from './data.js?v=d8a0d498';
+import { TIERS, scoreDeck, tokensFor } from './score.js?v=d8a0d498';
+import * as store from './store.js?v=d8a0d498';
+import { $, $$, h, say } from './dom.js?v=d8a0d498';
+import { pacer, reduced } from './motion.js?v=d8a0d498';
+import { setPoster } from './type.js?v=d8a0d498';
+import { createBoard } from './board.js?v=d8a0d498';
+import { play, setSound, soundOn } from './sound.js?v=d8a0d498';
+import { renderHero, renderShare, renderSplit, verdict } from './results.js?v=d8a0d498';
+import { buildHow, buildDecks, buildRecord, openSheet, sheetOpen } from './sheets.js?v=d8a0d498';
+import { showAd, hideAd, breakBetweenRounds } from './ads.js?v=d8a0d498';
 
 const ui = Object.fromEntries(['hero', 'share', 'boardHead', 'boardNote', 'board', 'poster', 'barTitle', 'barFill', 'barRead', 'footLabel', 'footFill', 'footRead', 'crate', 'prompt', 'count', 'hand', 'log', 'lamp', 'split', 'next', 'notice'].map((id) => [id, $(`#${id}`)]));
 const FLOODS = ['var(--tang)', 'var(--lilac)', 'var(--salmon)', 'var(--peri)', 'var(--tan)'];
@@ -219,7 +219,7 @@ function poster() {
     h('li', { 'data-t': 0 }, 'Put every card in a tier. S is the best there is, D is the bottom.'),
     h('li', { 'data-t': 1 }, 'You score by putting it where most people would.'),
     h('li', { 'data-t': 4 }, 'The striped card splits the crowd. Call it right and it counts double.')));
-  setLamp({ cap: 'Deal the cards', sub: practice ? 'Practice round. It won’t be scored.' : 'About 90 seconds. One go a day.', mode: 'lit', act: deal });
+  setLamp({ cap: 'Deal the cards', sub: practice ? 'Practice round. It won’t be scored.' : `About ${site.timerSeconds} seconds. One go a day.`, mode: 'lit', act: deal });
   showAd('leaderboard');
 }
 
