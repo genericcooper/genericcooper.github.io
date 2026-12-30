@@ -1,20 +1,23 @@
 // The game itself: one screen that moves from poster, to cards, to the reveal,
 // to your result.
 
-import site from '../../site.config.js?v=f7d89a1a';
-import { dayNumber, dateOfDay, msToMidnight, countdown, longDate, shortDate } from './clock.js?v=f7d89a1a';
-import { loadBook, deckForDay, practiceDecks, isEstimate } from './data.js?v=f7d89a1a';
-import { TIERS, scoreDeck, tokensFor } from './score.js?v=f7d89a1a';
-import * as store from './store.js?v=f7d89a1a';
-import { $, $$, h, say } from './dom.js?v=f7d89a1a';
-import { pacer, reduced } from './motion.js?v=f7d89a1a';
-import { setPoster } from './type.js?v=f7d89a1a';
-import { createBoard } from './board.js?v=f7d89a1a';
-import { play, setSound, soundOn } from './sound.js?v=f7d89a1a';
-import { mountLanding, renderHero, renderShare, renderSplit, verdict } from './results.js?v=f7d89a1a';
-import { saveFile } from './share.js?v=f7d89a1a';
-import { buildPlus, buildHow, buildDecks, buildRecord, openSheet, sheetOpen } from './sheets.js?v=f7d89a1a';
-import { showAd, hideAd, breakBetweenRounds } from './ads.js?v=f7d89a1a';
+import site from '../../site.config.js?v=1ad4b441';
+import { dayNumber, dateOfDay, msToMidnight, countdown, longDate, shortDate } from './clock.js?v=1ad4b441';
+import { loadBook, deckForDay, practiceDecks, isEstimate } from './data.js?v=1ad4b441';
+import { TIERS, scoreDeck, tokensFor } from './score.js?v=1ad4b441';
+import * as store from './store.js?v=1ad4b441';
+import { $, $$, h, say } from './dom.js?v=1ad4b441';
+import { pacer, reduced } from './motion.js?v=1ad4b441';
+import { setPoster } from './type.js?v=1ad4b441';
+import { createBoard } from './board.js?v=1ad4b441';
+import { play, setSound, soundOn } from './sound.js?v=1ad4b441';
+import { mountLanding, renderHero, renderShare, renderSplit, verdict } from './results.js?v=1ad4b441';
+import { saveFile } from './share.js?v=1ad4b441';
+import { buildPlus } from './plus.js?v=1ad4b441';
+import { dress } from './avatar.js?v=1ad4b441';
+import { cardButton } from './card.js?v=1ad4b441';
+import { buildHow, buildDecks, buildRecord, openSheet, sheetOpen } from './sheets.js?v=1ad4b441';
+import { showAd, hideAd, breakBetweenRounds } from './ads.js?v=1ad4b441';
 
 const ui = Object.fromEntries(['hero', 'share', 'boardHead', 'boardNote', 'board', 'poster', 'barTitle', 'barFill', 'barRead', 'footLabel', 'footFill', 'footRead', 'crate', 'prompt', 'count', 'hand', 'log', 'lamp', 'split', 'next', 'notice'].map((id) => [id, $(`#${id}`)]));
 const FLOODS = ['var(--tang)', 'var(--lilac)', 'var(--salmon)', 'var(--peri)', 'var(--tan)'];
@@ -218,7 +221,7 @@ function poster() {
   title.append(h('span',{class:'fitline'},deck.label));
   ui.poster.replaceChildren(topicIcon(deck.emoji),
     h('div',{class:'topicText'},title,h('p',{class:'poster__sub'},deck.sub)),
-    h('div',{class:'dateTag'},practice?'Practice':'Day '+day,h('small',{},practice?'Free play':round.date.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}))));
+    h('div',{class:'dateTag'},deck.plus?'Plus':practice?'Practice':'Day '+day,h('small',{},deck.plus?'Goal '+deck.goal+'%':practice?'Free play':round.date.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}))));
   setBar({ title: practice ? 'Practice' : `Drop ${String(day).padStart(3, '0')}`, read: dayCode(practice ? new Date() : round.date), fill: 1 });
   const roomy = matchMedia('(min-width: 640px)').matches;
   setFoot({ label: practice ? 'Unscored' : (roomy ? longDate : shortDate)(round.date), read: practice ? '' : `Streak ${store.streakAt(today)}` });
@@ -227,7 +230,7 @@ function poster() {
   ui.count.textContent = '';
   ui.hand.replaceChildren();
   ui.hand.hidden = true;
-  setLamp({ cap: 'Drop in', sub: practice ? 'Practice round. It won’t be scored.' : `About ${site.timerSeconds} seconds · 8 cards`, mode: 'lit', act: deal });
+  setLamp({ cap: 'Drop in', sub: deck.plus ? 'Reach '+deck.goal+'% · Streak safe' : practice ? 'Practice round. It won’t be scored.' : `About ${site.timerSeconds} seconds · 8 cards`, mode: 'lit', act: deal });
   showAd('leaderboard');
 }
 
@@ -280,7 +283,7 @@ function askAbout(id) {
 function showProgress() {
   const left = board.left();
   ui.count.textContent = left ? `${left} left` : '';
-  setFoot({ label: `${8 - left} of 8 placed`, read: round.practice ? 'Practice' : `Drop ${String(round.day).padStart(3, '0')}`, fill: (8 - left) / 8 });
+  setFoot({ label: `${8 - left} of 8 placed`, read: round.deck.plus ? 'Goal '+round.deck.goal+'%' : round.practice ? 'Practice' : `Drop ${String(round.day).padStart(3, '0')}`, fill: (8 - left) / 8 });
   ui.hand.hidden = left === 0;
   $('.crate__done')?.remove();
   if (!left) ui.hand.after(h('p', { class: 'crate__done' }, 'Nothing is final yet. Drag a card to another tier, or tap it and tap the tier.'));
@@ -397,6 +400,16 @@ async function showResults({ result, animate }) {
   ui.split.hidden = false;
   renderSplit(ui.split, view);
   renderNext(practice);
+  if(deck.plus){
+    const best=Math.max(store.prefs()[deck.id]??0,result.score);
+    store.setPref(deck.id,best);
+    ui.next.firstChild.textContent='Plus challenge · Your daily streak is safe.';
+    ui.next.querySelector('button').textContent='More challenges';
+    ui.next.querySelector('button').dataset.open='challenges';
+    ui.share.hidden=false;
+    ui.share.replaceChildren(h('p',{},'Plus challenge · '+result.score+'% · Target '+deck.goal+'% · Best '+best+'%'),
+      h('div',{class:'pills'},cardButton(view),h('button',{class:'pill',onclick:()=>practise(deck)},'Retry')));
+  }
   showAd('leaderboard');
   showAd('result');
 
@@ -480,7 +493,12 @@ function practise(deck, day) {
 function open(id) {
   if (!book) return;
   if (id === 'how') buildHow(isEstimate(book));
-  if (id === 'plus') buildPlus(store.plays(), book, today);
+  const challenges=id==='challenges';
+  if(challenges)id='plus';
+  if (id === 'plus') buildPlus(store.plays(), book, today, practise, (...args)=>{
+    clearResults();
+    showDay(...args);
+  });
   if (id === 'record') {
     buildRecord(store.record(today), store.plays());
     const status=h('p',{role:'status'});
@@ -522,6 +540,7 @@ function open(id) {
     });
   }
   openSheet(id);
+  if(challenges)$('#plus [data-tab=Challenges]').click();
 }
 
 document.addEventListener('click', (e) => {
@@ -542,6 +561,7 @@ soundButton.addEventListener('click', () => {
 
 async function boot() {
   store.load();
+  dress();
   soundButton.setAttribute('aria-pressed', String(soundOn()));
   try {
     // Lines are measured to fit, so the lettering has to be here first.
@@ -552,6 +572,11 @@ async function boot() {
     return;
   }
   start();
+  const panel=new URLSearchParams(location.search).get('plus');
+  if(panel){
+    open('plus');
+    $$('#plus [data-tab]').find(b=>b.dataset.tab.toLowerCase()===panel.toLowerCase())?.click();
+  }
 }
 
 boot();

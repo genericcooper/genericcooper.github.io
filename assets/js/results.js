@@ -1,11 +1,13 @@
+import { avatar } from './avatar.js?v=1ad4b441';
+import { cardButton } from './card.js?v=1ad4b441';
 // Everything on screen after the cards are locked in.
 
-import site from '../../site.config.js?v=f7d89a1a';
-import { TIERS, gradeFor } from './score.js?v=f7d89a1a';
-import { h, toast } from './dom.js?v=f7d89a1a';
-import { count, reduced } from './motion.js?v=f7d89a1a';
-import { play } from './sound.js?v=f7d89a1a';
-import { shareLines, takeText, copyText, pictureFile, saveFile } from './share.js?v=f7d89a1a';
+import site from '../../site.config.js?v=1ad4b441';
+import { TIERS, gradeFor } from './score.js?v=1ad4b441';
+import { h, toast } from './dom.js?v=1ad4b441';
+import { count, reduced } from './motion.js?v=1ad4b441';
+import { play } from './sound.js?v=1ad4b441';
+import { shareLines, takeText, copyText, pictureFile, saveFile } from './share.js?v=1ad4b441';
 
 const VERDICTS = {
   100: [
@@ -76,7 +78,7 @@ export function renderHero(el, view) {
     h('ol', { class: 'grades', 'aria-hidden': 'true' }, rail),
     h('i', { class: 'frame__elbow frame__elbow--foot', 'aria-hidden': 'true' }),
     h('div', { class: 'bar bar--top' },
-      h('p', { class: 'bar__label' }, practice ? 'Practice match' : 'Crowd match'),
+      h('p', { class: 'bar__label' }, view.deck.plus ? 'Plus challenge' : practice ? 'Practice match' : 'Crowd match'),
       h('i', { class: 'bar__fill', 'aria-hidden': 'true' }, h('b')),
       h('p', { class: 'bar__read' }, code),
       h('i', { class: 'bar__cap', 'aria-hidden': 'true' })),
@@ -84,7 +86,7 @@ export function renderHero(el, view) {
     h('div', { class: 'bar bar--foot' },
       h('p', { class: 'bar__label' }, `${result.matches} of 8 with the crowd`),
       h('i', { class: 'bar__fill', 'aria-hidden': 'true' }, h('b')),
-      h('p', { class: 'bar__read' }, practice ? 'Unscored' : `Streak ${streak}`),
+      h('p', { class: 'bar__read' }, view.deck.plus ? (result.score>=view.deck.goal?'★ Cleared':'Goal '+view.deck.goal+'%') : practice ? 'Unscored' : `Streak ${streak}`),
       h('i', { class: 'bar__cap', 'aria-hidden': 'true' })));
 
   const wild = result.cards.find((c) => c.wild);
@@ -224,7 +226,7 @@ export function renderShare(el, view) {
       i === strip ? h('span', { class: 'share__strip', 'aria-label': 'Eight squares, from closest to the crowd to furthest away' }, line) : i === 0 ? h('b', {}, line) : line,
       i < lines.length - 1 ? '\n' : null,
     ])),
-    h('div', { class: 'share__do' }, copy, h('div', { class: 'pills' }, pills)));
+    h('div', { class: 'share__do' }, copy, h('div', { class: 'pills' }, pills),cardButton(view)));
 }
 
 /* ---------- card by card ---------- */
@@ -298,7 +300,7 @@ export function mountLanding(gauge, tier, animate) {
   const ledges = TIERS.map((label,i) =>
     h('i', { class:'floor', 'data-t':i, 'aria-hidden':'true' },
       h('b',{},label), h('i',{class:'hatch'},h('i'),h('i'))));
-  const sprite=h('img',{src:'assets/img/float.png?v=f7d89a1a',alt:'',draggable:'false'});
+  const sprite=h('img',{src:avatar(),alt:'',draggable:'false'});
   const landing=h('button',{type:'button',class:'landing','aria-label':'Replay the drop', title:'Replay the drop'},
     ledges,sprite,h('span',{'aria-hidden':'true'},'↻'));
   gauge.append(landing);

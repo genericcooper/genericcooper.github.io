@@ -137,7 +137,7 @@ export function restoreProgress(text,today,deckFor,scoreDeck) {
     const active=check(source.live.day,source.live,false);
     if(active.day===today && !merged.plays[today] && current.live?.day!==today) merged.live=active;
   }
-  if(!current.live && !Object.keys(current.plays).length) merged.prefs={sound:source.prefs.sound};
+  if(!current.live && !Object.keys(current.plays).length) merged.prefs={...merged.prefs,sound:source.prefs.sound};
   localStorage.setItem(KEY,JSON.stringify(merged));
   memory=merged;
 }

@@ -1,8 +1,9 @@
+import { prefs } from './store.js?v=1ad4b441';
 // Ad slots. With no ids in ads.config.js this file does nothing at all: no
 // scripts load, no space is taken. See README.md for where each slot sits.
 
-import config from '../../ads.config.js?v=f7d89a1a';
-import { $$, h } from './dom.js?v=f7d89a1a';
+import config from '../../ads.config.js?v=1ad4b441';
+import { $$, h } from './dom.js?v=1ad4b441';
 
 const LOCAL = /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname) || location.protocol === 'file:';
 const PREVIEW = new URLSearchParams(location.search).get('ads') === 'preview';
@@ -29,7 +30,7 @@ function loadScript() {
 // Give a slot its exact size first, so nothing jumps when the ad arrives.
 export function showAd(name) {
   const slot = config.slots[name];
-  if (!slot || (!PREVIEW && !(LIVE && slot.unit))) return false;
+  if (prefs().noAds || !slot || (!PREVIEW && !(LIVE && slot.unit))) return false;
   for (const el of $$(`[data-ad="${name}"]`)) {
     if (el.dataset.blocked) continue;
     if (el.dataset.filled) {
@@ -53,7 +54,7 @@ export function showAd(name) {
       el.dataset.blocked = 'true';
     };
     loadScript().then((ok) => {
-      if (!ok) {
+      if (!ok || prefs().noAds) {
         giveUp();
         return;
       }
@@ -70,7 +71,7 @@ export function hideAd(name) {
 // AdSense for games: an optional break between practice rounds. The game never
 // waits more than a moment for it, and carries on if it's blocked.
 export async function breakBetweenRounds() {
-  if (!LIVE || !config.h5Games?.enabled) return;
+  if (prefs().noAds || !LIVE || !config.h5Games?.enabled) return;
   const ready = await Promise.race([loadScript(), new Promise((r) => { setTimeout(() => r(false), 1200); })]);
   if (!ready) return;
   await new Promise((resolve) => {

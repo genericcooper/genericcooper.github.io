@@ -1,7 +1,8 @@
+import { avatar } from './avatar.js?v=1ad4b441';
 // The result as text to paste and as a picture to save. Neither one shows
 // where any card went.
 
-import { strip, TIERS } from './score.js?v=f7d89a1a';
+import { strip, TIERS } from './score.js?v=1ad4b441';
 
 const SQUARES = ['🟩', '🟨', '⬛']; // same tier as the crowd, one away, further off
 const TOKENS = { hot: '🌶️ Hot Take', basic: '☕ Basic', oracle: '🔮 Oracle' };
@@ -51,10 +52,10 @@ export async function copyText(text) {
 
 /* ---------- picture ---------- */
 
-export async function drawPicture(canvas, { day, deck, result, tokens, code, line, site = siteName() }) {
+export async function drawPicture(canvas, { day, deck, result, tokens, code, line, site = siteName(), bare=false }) {
   const art = async name => {
     const image = new Image();
-    image.src = new URL('../img/'+name+'.png?v=f7d89a1a',import.meta.url);
+    image.src = name==='float'?avatar():new URL('../img/'+name+'.png?v=1ad4b441',import.meta.url);
     await image.decode();
     return image;
   };
@@ -73,10 +74,10 @@ export async function drawPicture(canvas, { day, deck, result, tokens, code, lin
   };
   g.drawImage(world,0,0,1080,680);
   g.drawImage(logo,328,12,424,111);
-  g.drawImage(hero,457,194,165,220);
+  if(!bare)g.drawImage(hero,457,194,165,220);
   g.drawImage(world,0,145,360,80,0,620,1080,730);
   box(51,454,990,813,ink);box(39,438,990,813,ink);box(49,448,970,791,paper);
-  text('TIERDROP #'+day,85,521,57,300);
+  text(deck.plus?'PLUS QUEST':'TIERDROP #'+day,85,521,57,300);
   text(site.toUpperCase(),423,521,45,550);
   box(85,545,898,7,ink);
   text(deck.label,85,653,100,898);
