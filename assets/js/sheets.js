@@ -1,8 +1,8 @@
 // The three pop-up sheets: how to play, practice decks, your record.
 
-import site from '../../site.config.js?v=45e67359';
-import { TIERS, gradeFor } from './score.js?v=45e67359';
-import { $, h } from './dom.js?v=45e67359';
+import site from '../../site.config.js?v=ec6720bb';
+import { TIERS, gradeFor } from './score.js?v=ec6720bb';
+import { $, h } from './dom.js?v=ec6720bb';
 
 const COLOURS = ['var(--tang)', 'var(--lilac)', 'var(--peri)', 'var(--salmon)', 'var(--tan)'];
 
@@ -111,7 +111,7 @@ export function buildRecord(record, plays) {
       h('p', {}, `Best day so far: ${record.top}%.`)));
 }
 
-import { deckForDay } from './data.js?v=45e67359';
+import { deckForDay } from './data.js?v=ec6720bb';
 
 export function buildPlus(plays,book,today) {
   const days=Object.keys(plays).map(Number).filter(n=>n<=today).sort((a,b)=>a-b).slice(-7);
@@ -129,7 +129,10 @@ export function buildPlus(plays,book,today) {
     return h('li',{},h('span',{},'Day '+n),h('meter',{min:0,max:100,value:game.score,'aria-label':'Crowd Match'}),game.score+'%');
   });
   fill('plus','TierDrop Plus',
-    h('div',{class:'plusArt'},h('img',{src:'assets/img/float.png',alt:''})),
+    h('div',{class:'plusArt'},h('img',{src:'assets/img/float.png?v=ec6720bb',alt:''})),
+    site.supportUrl && h('section',{},h('h3',{},'Support TierDrop'),
+      h('p',{},'An optional one-time tip helps fund new lists. No purchase is needed to play or view these stats.'),
+      h('a',{href:site.supportUrl,class:'pill',target:'_blank',rel:'noopener noreferrer'},'Leave a tip on Stripe')),
     h('h3',{},'Your last seven drops'),
     h('p',{},'Free preview · No subscription or payment required.'),
     bars.length?h('ol',{class:'history'},bars):h('p',{},'Finish today’s list to start your score chart. Practice rounds stay off the record.'),

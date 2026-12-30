@@ -1,8 +1,8 @@
 // Ad slots. With no ids in ads.config.js this file does nothing at all: no
 // scripts load, no space is taken. See README.md for where each slot sits.
 
-import config from '../../ads.config.js?v=45e67359';
-import { $$, h } from './dom.js?v=45e67359';
+import config from '../../ads.config.js?v=ec6720bb';
+import { $$, h } from './dom.js?v=ec6720bb';
 
 const LOCAL = /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname) || location.protocol === 'file:';
 const PREVIEW = new URLSearchParams(location.search).get('ads') === 'preview';

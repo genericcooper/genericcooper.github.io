@@ -1,23 +1,23 @@
 // The game itself: one screen that moves from poster, to cards, to the reveal,
 // to your result.
 
-import site from '../../site.config.js?v=45e67359';
-import { dayNumber, dateOfDay, msToMidnight, countdown, longDate, shortDate } from './clock.js?v=45e67359';
-import { loadBook, deckForDay, practiceDecks, isEstimate } from './data.js?v=45e67359';
-import { TIERS, scoreDeck, tokensFor } from './score.js?v=45e67359';
-import * as store from './store.js?v=45e67359';
-import { $, $$, h, say } from './dom.js?v=45e67359';
-import { pacer, reduced } from './motion.js?v=45e67359';
-import { setPoster } from './type.js?v=45e67359';
-import { createBoard } from './board.js?v=45e67359';
-import { play, setSound, soundOn } from './sound.js?v=45e67359';
-import { renderHero, renderShare, renderSplit, verdict } from './results.js?v=45e67359';
-import { buildPlus, buildHow, buildDecks, buildRecord, openSheet, sheetOpen } from './sheets.js?v=45e67359';
-import { showAd, hideAd, breakBetweenRounds } from './ads.js?v=45e67359';
+import site from '../../site.config.js?v=ec6720bb';
+import { dayNumber, dateOfDay, msToMidnight, countdown, longDate, shortDate } from './clock.js?v=ec6720bb';
+import { loadBook, deckForDay, practiceDecks, isEstimate } from './data.js?v=ec6720bb';
+import { TIERS, scoreDeck, tokensFor } from './score.js?v=ec6720bb';
+import * as store from './store.js?v=ec6720bb';
+import { $, $$, h, say } from './dom.js?v=ec6720bb';
+import { pacer, reduced } from './motion.js?v=ec6720bb';
+import { setPoster } from './type.js?v=ec6720bb';
+import { createBoard } from './board.js?v=ec6720bb';
+import { play, setSound, soundOn } from './sound.js?v=ec6720bb';
+import { renderHero, renderShare, renderSplit, verdict } from './results.js?v=ec6720bb';
+import { saveFile } from './share.js?v=ec6720bb';
+import { buildPlus, buildHow, buildDecks, buildRecord, openSheet, sheetOpen } from './sheets.js?v=ec6720bb';
+import { showAd, hideAd, breakBetweenRounds } from './ads.js?v=ec6720bb';
 
 const ui = Object.fromEntries(['hero', 'share', 'boardHead', 'boardNote', 'board', 'poster', 'barTitle', 'barFill', 'barRead', 'footLabel', 'footFill', 'footRead', 'crate', 'prompt', 'count', 'hand', 'log', 'lamp', 'split', 'next', 'notice'].map((id) => [id, $(`#${id}`)]));
 const FLOODS = ['var(--tang)', 'var(--lilac)', 'var(--salmon)', 'var(--peri)', 'var(--tan)'];
-const FLOOD_HEX = ['#ffae59', '#cc99cc', '#ff9c97', '#9999ff', '#ffcc99'];
 
 let book;
 let today; // day number on the player's calendar
@@ -227,11 +227,12 @@ function poster() {
 
 async function deal(e) {
   const byKeyboard = e?.detail === 0;
-  const colour = FLOOD_HEX[flood()];
+  const colour = '#ffd440';
+  const origin = ui.poster.getBoundingClientRect();
   if (!round.practice) store.saveLive({ day: round.day, picks: {}, seconds: 0, started: true });
   begin({}, { dealt: true });
   board.lock();
-  board.dealFrom(ui.poster, colour).then(() => {
+  board.dealFrom(origin, colour).then(() => {
     if (phase !== 'play') return;
     board.unlock();
     if (byKeyboard) board.focusFirst();
@@ -383,7 +384,7 @@ async function showResults({ result, animate }) {
 
   ui.hero.hidden = false;
   const hero = renderHero(ui.hero, view);
-  const landing = h('button', {type:'button',class:'landing','aria-label':'Replay the drop'},h('img',{src:'assets/img/float.png',alt:''}),h('span',{},'↻'));
+  const landing = h('button', {type:'button',class:'landing','aria-label':'Replay the drop'},h('img',{src:'assets/img/float.png?v=ec6720bb',alt:''}),h('span',{},'↻'));
   $('.gauge',ui.hero).append(landing);
   const tier=TIERS.indexOf(result.grade);
   landing.style.setProperty('--land', [18,34,50,69,86][tier]+'%');
@@ -493,7 +494,28 @@ function open(id) {
   if (!book) return;
   if (id === 'how') buildHow(isEstimate(book));
   if (id === 'plus') buildPlus(store.plays(), book, today);
-  if (id === 'record') buildRecord(store.record(today), store.plays());
+  if (id === 'record') {
+    buildRecord(store.record(today), store.plays());
+    const status=h('p',{role:'status'});
+    const input=h('input',{type:'file',accept:'.json,application/json',hidden:true});
+    input.addEventListener('change', async () => {
+      const file=input.files[0];
+      if(!file) return;
+      try {
+        if(file.size>2000000) throw new Error('Oversized');
+        store.restoreProgress(await file.text(),today,n=>deckForDay(book,n),scoreDeck);
+        location.reload();
+      } catch {
+        status.textContent='Couldn’t import this save. Check the file and browser storage. Your current results are unchanged.';
+        input.value='';
+      }
+    });
+    const download=()=>saveFile(new File([store.transferData()],'TierDrop-save.json',{type:'application/json'}));
+    $('#record .sheet__in').append(h('section',{},h('h3',{},'Move your streak'),
+      h('p',{},'Save a private copy of your picks and progress. Import adds missing days and keeps existing games. This page reloads after import.'),
+      h('div',{class:'pills'},h('button',{type:'button',class:'pill',onclick:download},'Save file'),
+        h('button',{type:'button',class:'pill',onclick:()=>input.click()},'Import file')),input,status));
+  }
   if (id === 'decks') {
     const deck = deckForDay(book, today);
     const past = [];

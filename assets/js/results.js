@@ -1,11 +1,11 @@
 // Everything on screen after the cards are locked in.
 
-import site from '../../site.config.js?v=45e67359';
-import { TIERS, gradeFor } from './score.js?v=45e67359';
-import { h, toast } from './dom.js?v=45e67359';
-import { count, reduced } from './motion.js?v=45e67359';
-import { play } from './sound.js?v=45e67359';
-import { shareLines, takeText, copyText, pictureFile, saveFile } from './share.js?v=45e67359';
+import site from '../../site.config.js?v=ec6720bb';
+import { TIERS, gradeFor } from './score.js?v=ec6720bb';
+import { h, toast } from './dom.js?v=ec6720bb';
+import { count, reduced } from './motion.js?v=ec6720bb';
+import { play } from './sound.js?v=ec6720bb';
+import { shareLines, takeText, copyText, pictureFile, saveFile } from './share.js?v=ec6720bb';
 
 const VERDICTS = {
   100: [

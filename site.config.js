@@ -5,6 +5,7 @@
 
 export default {
   name: 'TierDrop',
+  supportUrl: '',
   origin: 'https://genericcooper.github.io',
   email: 'marcuscooper10@gmail.com',
 

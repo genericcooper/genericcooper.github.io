@@ -1,8 +1,7 @@
 // The result as text to paste and as a picture to save. Neither one shows
 // where any card went.
 
-import { strip, TIERS } from './score.js?v=45e67359';
-import { fitLines } from './type.js?v=45e67359';
+import { strip, TIERS } from './score.js?v=ec6720bb';
 
 const SQUARES = ['🟩', '🟨', '⬛']; // same tier as the crowd, one away, further off
 const TOKENS = { hot: '🌶️ Hot Take', basic: '☕ Basic', oracle: '🔮 Oracle' };
@@ -55,7 +54,7 @@ export async function copyText(text) {
 export async function drawPicture(canvas, { day, deck, result, tokens, code, line, site = siteName() }) {
   const art = async name => {
     const image = new Image();
-    image.src = new URL('../img/'+name+'.png',import.meta.url);
+    image.src = new URL('../img/'+name+'.png?v=ec6720bb',import.meta.url);
     await image.decode();
     return image;
   };
@@ -73,8 +72,8 @@ export async function drawPicture(canvas, { day, deck, result, tokens, code, lin
     g.fillText(words,x,y);
   };
   g.drawImage(world,0,0,1080,680);
-  g.drawImage(logo,216,14,650,170);
-  g.drawImage(hero,445,191,180,240);
+  g.drawImage(logo,328,12,424,111);
+  g.drawImage(hero,457,194,165,220);
   g.drawImage(world,0,145,360,80,0,620,1080,730);
   box(51,454,990,813,ink);box(39,438,990,813,ink);box(49,448,970,791,paper);
   text('TIERDROP #'+day,85,521,57,300);
@@ -92,7 +91,7 @@ export async function drawPicture(canvas, { day, deck, result, tokens, code, lin
   });
   text(line || 'Eight cards. Five tiers. One crowd.',85,1131,64,896);
   text(code,85,1200,47,280);
-  text(tokens.map(t=>t.toUpperCase()).join('  +  '),425,1200,47,545);
+  text(tokens.map(t=>t==='hot'?'HOT TAKE ×'+result.dissents:t.toUpperCase()).join('  +  '),425,1200,47,545);
   return canvas;
 }
 

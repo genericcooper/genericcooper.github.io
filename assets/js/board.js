@@ -1,10 +1,10 @@
 // The board and the hand: picking cards up, putting them down, by drag, tap or
 // keyboard, and moving them to the crowd's tiers at the reveal.
 
-import { TIERS } from './score.js?v=45e67359';
-import { $, $$, h, say } from './dom.js?v=45e67359';
-import { flip, springHome, stopMotion, reduced } from './motion.js?v=45e67359';
-import { play, buzz } from './sound.js?v=45e67359';
+import { TIERS } from './score.js?v=ec6720bb';
+import { $, $$, h, say } from './dom.js?v=ec6720bb';
+import { flip, springHome, stopMotion, reduced } from './motion.js?v=ec6720bb';
+import { play, buzz } from './sound.js?v=ec6720bb';
 
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 
@@ -313,9 +313,8 @@ export function createBoard({ desk, root, hand }, hooks) {
     },
 
     // The poster comes apart into the eight cards.
-    dealFrom(stage, colour) {
+    dealFrom(box, colour) {
       if (reduced()) return Promise.resolve();
-      const box = stage.getBoundingClientRect();
       const strip = box.height / items.length;
       const moves = items.map((item, i) => {
         const el = tapes.get(item.id);

@@ -99,3 +99,45 @@ export function record(today) {
   const average = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : null;
   return { days, played: days.length, best, streak: streakAt(today, all), average, top: scores.length ? Math.max(...scores) : null };
 }
+
+// A player can move progress between origins without sending picks to a server.
+export function transferData() {
+  const {plays,live,prefs}=load();
+  return JSON.stringify({v:1,game:'TierDrop',plays,live,prefs:{sound:!!prefs.sound}});
+}
+
+export function restoreProgress(text,today,deckFor,scoreDeck) {
+  const source=JSON.parse(text);
+  const valid=ok=>{if(!ok) throw new Error('Invalid save')};
+  valid(source?.game==='TierDrop' && source.v===1 && typeof source.prefs?.sound==='boolean');
+  valid(source.plays && typeof source.plays==='object' && !Array.isArray(source.plays));
+  const current=load();
+  const merged={...current,plays:{...current.plays}};
+  const check=(day,entry,complete)=>{
+    valid(Number.isInteger(day) && day>0 && day<=today && entry?.picks && typeof entry.picks==='object' && !Array.isArray(entry.picks));
+    valid(Number.isFinite(entry.seconds) && entry.seconds>=0);
+    const deck=deckFor(day);
+    const picks={};
+    for(const [id,t] of Object.entries(entry.picks)){
+      valid(deck.items.some(c=>c.id===id) && Number.isInteger(t) && t>=0 && t<5);
+      picks[id]=t;
+    }
+    if(!complete) return {day,picks,seconds:entry.seconds,started:true};
+    valid(Object.keys(picks).length===deck.items.length);
+    const {score,matches}=scoreDeck(deck.items,picks);
+    valid(score===entry.score && matches===entry.matches);
+    return {picks,score,matches,seconds:entry.seconds};
+  };
+  for(const [key,value] of Object.entries(source.plays)){
+    valid(/^[1-9][0-9]*$/.test(key));
+    const entry=check(Number(key),value,true);
+    if(!merged.plays[key] && current.live?.day!==Number(key)) merged.plays[key]=entry;
+  }
+  if(source.live!=null){
+    const active=check(source.live.day,source.live,false);
+    if(active.day===today && !merged.plays[today] && current.live?.day!==today) merged.live=active;
+  }
+  if(!current.live && !Object.keys(current.plays).length) merged.prefs={sound:source.prefs.sound};
+  localStorage.setItem(KEY,JSON.stringify(merged));
+  memory=merged;
+}
