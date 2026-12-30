@@ -1,20 +1,20 @@
 // The game itself: one screen that moves from poster, to cards, to the reveal,
 // to your result.
 
-import site from '../../site.config.js?v=ec6720bb';
-import { dayNumber, dateOfDay, msToMidnight, countdown, longDate, shortDate } from './clock.js?v=ec6720bb';
-import { loadBook, deckForDay, practiceDecks, isEstimate } from './data.js?v=ec6720bb';
-import { TIERS, scoreDeck, tokensFor } from './score.js?v=ec6720bb';
-import * as store from './store.js?v=ec6720bb';
-import { $, $$, h, say } from './dom.js?v=ec6720bb';
-import { pacer, reduced } from './motion.js?v=ec6720bb';
-import { setPoster } from './type.js?v=ec6720bb';
-import { createBoard } from './board.js?v=ec6720bb';
-import { play, setSound, soundOn } from './sound.js?v=ec6720bb';
-import { renderHero, renderShare, renderSplit, verdict } from './results.js?v=ec6720bb';
-import { saveFile } from './share.js?v=ec6720bb';
-import { buildPlus, buildHow, buildDecks, buildRecord, openSheet, sheetOpen } from './sheets.js?v=ec6720bb';
-import { showAd, hideAd, breakBetweenRounds } from './ads.js?v=ec6720bb';
+import site from '../../site.config.js?v=d4d20abb';
+import { dayNumber, dateOfDay, msToMidnight, countdown, longDate, shortDate } from './clock.js?v=d4d20abb';
+import { loadBook, deckForDay, practiceDecks, isEstimate } from './data.js?v=d4d20abb';
+import { TIERS, scoreDeck, tokensFor } from './score.js?v=d4d20abb';
+import * as store from './store.js?v=d4d20abb';
+import { $, $$, h, say } from './dom.js?v=d4d20abb';
+import { pacer, reduced } from './motion.js?v=d4d20abb';
+import { setPoster } from './type.js?v=d4d20abb';
+import { createBoard } from './board.js?v=d4d20abb';
+import { play, setSound, soundOn } from './sound.js?v=d4d20abb';
+import { mountLanding, renderHero, renderShare, renderSplit, verdict } from './results.js?v=d4d20abb';
+import { saveFile } from './share.js?v=d4d20abb';
+import { buildPlus, buildHow, buildDecks, buildRecord, openSheet, sheetOpen } from './sheets.js?v=d4d20abb';
+import { showAd, hideAd, breakBetweenRounds } from './ads.js?v=d4d20abb';
 
 const ui = Object.fromEntries(['hero', 'share', 'boardHead', 'boardNote', 'board', 'poster', 'barTitle', 'barFill', 'barRead', 'footLabel', 'footFill', 'footRead', 'crate', 'prompt', 'count', 'hand', 'log', 'lamp', 'split', 'next', 'notice'].map((id) => [id, $(`#${id}`)]));
 const FLOODS = ['var(--tang)', 'var(--lilac)', 'var(--salmon)', 'var(--peri)', 'var(--tan)'];
@@ -194,7 +194,18 @@ function clearResults() {
   ui.hand.hidden = false;
 }
 
-const flood = () => (round.practice && !round.day ? 1 : (round.day - 1) % FLOODS.length);
+
+
+function topicIcon(emoji) {
+  const tile = h('canvas', { class:'topic', width:26, height:26, 'aria-hidden':'true' }, emoji);
+  const pen = tile.getContext('2d');
+  if (!pen) return h('span',{class:'topic','aria-hidden':'true'},emoji);
+  pen.textAlign='center';
+  pen.textBaseline='middle';
+  pen.font='20px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+  pen.fillText(emoji,13,14,23);
+  return tile;
+}
 
 function poster() {
   setPhase('intro');
@@ -202,10 +213,10 @@ function poster() {
   board.clear();
   const { deck, practice, day } = round;
   ui.poster.hidden = false;
-  ui.poster.style.setProperty('--flood', FLOODS[flood()]);
+  ui.poster.style.removeProperty('--flood');
   const title = h('h1', { class: 'poster__title', 'aria-label': deck.label });
   title.append(h('span',{class:'fitline'},deck.label));
-  ui.poster.replaceChildren(h('span',{class:'topic','aria-hidden':'true'},deck.emoji),
+  ui.poster.replaceChildren(topicIcon(deck.emoji),
     h('div',{class:'topicText'},title,h('p',{class:'poster__sub'},deck.sub)),
     h('div',{class:'dateTag'},practice?'Practice':'Day '+day,h('small',{},practice?'Free play':round.date.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}))));
   setBar({ title: practice ? 'Practice' : `Drop ${String(day).padStart(3, '0')}`, read: dayCode(practice ? new Date() : round.date), fill: 1 });
@@ -216,11 +227,6 @@ function poster() {
   ui.count.textContent = '';
   ui.hand.replaceChildren();
   ui.hand.hidden = true;
-  $('.brief')?.remove();
-  ui.hand.after(h('ul', { class: 'brief' },
-    h('li', { 'data-t': 0 }, 'Put every card in a tier. S is the best there is, D is the bottom.'),
-    h('li', { 'data-t': 1 }, 'You score by putting it where most people would.'),
-    h('li', { 'data-t': 4 }, 'The striped card splits the crowd. Call it right and it counts double.')));
   setLamp({ cap: 'Drop in', sub: practice ? 'Practice round. It won’t be scored.' : `About ${site.timerSeconds} seconds · 8 cards`, mode: 'lit', act: deal });
   showAd('leaderboard');
 }
@@ -243,8 +249,8 @@ async function deal(e) {
 // Put the cards out, fresh or part-way through.
 function begin(picks, { dealt = false } = {}) {
   setPhase('play');
+  window.scrollTo({top: 0, behavior: 'instant'});
   clearResults();
-  $('.brief')?.remove();
   // Hold the rack at its full height while cards leave it, so the board beside
   // it never shifts under the pointer.
   board.load(round.deck.items);
@@ -376,7 +382,6 @@ async function showResults({ result, animate }) {
 
   setPhase('results');
   ui.poster.hidden = true;
-  $('.brief')?.remove();
   ui.crate.hidden = true;
   board.lock();
   setBar({ title: deck.label, read: view.code, fill: 1 });
@@ -384,25 +389,7 @@ async function showResults({ result, animate }) {
 
   ui.hero.hidden = false;
   const hero = renderHero(ui.hero, view);
-  const landing = h('button', {type:'button',class:'landing','aria-label':'Replay the drop'},h('img',{src:'assets/img/float.png?v=ec6720bb',alt:''}),h('span',{},'↻'));
-  $('.gauge',ui.hero).append(landing);
-  const tier=TIERS.indexOf(result.grade);
-  landing.style.setProperty('--land', [18,34,50,69,86][tier]+'%');
-  const replay = () => {
-    const sprite=landing.querySelector('img');
-    sprite.getAnimations().forEach(a=>a.cancel());
-    const y=landing.clientHeight*[.18,.34,.5,.69,.86][tier];
-    const fall=650+result.score*12;
-    sprite.animate([
-      {translate:'0 '+(-y-sprite.clientHeight)+'px',rotate:'-6deg'},
-      {translate:'-8% '+(-y*.62)+'px',rotate:'6deg',offset:.42},
-      {translate:'5% '+(-y*.22)+'px',rotate:'-4deg',offset:.76},
-      {translate:'0 4px',rotate:'0deg',offset:.91},
-      {translate:'0 0',rotate:'0deg'}
-    ],{duration:fall,easing:'ease-in-out'});
-  };
-  landing.addEventListener('click',replay);
-  if (animate && !reduced()) replay();
+  mountLanding($('.gauge', ui.hero), TIERS.indexOf(result.grade), animate);
   ui.share.hidden = practice;
   if (!practice) renderShare(ui.share, view);
   ui.boardHead.hidden = false;

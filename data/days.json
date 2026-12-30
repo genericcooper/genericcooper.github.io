@@ -503,6 +503,76 @@
         {"id": "gift-card", "name": "Gift card", "crowd": [3, 10, 22, 38, 27], "modal": "C", "line": "\"I know you, roughly.\""},
         {"id": "giant-teddy-bear", "name": "Giant teddy bear", "crowd": [4, 9, 17, 30, 40], "modal": "D", "line": "Where does it live now? Where?"},
         {"id": "nothing-as-agreed", "name": "Nothing, as agreed", "crowd": [43, 3, 4, 5, 45], "modal": "D", "wild": true, "line": "It was a test. Was it a test?"}
+    ]},
+    {"day": 51, "date": "2027-02-15", "id": "elevator-etiquette", "title": "Elevator etiquette", "emoji": "🛗", "sub": "Eight ways to ride six floors.", "evergreen": true, "items": [
+        {"id": "hold-the-door", "name": "Hold the door", "crowd": [58, 26, 10, 4, 2], "modal": "S", "line": "One thumb earns a stranger for life."},
+        {"id": "face-the-back", "name": "Face the back", "crowd": [4, 6, 15, 29, 46], "modal": "D", "line": "Everyone checks the ceiling for a second door."},
+        {"id": "small-talk", "name": "Small talk", "crowd": [3, 6, 44, 42, 5], "modal": "B", "line": "A full weather report by floor three.", "wild": true},
+        {"id": "press-every-button", "name": "Press every button", "crowd": [2, 3, 6, 14, 75], "modal": "D", "line": "The scenic route to accounting."},
+        {"id": "take-the-stairs", "name": "Take the stairs", "crowd": [18, 39, 28, 10, 5], "modal": "A", "line": "A strong exit from this conversation."},
+        {"id": "say-the-floor-number", "name": "Say the floor number", "crowd": [10, 22, 40, 21, 7], "modal": "B", "line": "A little work for the person by the buttons."},
+        {"id": "play-music-aloud", "name": "Play music aloud", "crowd": [3, 4, 8, 23, 62], "modal": "D", "line": "Six floors of somebody else's bass line."},
+        {"id": "make-room-for-bags", "name": "Make room for bags", "crowd": [36, 41, 16, 5, 2], "modal": "A", "line": "That suitcase has had a long day."}
+    ]},
+    {"day": 52, "date": "2027-02-16", "id": "cereal-technique", "title": "Cereal technique", "emoji": "🥣", "sub": "The bowl is yours. Make your case.", "evergreen": true, "items": [
+        {"id": "milk-first", "name": "Milk first", "crowd": [8, 9, 12, 25, 46], "modal": "D", "line": "Now you have to guess the displacement."},
+        {"id": "cereal-first", "name": "Cereal first", "crowd": [65, 21, 9, 3, 2], "modal": "S", "line": "The box illustration rests its case."},
+        {"id": "wait-for-soggy", "name": "Wait for soggy", "crowd": [6, 7, 15, 40, 32], "modal": "C", "line": "The crunch had its chance."},
+        {"id": "add-a-banana", "name": "Add a banana", "crowd": [28, 37, 22, 9, 4], "modal": "A", "line": "Eight little life rafts."},
+        {"id": "drink-the-milk", "name": "Drink the milk", "crowd": [46, 43, 6, 3, 2], "modal": "S", "line": "The dessert course of breakfast.", "wild": true},
+        {"id": "straight-from-the-box", "name": "Straight from the box", "crowd": [14, 25, 35, 18, 8], "modal": "B", "line": "One less dish in the sink."},
+        {"id": "mix-two-cereals", "name": "Mix two cereals", "crowd": [19, 32, 27, 15, 7], "modal": "A", "line": "One box had three flakes left anyway."},
+        {"id": "use-warm-milk", "name": "Use warm milk", "crowd": [5, 12, 17, 29, 37], "modal": "D", "line": "Somewhere a porridge fan nods."}
+    ]},
+    {"day": 53, "date": "2027-02-17", "id": "everyday-sounds", "title": "Everyday sounds", "emoji": "🔊", "sub": "Rank them with your eyes closed.", "evergreen": true, "items": [
+        {"id": "rain-on-a-roof", "name": "Rain on a roof", "crowd": [64, 22, 9, 4, 1], "modal": "S", "line": "The original sleep app."},
+        {"id": "keys-in-the-door", "name": "Keys in the door", "crowd": [20, 34, 28, 12, 6], "modal": "A", "line": "Depends which side you're on."},
+        {"id": "a-ticking-clock", "name": "A ticking clock", "crowd": [6, 14, 28, 34, 18], "modal": "C", "line": "That second took a while."},
+        {"id": "a-dog-snoring", "name": "A dog snoring", "crowd": [25, 35, 21, 13, 6], "modal": "A", "line": "A tiny tractor under the couch."},
+        {"id": "a-phone-vibrating", "name": "A phone vibrating", "crowd": [4, 9, 22, 42, 23], "modal": "C", "line": "Somebody check the table."},
+        {"id": "chewing-ice", "name": "Chewing ice", "crowd": [3, 6, 17, 27, 47], "modal": "D", "line": "A glacier goes through a wood chipper."},
+        {"id": "a-campfire-popping", "name": "A campfire popping", "crowd": [38, 39, 16, 5, 2], "modal": "A", "line": "One log gets the last word."},
+        {"id": "a-fan-at-night", "name": "A fan at night", "crowd": [5, 46, 43, 4, 2], "modal": "A", "line": "Some people pack one for vacation.", "wild": true}
+    ]},
+    {"day": 54, "date": "2027-02-18", "id": "road-trip-jobs", "title": "Road trip jobs", "emoji": "🧳", "sub": "The car leaves in ten minutes.", "evergreen": true, "items": [
+        {"id": "driver", "name": "Driver", "crowd": [31, 34, 21, 10, 4], "modal": "A", "line": "You control the temperature by proximity."},
+        {"id": "navigator", "name": "Navigator", "crowd": [16, 28, 33, 17, 6], "modal": "B", "line": "That was our exit."},
+        {"id": "snack-buyer", "name": "Snack buyer", "crowd": [49, 29, 14, 6, 2], "modal": "S", "line": "You get first pick of everything."},
+        {"id": "playlist-curator", "name": "Playlist curator", "crowd": [44, 46, 5, 3, 2], "modal": "A", "line": "One bad song and you lose the cable.", "wild": true},
+        {"id": "gas-pump-duty", "name": "Gas pump duty", "crowd": [6, 15, 30, 36, 13], "modal": "C", "line": "A brief career in the wind."},
+        {"id": "back-seat-napper", "name": "Back-seat napper", "crowd": [38, 25, 18, 12, 7], "modal": "S", "line": "Wakes up in another state."},
+        {"id": "trash-collector", "name": "Trash collector", "crowd": [3, 6, 13, 29, 49], "modal": "D", "line": "Every door pocket has a secret."},
+        {"id": "packing-the-trunk", "name": "Packing the trunk", "crowd": [12, 23, 29, 24, 12], "modal": "B", "line": "A jigsaw puzzle with one soft corner."}
+    ]},
+    {"day": 55, "date": "2027-02-19", "id": "movie-night-seats", "title": "Movie night seats", "emoji": "🛋️", "sub": "Pick your spot before the lights go out.", "evergreen": true, "items": [
+        {"id": "sofa-corner", "name": "Sofa corner", "crowd": [54, 29, 12, 4, 1], "modal": "S", "line": "Two walls of cushion and a view."},
+        {"id": "middle-cushion", "name": "Middle cushion", "crowd": [6, 12, 27, 38, 17], "modal": "C", "line": "Both armrests belong to someone else."},
+        {"id": "recliner", "name": "Recliner", "crowd": [49, 31, 13, 5, 2], "modal": "S", "line": "The footrest makes a formal entrance."},
+        {"id": "beanbag", "name": "Beanbag", "crowd": [18, 33, 26, 16, 7], "modal": "A", "line": "Getting out is a separate decision."},
+        {"id": "floor-with-pillows", "name": "Floor with pillows", "crowd": [10, 19, 34, 25, 12], "modal": "B", "line": "The carpet gets a supporting role."},
+        {"id": "folding-chair", "name": "Folding chair", "crowd": [3, 5, 13, 27, 52], "modal": "D", "line": "An intermission would be nice."},
+        {"id": "the-kitchen-stool", "name": "The kitchen stool", "crowd": [2, 4, 7, 42, 45], "modal": "D", "line": "Great access to the popcorn. Terrible angle.", "wild": true},
+        {"id": "air-mattress", "name": "Air mattress", "crowd": [14, 27, 32, 17, 10], "modal": "B", "line": "Every laugh travels down the row."}
+    ]},
+    {"day": 56, "date": "2027-02-20", "id": "houseplants", "title": "Houseplants", "emoji": "🌱", "sub": "Eight roommates who drink tap water.", "evergreen": true, "items": [
+        {"id": "cactus", "name": "Cactus", "crowd": [27, 36, 24, 10, 3], "modal": "A", "line": "Keeps a respectful distance."},
+        {"id": "orchid", "name": "Orchid", "crowd": [16, 28, 31, 17, 8], "modal": "B", "line": "Six glorious weeks and a stick."},
+        {"id": "basil", "name": "Basil", "crowd": [39, 34, 17, 7, 3], "modal": "S", "line": "Rent is due in leaves."},
+        {"id": "venus-flytrap", "name": "Venus flytrap", "crowd": [31, 25, 20, 15, 9], "modal": "S", "line": "Dinner and a show on the windowsill."},
+        {"id": "fern", "name": "Fern", "crowd": [11, 21, 38, 23, 7], "modal": "B", "line": "Sheds a little confetti every day."},
+        {"id": "plastic-palm", "name": "Plastic palm", "crowd": [4, 6, 45, 42, 3], "modal": "B", "line": "Still green after a month away.", "wild": true},
+        {"id": "ivy", "name": "Ivy", "crowd": [8, 17, 26, 33, 16], "modal": "C", "line": "Already halfway to the next apartment."},
+        {"id": "dead-succulent", "name": "Dead succulent", "crowd": [3, 4, 9, 21, 63], "modal": "D", "line": "A small monument to good intentions."}
+    ]},
+    {"day": 57, "date": "2027-02-21", "id": "laundry-day-finds", "title": "Laundry day finds", "emoji": "🧺", "sub": "Check the pockets before you vote.", "evergreen": true, "items": [
+        {"id": "a-ten-dollar-bill", "name": "A ten-dollar bill", "crowd": [73, 17, 6, 3, 1], "modal": "S", "line": "Past you left a tip."},
+        {"id": "a-lone-sock", "name": "A lone sock", "crowd": [4, 8, 23, 41, 24], "modal": "C", "line": "The search enters its third week."},
+        {"id": "a-clean-tissue", "name": "A clean tissue", "crowd": [7, 15, 34, 29, 15], "modal": "B", "line": "One wash away from disaster."},
+        {"id": "a-movie-ticket", "name": "A movie ticket", "crowd": [23, 38, 26, 10, 3], "modal": "A", "line": "The date is still just legible."},
+        {"id": "a-leaking-pen", "name": "A leaking pen", "crowd": [1, 2, 5, 12, 80], "modal": "D", "line": "The whole load is blue now."},
+        {"id": "loose-change", "name": "Loose change", "crowd": [5, 43, 46, 4, 2], "modal": "B", "line": "The dryer has a percussion section.", "wild": true},
+        {"id": "a-guitar-pick", "name": "A guitar pick", "crowd": [14, 22, 37, 18, 9], "modal": "B", "line": "You have never owned a guitar."},
+        {"id": "a-missing-earbud", "name": "A missing earbud", "crowd": [34, 36, 16, 9, 5], "modal": "A", "line": "Please let this be the dry pocket."}
     ]}
   ],
   "practice": [

@@ -1,9 +1,9 @@
 // Poster type: breaks a title into lines and sizes each one to the same width,
 // choosing the break that fills the space best.
 
-import { h } from './dom.js?v=ec6720bb';
+import { h } from './dom.js?v=d4d20abb';
 
-const FONT = '600 100px Antonio, "Arial Narrow", Impact, sans-serif';
+const FONT = '400 100px Jersey, "Arial Narrow", Impact, sans-serif';
 const CAP = 0.86; // height of a capital, in ems
 const GAP = 0.055; // space between lines, as a share of the smaller line
 

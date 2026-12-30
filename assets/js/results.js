@@ -1,11 +1,11 @@
 // Everything on screen after the cards are locked in.
 
-import site from '../../site.config.js?v=ec6720bb';
-import { TIERS, gradeFor } from './score.js?v=ec6720bb';
-import { h, toast } from './dom.js?v=ec6720bb';
-import { count, reduced } from './motion.js?v=ec6720bb';
-import { play } from './sound.js?v=ec6720bb';
-import { shareLines, takeText, copyText, pictureFile, saveFile } from './share.js?v=ec6720bb';
+import site from '../../site.config.js?v=d4d20abb';
+import { TIERS, gradeFor } from './score.js?v=d4d20abb';
+import { h, toast } from './dom.js?v=d4d20abb';
+import { count, reduced } from './motion.js?v=d4d20abb';
+import { play } from './sound.js?v=d4d20abb';
+import { shareLines, takeText, copyText, pictureFile, saveFile } from './share.js?v=d4d20abb';
 
 const VERDICTS = {
   100: [
@@ -230,11 +230,14 @@ export function renderShare(el, view) {
 /* ---------- card by card ---------- */
 
 function spread(item, card) {
-  const wide = (v) => v >= 9;
+  const labels = item.crowd.map((v,i) => TIERS[i]+' '+v+'%');
   return [
-    h('div', { class: 'spread', role: 'img', 'aria-label': item.crowd.map((v, i) => `${TIERS[i]} ${v}%`).join(', ') },
-      item.crowd.map((v, i) => h('span', { 'data-t': i, style: { '--v': v }, class: wide(v) ? null : 'slim' }, `${v}%`))),
-    h('div', { class: 'spread__who' }, item.crowd.map((v, i) => h('span', { style: { '--v': v }, class: i === card.pick ? 'is-you' : null }, i === card.pick ? (card.match ? 'You and the crowd' : 'You') : null))),
+    h('div', { class: 'spread', role: 'img', 'aria-label': labels.join(', ') },
+      item.crowd.map((v, i) => h('span', { 'data-t': i, style: { '--v': v }, class:'slim' }))),
+    h('div', { class: 'breakdown' }, item.crowd.map((v,i) =>
+      h('div', { 'data-t': i, class: i === card.pick ? 'chosen' : null },
+        h('b', {}, TIERS[i]), ' '+v+'%',
+        h('small', {}, i===card.pick && i===card.top ? 'Both' : i===card.pick ? 'You' : i===card.top ? 'Crowd' : '')))),
   ];
 }
 
@@ -288,3 +291,42 @@ export function renderSplit(el, view) {
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) el.querySelectorAll('.spread').forEach((s) => seen.observe(s));
 }
 
+
+// Each ledge has two hinged halves. Drive the hinges and the drop from
+// the same timeline so replay and a resize cannot leave a door open.
+export function mountLanding(gauge, tier, animate) {
+  const ledges = TIERS.map((label,i) =>
+    h('i', { class:'floor', 'data-t':i, 'aria-hidden':'true' },
+      h('b',{},label), h('i',{class:'hatch'},h('i'),h('i'))));
+  const sprite=h('img',{src:'assets/img/float.png?v=d4d20abb',alt:'',draggable:'false'});
+  const landing=h('button',{type:'button',class:'landing','aria-label':'Replay the drop', title:'Replay the drop'},
+    ledges,sprite,h('span',{'aria-hidden':'true'},'↻'));
+  gauge.append(landing);
+  const end=20*(tier+1);
+  sprite.style.top=end+'%';
+  const replay=()=>{
+    landing.getAnimations({subtree:true}).forEach(a=>a.cancel());
+    const step=315;
+    const start=200;
+    const flight=start+step*(tier+1);
+    const duration=flight+270;
+    const frames=[{top:'-4%',rotate:'-6deg',offset:0}];
+    for (let i=0;i<tier;i++){
+      const time=start+step*(i+1);
+      frames.push({top:20*(i+1)+'%',rotate:i%2?'-7deg':'7deg',offset:time/duration});
+      [...ledges[i].querySelectorAll('.hatch i')].forEach((door,side)=>{
+        const angle=(side?-82:82)+'deg';
+        door.animate([{rotate:'0deg'},{rotate:angle,offset:.26},{rotate:angle,offset:.78},{rotate:'0deg'}],
+          {delay:time-130,duration:535,easing:'ease-in-out'});
+      });
+    }
+    frames.push({top:end+'%',rotate:'0deg',offset:flight/duration},
+      {top:(end-2.4)+'%',rotate:'-4deg',offset:(flight+115)/duration},
+      {top:end+'%',rotate:'0deg'});
+    sprite.animate(frames,{duration,easing:'linear'});
+    ledges[tier].querySelector('.hatch').animate(
+      [{translate:'0 0'},{translate:'0 3px'},{translate:'0 0'}],{duration:240,delay:flight});
+  };
+  landing.addEventListener('click',replay);
+  if(animate && !reduced()) replay();
+}
