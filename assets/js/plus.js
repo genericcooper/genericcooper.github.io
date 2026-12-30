@@ -1,12 +1,12 @@
-import { $,h } from './dom.js?v=1ad4b441';
-import { deckForDay } from './data.js?v=1ad4b441';
-import { dateOfDay } from './clock.js?v=1ad4b441';
-import { TIERS,topTier } from './score.js?v=1ad4b441';
-import { prefs,setPref } from './store.js?v=1ad4b441';
-import { avatar,dress,characters,skins } from './avatar.js?v=1ad4b441';
-import { hideAd,showAd } from './ads.js?v=1ad4b441';
-import { fill } from './sheets.js?v=1ad4b441';
-import site from '../../site.config.js?v=1ad4b441';
+import { $,h } from './dom.js?v=4b70dd13';
+import { deckForDay } from './data.js?v=4b70dd13';
+import { dateOfDay } from './clock.js?v=4b70dd13';
+import { TIERS,topTier } from './score.js?v=4b70dd13';
+import { prefs,setPref } from './store.js?v=4b70dd13';
+import { avatar,dress,characters,skins } from './avatar.js?v=4b70dd13';
+import { hideAd,showAd } from './ads.js?v=4b70dd13';
+import { fill } from './sheets.js?v=4b70dd13';
+import site from '../../site.config.js?v=4b70dd13';
 
 // Hand-authored estimates. Each row totals 100, with one split wildcard.
 const packs=[
@@ -58,8 +58,8 @@ function stats(days,plays,book){
   const bars=days.slice(-7).map(d=>h('li',{},'Day '+d,h('meter',{min:0,max:100,value:plays[d].score,'aria-label':'Crowd Match'}),plays[d].score+'%'));
   return h('div',{},title('Your last seven drops'),
     n?h('ol',{class:'history'},bars):note('Finish a daily drop to see your score chart. Try a challenge or design your character now.'),
-    n>0&&note('Recent average '+avg(recent)+'%'+(previous.length?' · '+(change>0?'+':'')+change+' points vs. the previous '+previous.length+' games.':'.')),
-    section('All-time stats · '+n+' daily drops',h('div',{class:'metrics'},
+    n>0&&note('Recent average '+avg(recent)+'%'+(previous.length?' · '+(change>0?'+':'')+change+' points vs. the previous '+previous.length+(previous.length===1?' game.':' games.'):'.')),
+    section('All-time stats · '+n+(n===1?' daily drop':' daily drops'),h('div',{class:'metrics'},
       [[n?Math.round(total/n)+'%':'—','Average'],[hits+' / '+n*8,'Exact picks'],[wins+' / '+n,'Wildcards'],[perfect,'Perfect games']].map(([v,k])=>h('div',{},h('strong',{},v),k)))),
     section('Where you put your cards',h('div',{class:'spread'},counts.map((v,i)=>h('b',{'data-t':i},TIERS[i]+' × '+v)))),
     section('Your boldest picks',takes.length?takes.sort((a,b)=>a.share-b.share).slice(0,3).map(t=>note('Day '+t.day+' · '+t.name+' in '+t.tier+' tier · '+t.share+'% agreed')):note('Pick a different tier from the crowd to see it here.'),note('Based on estimated crowd choices. Only daily results saved in this browser count.')));

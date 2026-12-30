@@ -1,9 +1,9 @@
-import { prefs } from './store.js?v=1ad4b441';
+import { prefs } from './store.js?v=4b70dd13';
 // Ad slots. With no ids in ads.config.js this file does nothing at all: no
 // scripts load, no space is taken. See README.md for where each slot sits.
 
-import config from '../../ads.config.js?v=1ad4b441';
-import { $$, h } from './dom.js?v=1ad4b441';
+import config from '../../ads.config.js?v=4b70dd13';
+import { $$, h } from './dom.js?v=4b70dd13';
 
 const LOCAL = /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname) || location.protocol === 'file:';
 const PREVIEW = new URLSearchParams(location.search).get('ads') === 'preview';

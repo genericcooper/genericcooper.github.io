@@ -1,23 +1,23 @@
 // The game itself: one screen that moves from poster, to cards, to the reveal,
 // to your result.
 
-import site from '../../site.config.js?v=1ad4b441';
-import { dayNumber, dateOfDay, msToMidnight, countdown, longDate, shortDate } from './clock.js?v=1ad4b441';
-import { loadBook, deckForDay, practiceDecks, isEstimate } from './data.js?v=1ad4b441';
-import { TIERS, scoreDeck, tokensFor } from './score.js?v=1ad4b441';
-import * as store from './store.js?v=1ad4b441';
-import { $, $$, h, say } from './dom.js?v=1ad4b441';
-import { pacer, reduced } from './motion.js?v=1ad4b441';
-import { setPoster } from './type.js?v=1ad4b441';
-import { createBoard } from './board.js?v=1ad4b441';
-import { play, setSound, soundOn } from './sound.js?v=1ad4b441';
-import { mountLanding, renderHero, renderShare, renderSplit, verdict } from './results.js?v=1ad4b441';
-import { saveFile } from './share.js?v=1ad4b441';
-import { buildPlus } from './plus.js?v=1ad4b441';
-import { dress } from './avatar.js?v=1ad4b441';
-import { cardButton } from './card.js?v=1ad4b441';
-import { buildHow, buildDecks, buildRecord, openSheet, sheetOpen } from './sheets.js?v=1ad4b441';
-import { showAd, hideAd, breakBetweenRounds } from './ads.js?v=1ad4b441';
+import site from '../../site.config.js?v=4b70dd13';
+import { dayNumber, dateOfDay, msToMidnight, countdown, longDate, shortDate } from './clock.js?v=4b70dd13';
+import { loadBook, deckForDay, practiceDecks, isEstimate } from './data.js?v=4b70dd13';
+import { TIERS, scoreDeck, tokensFor } from './score.js?v=4b70dd13';
+import * as store from './store.js?v=4b70dd13';
+import { $, $$, h, say } from './dom.js?v=4b70dd13';
+import { pacer, reduced } from './motion.js?v=4b70dd13';
+import { setPoster } from './type.js?v=4b70dd13';
+import { createBoard } from './board.js?v=4b70dd13';
+import { play, setSound, soundOn } from './sound.js?v=4b70dd13';
+import { mountLanding, renderHero, renderShare, renderSplit, verdict } from './results.js?v=4b70dd13';
+import { saveFile } from './share.js?v=4b70dd13';
+import { buildPlus } from './plus.js?v=4b70dd13';
+import { dress } from './avatar.js?v=4b70dd13';
+import { cardButton } from './card.js?v=4b70dd13';
+import { buildHow, buildDecks, buildRecord, openSheet, sheetOpen } from './sheets.js?v=4b70dd13';
+import { showAd, hideAd, breakBetweenRounds } from './ads.js?v=4b70dd13';
 
 const ui = Object.fromEntries(['hero', 'share', 'boardHead', 'boardNote', 'board', 'poster', 'barTitle', 'barFill', 'barRead', 'footLabel', 'footFill', 'footRead', 'crate', 'prompt', 'count', 'hand', 'log', 'lamp', 'split', 'next', 'notice'].map((id) => [id, $(`#${id}`)]));
 const FLOODS = ['var(--tang)', 'var(--lilac)', 'var(--salmon)', 'var(--peri)', 'var(--tan)'];

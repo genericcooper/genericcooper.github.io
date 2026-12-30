@@ -1,6 +1,6 @@
 // Every sound is made here in the browser. Off until the player turns it on.
 
-import { prefs, setPref } from './store.js?v=1ad4b441';
+import { prefs, setPref } from './store.js?v=4b70dd13';
 
 let ctx = null;
 let out = null;

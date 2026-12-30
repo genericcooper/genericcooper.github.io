@@ -1,8 +1,8 @@
 // The three pop-up sheets: how to play, practice decks, your record.
 
-import site from '../../site.config.js?v=1ad4b441';
-import { TIERS, gradeFor } from './score.js?v=1ad4b441';
-import { $, h } from './dom.js?v=1ad4b441';
+import site from '../../site.config.js?v=4b70dd13';
+import { TIERS, gradeFor } from './score.js?v=4b70dd13';
+import { $, h } from './dom.js?v=4b70dd13';
 
 const COLOURS = ['var(--tang)', 'var(--lilac)', 'var(--peri)', 'var(--salmon)', 'var(--tan)'];
 
