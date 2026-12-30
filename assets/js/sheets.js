@@ -1,8 +1,8 @@
 // The three pop-up sheets: how to play, practice decks, your record.
 
-import site from '../../site.config.js?v=d8a0d498';
-import { TIERS, gradeFor } from './score.js?v=d8a0d498';
-import { $, h } from './dom.js?v=d8a0d498';
+import site from '../../site.config.js?v=45e67359';
+import { TIERS, gradeFor } from './score.js?v=45e67359';
+import { $, h } from './dom.js?v=45e67359';
 
 const COLOURS = ['var(--tang)', 'var(--lilac)', 'var(--peri)', 'var(--salmon)', 'var(--tan)'];
 
@@ -109,4 +109,31 @@ export function buildRecord(record, plays) {
       h('div', { class: 'spread', role: 'img', 'aria-label': tally.map((n, i) => `${TIERS[i]} tier ${n}`).join(', ') },
         tally.map((n, i) => n > 0 && h('span', { 'data-t': i, style: { '--v': n } }, `${TIERS[i]} ×${n}`))),
       h('p', {}, `Best day so far: ${record.top}%.`)));
+}
+
+import { deckForDay } from './data.js?v=45e67359';
+
+export function buildPlus(plays,book,today) {
+  const days=Object.keys(plays).map(Number).filter(n=>n<=today).sort((a,b)=>a-b).slice(-7);
+  const counts=TIERS.map(()=>0);
+  let boldest;
+  const bars=days.map(n=>{
+    const game=plays[n],deck=deckForDay(book,n);
+    for(const card of deck.items){
+      const pick=game.picks[card.id];
+      if(!Number.isInteger(pick)||pick<0||pick>4) continue;
+      counts[pick]++;
+      const share=card.crowd[pick];
+      if(!boldest || share<boldest.share) boldest={name:card.label,tier:TIERS[pick],share};
+    }
+    return h('li',{},h('span',{},'Day '+n),h('meter',{min:0,max:100,value:game.score,'aria-label':'Crowd Match'}),game.score+'%');
+  });
+  fill('plus','TierDrop Plus',
+    h('div',{class:'plusArt'},h('img',{src:'assets/img/float.png',alt:''})),
+    h('h3',{},'Your last seven drops'),
+    h('p',{},'Free preview · No subscription or payment required.'),
+    bars.length?h('ol',{class:'history'},bars):h('p',{},'Finish today’s list to start your score chart. Practice rounds stay off the record.'),
+    bars.length?h('section',{},h('h3',{},'Where you put your cards'),h('div',{class:'spread'},counts.map((n,i)=>h('b',{'data-t':i},TIERS[i]+' × '+n)))):null,
+    boldest?h('section',{},h('h3',{},'Your boldest pick'),h('p',{},boldest.name+' in '+boldest.tier+' tier. An estimated '+boldest.share+'% of the crowd agreed.')):null,
+    h('section',{},h('h3',{},'What would you add?'),h('p',{},'These stats use only results saved in this browser.'),h('a',{href:'mailto:'+site.email+'?subject=TierDrop%20Plus%20feedback'},'Send Plus feedback')));
 }

@@ -1,11 +1,11 @@
 // Everything on screen after the cards are locked in.
 
-import site from '../../site.config.js?v=d8a0d498';
-import { TIERS, gradeFor } from './score.js?v=d8a0d498';
-import { h, toast } from './dom.js?v=d8a0d498';
-import { count, reduced } from './motion.js?v=d8a0d498';
-import { play } from './sound.js?v=d8a0d498';
-import { shareLines, takeText, copyText, pictureFile, saveFile } from './share.js?v=d8a0d498';
+import site from '../../site.config.js?v=45e67359';
+import { TIERS, gradeFor } from './score.js?v=45e67359';
+import { h, toast } from './dom.js?v=45e67359';
+import { count, reduced } from './motion.js?v=45e67359';
+import { play } from './sound.js?v=45e67359';
+import { shareLines, takeText, copyText, pictureFile, saveFile } from './share.js?v=45e67359';
 
 const VERDICTS = {
   100: [
@@ -110,7 +110,7 @@ export function renderHero(el, view) {
     const room = wide ? inner * 0.58 : inner;
     const probe = `${result.score}%`;
     fit.pen ||= document.createElement('canvas').getContext('2d');
-    fit.pen.font = '600 100px Antonio, "Arial Narrow", Impact, sans-serif';
+    fit.pen.font = '400 100px Jersey, "Arial Narrow", Impact, sans-serif';
     const size = Math.min(most, (room / (fit.pen.measureText(probe).width * 0.985)) * 100);
     for (const n of numbers) n.parentElement.style.fontSize = `${size.toFixed(1)}px`;
   };
@@ -287,3 +287,4 @@ export function renderSplit(el, view) {
   }, { threshold: 0.6 });
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) el.querySelectorAll('.spread').forEach((s) => seen.observe(s));
 }
+

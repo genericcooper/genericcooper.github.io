@@ -6,7 +6,7 @@
 <title>TierDrop: the daily tier list everyone argues about</title>
 <meta name="description" content="Eight familiar things, five tiers, one crowd. Rank today's list in about 90 seconds and see how closely you match. Free, no sign-up, new list every midnight.">
 <link rel="canonical" href="https://genericcooper.github.io/">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#211537">
 <meta name="color-scheme" content="dark">
 
 <meta property="og:type" content="website">
@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://genericcooper.github.io/assets/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The TierDrop board: rows S, A, B, C and D, each holding a few cards.">
+<meta property="og:image:alt" content="A blue raindrop floats over a pixel village beneath a striped umbrella.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="TierDrop: the daily tier list everyone argues about">
 <meta name="twitter:description" content="Eight familiar things. Five tiers. How well do you know the crowd?">
@@ -32,11 +32,11 @@
      once ads.config.js has your publisher id. To add another network's tag by
      hand, paste it on the next line. -->
 
-<link rel="preload" href="assets/fonts/antonio-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jersey.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="data/days.json?v=d8a0d498" as="fetch" type="application/json" crossorigin>
-<link rel="stylesheet" href="assets/css/tierdrop.css?v=d8a0d498">
-<script type="module" src="assets/js/main.js?v=d8a0d498"></script>
+<link rel="preload" href="data/days.json?v=45e67359" as="fetch" type="application/json" crossorigin>
+<link rel="stylesheet" href="assets/css/tierdrop.css?v=45e67359">
+<script type="module" src="assets/js/main.js?v=45e67359"></script>
 
 <script type="application/ld+json">
 {
@@ -57,6 +57,9 @@
 <body data-state="loading">
 <a class="skip" href="#game">Skip to the game</a>
 
+<div class="ad" data-ad="leaderboard" hidden></div>
+<div class="stage">
+<div class="sky" aria-hidden="true"><img class="float" src="assets/img/float.png" alt=""></div>
 <header class="band">
   <a class="band__name" href="./">
     <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 60V26A22 22 0 0 1 26 4h34v13H29a11 11 0 0 0-11 11v32z" fill="#ffae59"/><path d="M24 23h36v9H24z" fill="#ff9c97"/><path d="M24 37h26v9H24z" fill="#cc99cc"/><path d="M24 51h16v9H24z" fill="#9999ff"/></svg>
@@ -64,14 +67,13 @@
   </a>
   <i class="band__run" aria-hidden="true"></i>
   <nav class="band__nav" aria-label="Game">
-    <button type="button" data-open="how"><span>How to<span class="wide"> play</span></span></button>
+    <button type="button" aria-label="How to play" data-open="how"><span>How to<span class="wide"> play</span></span></button>
     <button type="button" data-open="decks">Decks</button>
     <button type="button" data-open="record">Record</button>
-    <button type="button" id="sound" aria-pressed="false">Sound<i class="dot" aria-hidden="true"></i></button>
+    <button type="button" data-open="plus">Plus</button>
+    <button type="button" id="sound" aria-label="Sound" aria-pressed="false">Sound<i class="dot" aria-hidden="true"></i></button>
   </nav>
 </header>
-
-<div class="ad" data-ad="leaderboard" hidden></div>
 
 <main id="game" tabindex="-1">
   <p class="notice" id="notice" hidden></p>
@@ -128,7 +130,7 @@
 
   <section class="split" id="split" aria-labelledby="splitTitle" hidden></section>
   <section class="next" id="next" aria-label="What's next" hidden></section>
-</main>
+</main></div>
 
 <section class="notes" aria-labelledby="notesTitle">
   <h2 id="notesTitle">How TierDrop works</h2>
@@ -157,6 +159,7 @@
 <dialog class="sheet" id="how" aria-labelledby="howTitle"></dialog>
 <dialog class="sheet" id="decks" aria-labelledby="decksTitle"></dialog>
 <dialog class="sheet" id="record" aria-labelledby="recordTitle"></dialog>
+<dialog class="sheet" id="plus" aria-labelledby="plusTitle"></dialog>
 
 <noscript><p class="notice">TierDrop needs JavaScript to deal the cards. Turn it on for this site and reload.</p></noscript>
 </body>

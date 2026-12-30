@@ -1,8 +1,8 @@
 // The result as text to paste and as a picture to save. Neither one shows
 // where any card went.
 
-import { strip, TIERS } from './score.js?v=d8a0d498';
-import { fitLines } from './type.js?v=d8a0d498';
+import { strip, TIERS } from './score.js?v=45e67359';
+import { fitLines } from './type.js?v=45e67359';
 
 const SQUARES = ['🟩', '🟨', '⬛']; // same tier as the crowd, one away, further off
 const TOKENS = { hot: '🌶️ Hot Take', basic: '☕ Basic', oracle: '🔮 Oracle' };
@@ -52,156 +52,47 @@ export async function copyText(text) {
 
 /* ---------- picture ---------- */
 
-const COLOURS = ['#ff9c97', '#ffae59', '#ffcc99', '#cc99cc', '#9999ff'];
-const DARK = ['#4d2f2d', '#4d341b', '#4d3d2e', '#3d2e3d', '#2e2e4d'];
-const DEEP = ['#221312', '#22160a', '#1f1811', '#1b121b', '#131322'];
-const CREAM = '#fff1d9';
-const CAP = 0.859; // height of an Antonio capital, in ems
-
 export async function drawPicture(canvas, { day, deck, result, tokens, code, line, site = siteName() }) {
-  await document.fonts.load('600 100px Antonio').catch(() => {});
-  const W = 1080;
-  const H = 1350;
-  canvas.width = W;
-  canvas.height = H;
-  const g = canvas.getContext('2d');
-  const grade = TIERS.indexOf(result.grade);
-  const flood = COLOURS[grade];
-  const M = 44; // margin
-  const RAIL = 92;
-  const BAR = 54;
-  const LIP = 14;
-  const font = (px) => { g.font = `600 ${px}px Antonio, "Arial Narrow", Impact, sans-serif`; };
-  const widthAt = (str, px) => { font(px); return g.measureText(str).width; };
-  const text = (str, x, y, px, colour, align = 'left') => {
-    font(px);
-    g.fillStyle = colour;
-    g.textAlign = align;
-    g.textBaseline = 'alphabetic';
-    g.fillText(str, x, y);
+  const art = async name => {
+    const image = new Image();
+    image.src = new URL('../img/'+name+'.png',import.meta.url);
+    await image.decode();
+    return image;
   };
-  const box = (x, y, w, hgt, corners) => {
-    g.beginPath();
-    if (g.roundRect) g.roundRect(x, y, w, hgt, corners);
-    else g.rect(x, y, w, hgt);
+  const [world,logo,hero]=await Promise.all([art('world'),art('logo'),art('float'),document.fonts.load('400 100px Jersey')]);
+  canvas.width=1080;
+  canvas.height=1350;
+  const g=canvas.getContext('2d');
+  g.imageSmoothingEnabled=false;
+  const box=(x,y,w,h,color)=>{g.fillStyle=color;g.fillRect(x,y,w,h)};
+  const ink='#1c1139',paper='#fff1d6';
+  const text=(words,x,y,size,width,color=ink)=>{
+    g.font=size+'px Jersey, sans-serif';
+    g.font=Math.min(size,size*width/Math.max(1,g.measureText(words).width))+'px Jersey, sans-serif';
+    g.fillStyle=color;
+    g.fillText(words,x,y);
   };
-
-  g.fillStyle = '#000';
-  g.fillRect(0, 0, W, H);
-  const top = M;
-  const foot = H - M;
-  const left = M;
-  const right = W - M;
-
-  // Frame: rail and bars in the grade's colour, corner to corner.
-  g.fillStyle = flood;
-  box(left, top, right - left, foot - top, [96, 27, 27, 96]);
-  g.fill();
-  g.fillStyle = '#000';
-  box(left + RAIL, top + BAR, right - left - RAIL + 4, foot - top - BAR * 2, [44, 0, 0, 44]);
-  g.fill();
-
-  // Rail: the five tiers, yours lit.
-  const r0 = top + 170;
-  const r1 = foot - 170;
-  g.fillStyle = '#000';
-  g.fillRect(left, r0 - 12, RAIL, r1 - r0 + 24);
-  const step = (r1 - r0 + 10) / 5;
-  TIERS.forEach((t, i) => {
-    g.fillStyle = i === grade ? COLOURS[i] : DARK[i];
-    g.fillRect(left, r0 + step * i, RAIL, step - 10);
-    text(t, left + RAIL - 16, r0 + step * (i + 1) - 26, 50, i === grade ? '#000' : CREAM, 'right');
-    if (i === grade) {
-      g.fillStyle = CREAM;
-      g.fillRect(left + RAIL, r0 + step * i, LIP - 2, step - 10);
-    }
+  g.drawImage(world,0,0,1080,680);
+  g.drawImage(logo,216,14,650,170);
+  g.drawImage(hero,445,191,180,240);
+  g.drawImage(world,0,145,360,80,0,620,1080,730);
+  box(51,454,990,813,ink);box(39,438,990,813,ink);box(49,448,970,791,paper);
+  text('TIERDROP #'+day,85,521,57,300);
+  text(site.toUpperCase(),423,521,45,550);
+  box(85,545,898,7,ink);
+  text(deck.label,85,653,100,898);
+  text(result.score+'%',77,884,300,620);
+  box(752,696,212,204,ink);box(760,704,196,188,['#ffd551','#a2ec72','#ffac6b','#d4a0ff','#ff826d'][TIERS.indexOf(result.grade)]);
+  text(result.grade,812,857,185,110);
+  text('CROWD MATCH',87,949,68,600);
+  strip(result).forEach((d,i)=>{
+    const x=87+113*i;
+    box(x,982,98,72,ink);box(x+6,988,86,60,['#76ce72','#ffab52','#6a5585'][d]);
+    if(d===1)box(x+6,988,86,30,paper);
   });
-
-  // Labels cut into the bars.
-  const start = left + 170;
-  const end = right - 62;
-  const cut = (str, y, colour, room = 0) => {
-    // The right-hand one gives way: it shrinks to what the left one leaves.
-    const px = room ? Math.min(46, (46 * (room - 36)) / widthAt(str, 46)) : 46;
-    const w = widthAt(str, px) + 36;
-    const x0 = room ? end - w : start;
-    g.fillStyle = '#000';
-    g.fillRect(x0, y - 1, w, BAR + 2);
-    text(str, x0 + 18, y + BAR / 2 + (px * CAP) / 2, px, colour);
-    return end - (x0 + w) - 40;
-  };
-  // A picture gets passed around without its caption, so the address goes on it.
-  const topRoom = cut(`TIERDROP #${day}`, top, flood);
-  cut(site ? site.toUpperCase() : code, top, CREAM, topRoom);
-  const footRoom = cut(`${result.matches} OF 8 WITH THE CROWD`, foot - BAR, flood);
-  if (site) cut(code, foot - BAR, CREAM, footRoom);
-
-  // The gauge: the panel fills to your score.
-  const sx = left + RAIL + LIP;
-  const sy = top + BAR + LIP;
-  const sw = W - sx;
-  const sh = foot - top - (BAR + LIP) * 2;
-  const level = sy + sh * (1 - result.score / 100);
-  const x = sx + 50;
-  const inner = right - x - 8;
-
-  const paint = (colour) => {
-    // Category, sized to the panel.
-    const fit = fitLines(deck.label, inner, 268, 3);
-    let y = sy + 50;
-    fit.lines.forEach((words, i) => {
-      const px = fit.sizes[i];
-      if (i) y += Math.min(px, fit.sizes[i - 1]) * 0.11;
-      y += px * CAP;
-      text(words, x - px * 0.035, y, px, colour);
-    });
-
-    // From the bottom up: what you earned, the strip, the number.
-    let base = sy + sh - 48;
-    const earned = [tokens.includes('hot') && `HOT TAKE ×${result.dissents}`, tokens.includes('basic') && 'BASIC', tokens.includes('oracle') && 'ORACLE'].filter(Boolean).join('   ');
-    const closing = [line?.toUpperCase(), earned].filter(Boolean);
-    for (const words of closing.reverse()) {
-      const px = Math.min(56, (inner / widthAt(words, 100)) * 100);
-      text(words, x - 1, base, px, colour);
-      base -= px * CAP + 24;
-    }
-    const cells = strip(result);
-    const gap = 14;
-    const cell = 60;
-    base -= cell + 4;
-    cells.forEach((d, i) => {
-      const cx = x + i * (cell + gap);
-      g.fillStyle = colour;
-      g.strokeStyle = colour;
-      g.lineWidth = 6;
-      if (d === 0) g.fillRect(cx, base, cell, cell);
-      else {
-        g.strokeRect(cx + 3, base + 3, cell - 6, cell - 6);
-        if (d === 1) g.fillRect(cx, base + cell / 2, cell, cell / 2);
-      }
-    });
-    base -= 30;
-    text('CROWD MATCH', x - 2, base, 74, colour);
-    base -= 74 * CAP + 34;
-    const num = `${result.score}%`;
-    const room = base - y - 40;
-    const px = Math.min((inner / widthAt(num, 100)) * 100, room / CAP);
-    text(num, x - px * 0.035, base, px, colour);
-  };
-
-  g.save();
-  box(sx, sy, sw, sh, [40, 0, 0, 40]);
-  g.clip();
-  g.fillStyle = DEEP[grade];
-  g.fillRect(sx, sy, sw, sh);
-  paint(flood);
-  g.beginPath();
-  g.rect(sx, level, sw, sy + sh - level);
-  g.clip();
-  g.fillStyle = flood;
-  g.fillRect(sx, level, sw, sh);
-  paint('#000');
-  g.restore();
+  text(line || 'Eight cards. Five tiers. One crowd.',85,1131,64,896);
+  text(code,85,1200,47,280);
+  text(tokens.map(t=>t.toUpperCase()).join('  +  '),425,1200,47,545);
   return canvas;
 }
 

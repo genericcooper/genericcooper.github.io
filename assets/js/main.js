@@ -1,19 +1,19 @@
 // The game itself: one screen that moves from poster, to cards, to the reveal,
 // to your result.
 
-import site from '../../site.config.js?v=d8a0d498';
-import { dayNumber, dateOfDay, msToMidnight, countdown, longDate, shortDate } from './clock.js?v=d8a0d498';
-import { loadBook, deckForDay, practiceDecks, isEstimate } from './data.js?v=d8a0d498';
-import { TIERS, scoreDeck, tokensFor } from './score.js?v=d8a0d498';
-import * as store from './store.js?v=d8a0d498';
-import { $, $$, h, say } from './dom.js?v=d8a0d498';
-import { pacer, reduced } from './motion.js?v=d8a0d498';
-import { setPoster } from './type.js?v=d8a0d498';
-import { createBoard } from './board.js?v=d8a0d498';
-import { play, setSound, soundOn } from './sound.js?v=d8a0d498';
-import { renderHero, renderShare, renderSplit, verdict } from './results.js?v=d8a0d498';
-import { buildHow, buildDecks, buildRecord, openSheet, sheetOpen } from './sheets.js?v=d8a0d498';
-import { showAd, hideAd, breakBetweenRounds } from './ads.js?v=d8a0d498';
+import site from '../../site.config.js?v=45e67359';
+import { dayNumber, dateOfDay, msToMidnight, countdown, longDate, shortDate } from './clock.js?v=45e67359';
+import { loadBook, deckForDay, practiceDecks, isEstimate } from './data.js?v=45e67359';
+import { TIERS, scoreDeck, tokensFor } from './score.js?v=45e67359';
+import * as store from './store.js?v=45e67359';
+import { $, $$, h, say } from './dom.js?v=45e67359';
+import { pacer, reduced } from './motion.js?v=45e67359';
+import { setPoster } from './type.js?v=45e67359';
+import { createBoard } from './board.js?v=45e67359';
+import { play, setSound, soundOn } from './sound.js?v=45e67359';
+import { renderHero, renderShare, renderSplit, verdict } from './results.js?v=45e67359';
+import { buildPlus, buildHow, buildDecks, buildRecord, openSheet, sheetOpen } from './sheets.js?v=45e67359';
+import { showAd, hideAd, breakBetweenRounds } from './ads.js?v=45e67359';
 
 const ui = Object.fromEntries(['hero', 'share', 'boardHead', 'boardNote', 'board', 'poster', 'barTitle', 'barFill', 'barRead', 'footLabel', 'footFill', 'footRead', 'crate', 'prompt', 'count', 'hand', 'log', 'lamp', 'split', 'next', 'notice'].map((id) => [id, $(`#${id}`)]));
 const FLOODS = ['var(--tang)', 'var(--lilac)', 'var(--salmon)', 'var(--peri)', 'var(--tan)'];
@@ -204,8 +204,10 @@ function poster() {
   ui.poster.hidden = false;
   ui.poster.style.setProperty('--flood', FLOODS[flood()]);
   const title = h('h1', { class: 'poster__title', 'aria-label': deck.label });
-  ui.poster.replaceChildren(h('p', { class: 'poster__sub' }, practice ? 'Practice deck' : 'Today’s list'), title, h('p', { class: 'poster__sub' }, deck.sub));
-  setPoster(title, deck.label);
+  title.append(h('span',{class:'fitline'},deck.label));
+  ui.poster.replaceChildren(h('span',{class:'topic','aria-hidden':'true'},deck.emoji),
+    h('div',{class:'topicText'},title,h('p',{class:'poster__sub'},deck.sub)),
+    h('div',{class:'dateTag'},practice?'Practice':'Day '+day,h('small',{},practice?'Free play':round.date.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}))));
   setBar({ title: practice ? 'Practice' : `Drop ${String(day).padStart(3, '0')}`, read: dayCode(practice ? new Date() : round.date), fill: 1 });
   const roomy = matchMedia('(min-width: 640px)').matches;
   setFoot({ label: practice ? 'Unscored' : (roomy ? longDate : shortDate)(round.date), read: practice ? '' : `Streak ${store.streakAt(today)}` });
@@ -219,7 +221,7 @@ function poster() {
     h('li', { 'data-t': 0 }, 'Put every card in a tier. S is the best there is, D is the bottom.'),
     h('li', { 'data-t': 1 }, 'You score by putting it where most people would.'),
     h('li', { 'data-t': 4 }, 'The striped card splits the crowd. Call it right and it counts double.')));
-  setLamp({ cap: 'Deal the cards', sub: practice ? 'Practice round. It won’t be scored.' : `About ${site.timerSeconds} seconds. One go a day.`, mode: 'lit', act: deal });
+  setLamp({ cap: 'Drop in', sub: practice ? 'Practice round. It won’t be scored.' : `About ${site.timerSeconds} seconds · 8 cards`, mode: 'lit', act: deal });
   showAd('leaderboard');
 }
 
@@ -381,6 +383,25 @@ async function showResults({ result, animate }) {
 
   ui.hero.hidden = false;
   const hero = renderHero(ui.hero, view);
+  const landing = h('button', {type:'button',class:'landing','aria-label':'Replay the drop'},h('img',{src:'assets/img/float.png',alt:''}),h('span',{},'↻'));
+  $('.gauge',ui.hero).append(landing);
+  const tier=TIERS.indexOf(result.grade);
+  landing.style.setProperty('--land', [18,34,50,69,86][tier]+'%');
+  const replay = () => {
+    const sprite=landing.querySelector('img');
+    sprite.getAnimations().forEach(a=>a.cancel());
+    const y=landing.clientHeight*[.18,.34,.5,.69,.86][tier];
+    const fall=650+result.score*12;
+    sprite.animate([
+      {translate:'0 '+(-y-sprite.clientHeight)+'px',rotate:'-6deg'},
+      {translate:'-8% '+(-y*.62)+'px',rotate:'6deg',offset:.42},
+      {translate:'5% '+(-y*.22)+'px',rotate:'-4deg',offset:.76},
+      {translate:'0 4px',rotate:'0deg',offset:.91},
+      {translate:'0 0',rotate:'0deg'}
+    ],{duration:fall,easing:'ease-in-out'});
+  };
+  landing.addEventListener('click',replay);
+  if (animate && !reduced()) replay();
   ui.share.hidden = practice;
   if (!practice) renderShare(ui.share, view);
   ui.boardHead.hidden = false;
@@ -471,6 +492,7 @@ function practise(deck, day) {
 function open(id) {
   if (!book) return;
   if (id === 'how') buildHow(isEstimate(book));
+  if (id === 'plus') buildPlus(store.plays(), book, today);
   if (id === 'record') buildRecord(store.record(today), store.plays());
   if (id === 'decks') {
     const deck = deckForDay(book, today);
@@ -514,7 +536,7 @@ async function boot() {
   soundButton.setAttribute('aria-pressed', String(soundOn()));
   try {
     // Lines are measured to fit, so the lettering has to be here first.
-    const lettering = Promise.race([document.fonts.load('600 40px Antonio').catch(() => {}), new Promise((r) => { setTimeout(r, 1500); })]);
+    const lettering = Promise.race([document.fonts.load('400 40px Jersey').catch(() => {}), new Promise((r) => { setTimeout(r, 1500); })]);
     [book] = await Promise.all([loadBook(), lettering]);
   } catch {
     trouble();
@@ -537,3 +559,4 @@ addEventListener('storage', () => {
 addEventListener('pagehide', () => {
   if (phase === 'play' && round && !round.practice) store.saveLive({ day: round.day, picks: board.picks, seconds: Math.round(round.seconds), started: true });
 });
+
