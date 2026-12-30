@@ -1,10 +1,10 @@
 // The board and the hand: picking cards up, putting them down, by drag, tap or
 // keyboard, and moving them to the crowd's tiers at the reveal.
 
-import { TIERS } from './score.js?v=d4d20abb';
-import { $, $$, h, say } from './dom.js?v=d4d20abb';
-import { flip, springHome, stopMotion, reduced } from './motion.js?v=d4d20abb';
-import { play, buzz } from './sound.js?v=d4d20abb';
+import { TIERS } from './score.js?v=f7d89a1a';
+import { $, $$, h, say } from './dom.js?v=f7d89a1a';
+import { flip, springHome, stopMotion, reduced } from './motion.js?v=f7d89a1a';
+import { play, buzz } from './sound.js?v=f7d89a1a';
 
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 

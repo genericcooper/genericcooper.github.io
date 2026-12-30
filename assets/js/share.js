@@ -1,7 +1,7 @@
 // The result as text to paste and as a picture to save. Neither one shows
 // where any card went.
 
-import { strip, TIERS } from './score.js?v=d4d20abb';
+import { strip, TIERS } from './score.js?v=f7d89a1a';
 
 const SQUARES = ['🟩', '🟨', '⬛']; // same tier as the crowd, one away, further off
 const TOKENS = { hot: '🌶️ Hot Take', basic: '☕ Basic', oracle: '🔮 Oracle' };
@@ -54,7 +54,7 @@ export async function copyText(text) {
 export async function drawPicture(canvas, { day, deck, result, tokens, code, line, site = siteName() }) {
   const art = async name => {
     const image = new Image();
-    image.src = new URL('../img/'+name+'.png?v=d4d20abb',import.meta.url);
+    image.src = new URL('../img/'+name+'.png?v=f7d89a1a',import.meta.url);
     await image.decode();
     return image;
   };

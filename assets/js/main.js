@@ -1,20 +1,20 @@
 // The game itself: one screen that moves from poster, to cards, to the reveal,
 // to your result.
 
-import site from '../../site.config.js?v=d4d20abb';
-import { dayNumber, dateOfDay, msToMidnight, countdown, longDate, shortDate } from './clock.js?v=d4d20abb';
-import { loadBook, deckForDay, practiceDecks, isEstimate } from './data.js?v=d4d20abb';
-import { TIERS, scoreDeck, tokensFor } from './score.js?v=d4d20abb';
-import * as store from './store.js?v=d4d20abb';
-import { $, $$, h, say } from './dom.js?v=d4d20abb';
-import { pacer, reduced } from './motion.js?v=d4d20abb';
-import { setPoster } from './type.js?v=d4d20abb';
-import { createBoard } from './board.js?v=d4d20abb';
-import { play, setSound, soundOn } from './sound.js?v=d4d20abb';
-import { mountLanding, renderHero, renderShare, renderSplit, verdict } from './results.js?v=d4d20abb';
-import { saveFile } from './share.js?v=d4d20abb';
-import { buildPlus, buildHow, buildDecks, buildRecord, openSheet, sheetOpen } from './sheets.js?v=d4d20abb';
-import { showAd, hideAd, breakBetweenRounds } from './ads.js?v=d4d20abb';
+import site from '../../site.config.js?v=f7d89a1a';
+import { dayNumber, dateOfDay, msToMidnight, countdown, longDate, shortDate } from './clock.js?v=f7d89a1a';
+import { loadBook, deckForDay, practiceDecks, isEstimate } from './data.js?v=f7d89a1a';
+import { TIERS, scoreDeck, tokensFor } from './score.js?v=f7d89a1a';
+import * as store from './store.js?v=f7d89a1a';
+import { $, $$, h, say } from './dom.js?v=f7d89a1a';
+import { pacer, reduced } from './motion.js?v=f7d89a1a';
+import { setPoster } from './type.js?v=f7d89a1a';
+import { createBoard } from './board.js?v=f7d89a1a';
+import { play, setSound, soundOn } from './sound.js?v=f7d89a1a';
+import { mountLanding, renderHero, renderShare, renderSplit, verdict } from './results.js?v=f7d89a1a';
+import { saveFile } from './share.js?v=f7d89a1a';
+import { buildPlus, buildHow, buildDecks, buildRecord, openSheet, sheetOpen } from './sheets.js?v=f7d89a1a';
+import { showAd, hideAd, breakBetweenRounds } from './ads.js?v=f7d89a1a';
 
 const ui = Object.fromEntries(['hero', 'share', 'boardHead', 'boardNote', 'board', 'poster', 'barTitle', 'barFill', 'barRead', 'footLabel', 'footFill', 'footRead', 'crate', 'prompt', 'count', 'hand', 'log', 'lamp', 'split', 'next', 'notice'].map((id) => [id, $(`#${id}`)]));
 const FLOODS = ['var(--tang)', 'var(--lilac)', 'var(--salmon)', 'var(--peri)', 'var(--tan)'];

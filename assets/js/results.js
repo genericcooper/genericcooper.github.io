@@ -1,11 +1,11 @@
 // Everything on screen after the cards are locked in.
 
-import site from '../../site.config.js?v=d4d20abb';
-import { TIERS, gradeFor } from './score.js?v=d4d20abb';
-import { h, toast } from './dom.js?v=d4d20abb';
-import { count, reduced } from './motion.js?v=d4d20abb';
-import { play } from './sound.js?v=d4d20abb';
-import { shareLines, takeText, copyText, pictureFile, saveFile } from './share.js?v=d4d20abb';
+import site from '../../site.config.js?v=f7d89a1a';
+import { TIERS, gradeFor } from './score.js?v=f7d89a1a';
+import { h, toast } from './dom.js?v=f7d89a1a';
+import { count, reduced } from './motion.js?v=f7d89a1a';
+import { play } from './sound.js?v=f7d89a1a';
+import { shareLines, takeText, copyText, pictureFile, saveFile } from './share.js?v=f7d89a1a';
 
 const VERDICTS = {
   100: [
@@ -298,7 +298,7 @@ export function mountLanding(gauge, tier, animate) {
   const ledges = TIERS.map((label,i) =>
     h('i', { class:'floor', 'data-t':i, 'aria-hidden':'true' },
       h('b',{},label), h('i',{class:'hatch'},h('i'),h('i'))));
-  const sprite=h('img',{src:'assets/img/float.png?v=d4d20abb',alt:'',draggable:'false'});
+  const sprite=h('img',{src:'assets/img/float.png?v=f7d89a1a',alt:'',draggable:'false'});
   const landing=h('button',{type:'button',class:'landing','aria-label':'Replay the drop', title:'Replay the drop'},
     ledges,sprite,h('span',{'aria-hidden':'true'},'↻'));
   gauge.append(landing);
