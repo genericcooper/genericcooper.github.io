@@ -10,18 +10,15 @@
 
 export default {
   provider: 'adsense',
+  host: 'genericcooper.github.io', // Set by the release script to prevent requests on staging copies.
   client: '',
 
   slots: {
-    // Under the header. Hidden while cards are being placed.
+    // Below the home scene and practice guide.
     leaderboard: { unit: '', wide: [728, 90], narrow: [320, 100], wideFrom: 780 },
     // On the results screen, between the score and the share ticket.
     result: { unit: '', wide: [336, 280], narrow: [320, 100], wideFrom: 720 },
   },
-
-  // Google asks for 150px between ads and a game, or no ads on the play screen
-  // at all. Leave this false unless you have checked the spacing yourself.
-  showLeaderboardDuringPlay: false,
 
   // AdSense for games (H5 Games Ads). Only ever runs between practice rounds,
   // never around the daily list. Needs a separate approval from Google.

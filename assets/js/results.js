@@ -1,13 +1,13 @@
-import { avatar } from './avatar.js?v=4b70dd13';
-import { cardButton } from './card.js?v=4b70dd13';
+import { avatar } from './avatar.js?v=bfa2d669';
+import { cardButton } from './card.js?v=bfa2d669';
 // Everything on screen after the cards are locked in.
 
-import site from '../../site.config.js?v=4b70dd13';
-import { TIERS, gradeFor } from './score.js?v=4b70dd13';
-import { h, toast } from './dom.js?v=4b70dd13';
-import { count, reduced } from './motion.js?v=4b70dd13';
-import { play } from './sound.js?v=4b70dd13';
-import { shareLines, takeText, copyText, pictureFile, saveFile } from './share.js?v=4b70dd13';
+import site from '../../site.config.js?v=bfa2d669';
+import { TIERS, gradeFor } from './score.js?v=bfa2d669';
+import { h, toast } from './dom.js?v=bfa2d669';
+import { count, reduced } from './motion.js?v=bfa2d669';
+import { play } from './sound.js?v=bfa2d669';
+import { shareLines, takeText, copyText, pictureFile, saveFile } from './share.js?v=bfa2d669';
 
 const VERDICTS = {
   100: [

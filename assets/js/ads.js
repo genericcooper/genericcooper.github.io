@@ -1,13 +1,14 @@
-import { prefs } from './store.js?v=4b70dd13';
+import { prefs } from './store.js?v=bfa2d669';
 // Ad slots. With no ids in ads.config.js this file does nothing at all: no
 // scripts load, no space is taken. See README.md for where each slot sits.
 
-import config from '../../ads.config.js?v=4b70dd13';
-import { $$, h } from './dom.js?v=4b70dd13';
+import config from '../../ads.config.js?v=bfa2d669';
+import { $$, h } from './dom.js?v=bfa2d669';
 
 const LOCAL = /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname) || location.protocol === 'file:';
 const PREVIEW = new URLSearchParams(location.search).get('ads') === 'preview';
-const LIVE = !!config.client && (!LOCAL || config.allowOnLocalhost);
+const LIVE = !!config.client && (LOCAL ? config.allowOnLocalhost :
+  location.protocol==='https:' && location.hostname===config.host && !location.hostname.endsWith('.github.io'));
 
 let loading = null;
 
@@ -30,17 +31,22 @@ function loadScript() {
 // Give a slot its exact size first, so nothing jumps when the ad arrives.
 export function showAd(name) {
   const slot = config.slots[name];
-  if (prefs().noAds || !slot || (!PREVIEW && !(LIVE && slot.unit))) return false;
+  if (document.body.dataset.state !== (name==='result'?'results':'intro') || prefs().noAds || !slot || (!PREVIEW && !(LIVE && slot.unit))) return false;
   for (const el of $$(`[data-ad="${name}"]`)) {
     if (el.dataset.blocked) continue;
+    const parent=el.parentElement.parentElement;
+    const style=getComputedStyle(parent);
+    const room=parent.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
     if (el.dataset.filled) {
-      el.hidden = false;
+      el.hidden = Number(el.dataset.width)>room;
       continue;
     }
-    const [w, hgt] = innerWidth >= slot.wideFrom ? slot.wide : slot.narrow;
+    const [w, hgt] = innerWidth >= slot.wideFrom && room>=slot.wide[0] ? slot.wide : slot.narrow;
+    if(w>room)continue;
+    el.dataset.width=String(w);
     const box = h('div', { class: 'ad__box', style: { '--w': `${w}px`, '--h': `${hgt}px` } });
     el.replaceChildren(h('p', { class: 'ad__label' }, 'Advertisement'), box);
-    el.classList.toggle('stay', name === 'leaderboard' && config.showLeaderboardDuringPlay);
+
     el.classList.toggle('is-preview', PREVIEW);
     el.dataset.filled = 'true';
     el.hidden = false;
@@ -54,7 +60,13 @@ export function showAd(name) {
       el.dataset.blocked = 'true';
     };
     loadScript().then((ok) => {
-      if (!ok || prefs().noAds) {
+      if(el.hidden || prefs().noAds || !el.getClientRects().length){
+        el.hidden=true;
+        delete el.dataset.filled;
+        el.replaceChildren();
+        return;
+      }
+      if (!ok) {
         giveUp();
         return;
       }
@@ -71,7 +83,7 @@ export function hideAd(name) {
 // AdSense for games: an optional break between practice rounds. The game never
 // waits more than a moment for it, and carries on if it's blocked.
 export async function breakBetweenRounds() {
-  if (prefs().noAds || !LIVE || !config.h5Games?.enabled) return;
+  if (PREVIEW || prefs().noAds || !LIVE || !config.h5Games?.enabled) return;
   const ready = await Promise.race([loadScript(), new Promise((r) => { setTimeout(() => r(false), 1200); })]);
   if (!ready) return;
   await new Promise((resolve) => {

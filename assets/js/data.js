@@ -3,9 +3,9 @@
 // as it returns the same shape as data/days.json. When the numbers are real
 // votes, set "crowdSource" to "votes" and the on-screen estimate notes go away.
 
-import { TIERS } from './score.js?v=4b70dd13';
+import { TIERS } from './score.js?v=bfa2d669';
 
-const SOURCE = new URL('../../data/days.json?v=4b70dd13', import.meta.url);
+const SOURCE = new URL('../../data/days.json?v=bfa2d669', import.meta.url);
 
 export async function loadBook() {
   const res = await fetch(SOURCE);

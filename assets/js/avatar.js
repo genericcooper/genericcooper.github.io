@@ -1,4 +1,4 @@
-import { prefs } from './store.js?v=4b70dd13';
+import { prefs } from './store.js?v=bfa2d669';
 
 export const characters=['Drop','Kit','Sprout','Ghost'];
 export const skins=['Cherry','Lagoon','Grape','Honey'];
@@ -12,7 +12,7 @@ const cache=new Map();
 export function avatar(c=prefs().character,s=prefs().skin){
   c=art[c]?+c:0;
   s=skins[s]?+s:0;
-  if(!c&&!s)return 'assets/img/float.png?v=4b70dd13';
+  if(!c&&!s)return 'assets/img/float.png?v=bfa2d669';
   const key=c+'-'+s;
   if(cache.has(key))return cache.get(key);
   const canvas=document.createElement('canvas');

@@ -1,23 +1,23 @@
 // The game itself: one screen that moves from poster, to cards, to the reveal,
 // to your result.
 
-import site from '../../site.config.js?v=4b70dd13';
-import { dayNumber, dateOfDay, msToMidnight, countdown, longDate, shortDate } from './clock.js?v=4b70dd13';
-import { loadBook, deckForDay, practiceDecks, isEstimate } from './data.js?v=4b70dd13';
-import { TIERS, scoreDeck, tokensFor } from './score.js?v=4b70dd13';
-import * as store from './store.js?v=4b70dd13';
-import { $, $$, h, say } from './dom.js?v=4b70dd13';
-import { pacer, reduced } from './motion.js?v=4b70dd13';
-import { setPoster } from './type.js?v=4b70dd13';
-import { createBoard } from './board.js?v=4b70dd13';
-import { play, setSound, soundOn } from './sound.js?v=4b70dd13';
-import { mountLanding, renderHero, renderShare, renderSplit, verdict } from './results.js?v=4b70dd13';
-import { saveFile } from './share.js?v=4b70dd13';
-import { buildPlus } from './plus.js?v=4b70dd13';
-import { dress } from './avatar.js?v=4b70dd13';
-import { cardButton } from './card.js?v=4b70dd13';
-import { buildHow, buildDecks, buildRecord, openSheet, sheetOpen } from './sheets.js?v=4b70dd13';
-import { showAd, hideAd, breakBetweenRounds } from './ads.js?v=4b70dd13';
+import site from '../../site.config.js?v=bfa2d669';
+import { dayNumber, dateOfDay, msToMidnight, countdown, longDate, shortDate } from './clock.js?v=bfa2d669';
+import { loadBook, deckForDay, practiceDecks, isEstimate } from './data.js?v=bfa2d669';
+import { TIERS, scoreDeck, tokensFor } from './score.js?v=bfa2d669';
+import * as store from './store.js?v=bfa2d669';
+import { $, $$, h, say } from './dom.js?v=bfa2d669';
+import { pacer, reduced } from './motion.js?v=bfa2d669';
+import { setPoster } from './type.js?v=bfa2d669';
+import { createBoard } from './board.js?v=bfa2d669';
+import { play, setSound, soundOn } from './sound.js?v=bfa2d669';
+import { mountLanding, renderHero, renderShare, renderSplit, verdict } from './results.js?v=bfa2d669';
+import { saveFile } from './share.js?v=bfa2d669';
+import { buildPlus } from './plus.js?v=bfa2d669';
+import { dress } from './avatar.js?v=bfa2d669';
+import { cardButton } from './card.js?v=bfa2d669';
+import { buildHow, buildDecks, buildRecord, openSheet, sheetOpen } from './sheets.js?v=bfa2d669';
+import { showAd, hideAd, breakBetweenRounds } from './ads.js?v=bfa2d669';
 
 const ui = Object.fromEntries(['hero', 'share', 'boardHead', 'boardNote', 'board', 'poster', 'barTitle', 'barFill', 'barRead', 'footLabel', 'footFill', 'footRead', 'crate', 'prompt', 'count', 'hand', 'log', 'lamp', 'split', 'next', 'notice'].map((id) => [id, $(`#${id}`)]));
 const FLOODS = ['var(--tang)', 'var(--lilac)', 'var(--salmon)', 'var(--peri)', 'var(--tan)'];
@@ -252,6 +252,7 @@ async function deal(e) {
 // Put the cards out, fresh or part-way through.
 function begin(picks, { dealt = false } = {}) {
   setPhase('play');
+  hideAd('leaderboard');
   window.scrollTo({top: 0, behavior: 'instant'});
   clearResults();
   // Hold the rack at its full height while cards leave it, so the board beside
@@ -410,7 +411,7 @@ async function showResults({ result, animate }) {
     ui.share.replaceChildren(h('p',{},'Plus challenge · '+result.score+'% · Target '+deck.goal+'% · Best '+best+'%'),
       h('div',{class:'pills'},cardButton(view),h('button',{class:'pill',onclick:()=>practise(deck)},'Retry')));
   }
-  showAd('leaderboard');
+  hideAd('leaderboard');
   showAd('result');
 
   window.scrollTo({ top: 0, behavior: 'auto' });
@@ -588,6 +589,7 @@ document.addEventListener('visibilitychange', () => {
 // Finished in another tab: show that result here too.
 addEventListener('storage', () => {
   store.load();
+  if(store.prefs().noAds){hideAd('leaderboard');hideAd('result')}
   if (round && !round.practice && (phase === 'intro' || phase === 'play') && store.playFor(round.day)) start();
 });
 addEventListener('pagehide', () => {

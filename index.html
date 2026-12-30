@@ -24,8 +24,8 @@
 <meta name="twitter:image" content="https://genericcooper.github.io/assets/img/og.png">
 
 <link rel="icon" href="favicon.ico" sizes="32x32">
-<link rel="icon" href="assets/img/favicon.svg?v=4b70dd13" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=4b70dd13">
+<link rel="icon" href="assets/img/favicon.svg?v=bfa2d669" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=bfa2d669">
 <link rel="manifest" href="manifest.webmanifest">
 
 <!-- AD NETWORK TAG: tools/release.py puts the AdSense verification tag here
@@ -34,9 +34,9 @@
 
 <link rel="preload" href="assets/fonts/jersey.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="data/days.json?v=4b70dd13" as="fetch" type="application/json" crossorigin>
-<link rel="stylesheet" href="assets/css/tierdrop.css?v=4b70dd13">
-<script type="module" src="assets/js/main.js?v=4b70dd13"></script>
+<link rel="preload" href="data/days.json?v=bfa2d669" as="fetch" type="application/json" crossorigin>
+<link rel="stylesheet" href="assets/css/tierdrop.css?v=bfa2d669">
+<script type="module" src="assets/js/main.js?v=bfa2d669"></script>
 
 <script type="application/ld+json">
 {
@@ -57,9 +57,8 @@
 <body data-state="loading">
 <a class="skip" href="#game">Skip to the game</a>
 
-<div class="ad" data-ad="leaderboard" hidden></div>
 <div class="stage">
-<div class="sky" aria-hidden="true"><img class="float" src="assets/img/float.png?v=4b70dd13" alt=""></div>
+<div class="sky" aria-hidden="true"><img class="float" src="assets/img/float.png?v=bfa2d669" alt=""></div>
 <header class="band">
   <a class="band__name" aria-label="TierDrop home" href="./">
     <span>TierDrop</span>
@@ -80,7 +79,13 @@
   <!-- Score -->
   <section class="hero" id="hero" aria-labelledby="heroScore" hidden></section>
 
-  <div class="ad" data-ad="result" hidden></div>
+  <div class="sponsorArea">
+    <div class="ad" data-ad="result" hidden></div>
+    <div class="guideNote">
+      <h2>Reading your squares</h2>
+      <p>Green means you matched the top tier choice. Yellow means you were one tier away. Dark squares mean two or more tiers apart. The squares are sorted by distance so friends can play without spoilers.</p>
+    </div>
+  </div>
 
   <!-- Share -->
   <section class="share plate" id="share" aria-label="Share your result" hidden></section>
@@ -130,6 +135,14 @@
   <section class="split" id="split" aria-labelledby="splitTitle" hidden></section>
   <section class="next" id="next" aria-label="What's next" hidden></section>
 </main></div>
+
+<div class="sponsorArea">
+  <div class="guideNote">
+    <h2>Try a practice round</h2>
+    <p>Open Decks and pick a practice list. Tap a card, then choose its tier. You can move it as often as you like until you lock in. Practice won’t change your daily streak.</p>
+  </div>
+  <div class="ad" data-ad="leaderboard" hidden></div>
+</div>
 
 <section class="notes" aria-labelledby="notesTitle">
   <h2 id="notesTitle">How TierDrop works</h2>

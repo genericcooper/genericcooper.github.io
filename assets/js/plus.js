@@ -1,12 +1,12 @@
-import { $,h } from './dom.js?v=4b70dd13';
-import { deckForDay } from './data.js?v=4b70dd13';
-import { dateOfDay } from './clock.js?v=4b70dd13';
-import { TIERS,topTier } from './score.js?v=4b70dd13';
-import { prefs,setPref } from './store.js?v=4b70dd13';
-import { avatar,dress,characters,skins } from './avatar.js?v=4b70dd13';
-import { hideAd,showAd } from './ads.js?v=4b70dd13';
-import { fill } from './sheets.js?v=4b70dd13';
-import site from '../../site.config.js?v=4b70dd13';
+import { $,h } from './dom.js?v=bfa2d669';
+import { deckForDay } from './data.js?v=bfa2d669';
+import { dateOfDay } from './clock.js?v=bfa2d669';
+import { TIERS,topTier } from './score.js?v=bfa2d669';
+import { prefs,setPref } from './store.js?v=bfa2d669';
+import { avatar,dress,characters,skins } from './avatar.js?v=bfa2d669';
+import { hideAd,showAd } from './ads.js?v=bfa2d669';
+import { fill } from './sheets.js?v=bfa2d669';
+import site from '../../site.config.js?v=bfa2d669';
 
 // Hand-authored estimates. Each row totals 100, with one split wildcard.
 const packs=[
@@ -140,7 +140,7 @@ export function buildPlus(plays,book,today,practise,show){
   const ad=btn('',()=>{
     setPref('noAds',!prefs().noAds);
     if(prefs().noAds){hideAd('leaderboard');hideAd('result')}
-    else {if(['intro','results'].includes(document.body.dataset.state))showAd('leaderboard');if(document.body.dataset.state==='results')showAd('result')}
+    else {if(document.body.dataset.state==='intro')showAd('leaderboard');if(document.body.dataset.state==='results')showAd('result')}
     sync();
   });
   function sync(){ad.textContent='Ad-free '+(prefs().noAds?'ON':'OFF');ad.setAttribute('aria-pressed',String(!!prefs().noAds))}

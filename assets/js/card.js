@@ -1,7 +1,7 @@
-import { h } from './dom.js?v=4b70dd13';
-import { fill,openSheet } from './sheets.js?v=4b70dd13';
-import { avatar } from './avatar.js?v=4b70dd13';
-import { drawPicture,saveFile } from './share.js?v=4b70dd13';
+import { h } from './dom.js?v=bfa2d669';
+import { fill,openSheet } from './sheets.js?v=bfa2d669';
+import { avatar } from './avatar.js?v=bfa2d669';
+import { drawPicture,saveFile } from './share.js?v=bfa2d669';
 
 // GIF89a with a shared 6 x 7 x 6 palette. Only the sky changes after frame one.
 async function movie(view){
